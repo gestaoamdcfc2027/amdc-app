@@ -268,6 +268,49 @@ body.com-relatorio{overflow:hidden}
 .conv-campos{display:grid;grid-template-columns:160px 1fr;gap:10px;margin-bottom:6px}
 .conv-campos .f{margin:0}
 @media (max-width:640px){.conv-campos{grid-template-columns:1fr}}
+/* patrocínios: topo, cobrança, simulador, proposta e empresas */
+.pat-topo{display:flex;justify-content:flex-end;margin-top:12px}
+.pat-acoes{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.pat-atraso{margin-top:6px;white-space:normal;text-align:left}
+.sim-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.sim-kpis>div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0}
+.sim-kpis span{display:block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.sim-kpis b{display:flex;align-items:center;gap:4px;font-family:"Barlow Condensed";font-size:22px;font-variant-numeric:tabular-nums}
+.sim-kpis small{color:var(--muted);font-size:12px}
+.sim-kpis .dest{background:var(--royal-soft);border-color:var(--royal)}
+.sim-pct .input{width:84px;height:36px;font-size:18px;font-weight:700;text-align:center}
+@media (max-width:760px){.sim-kpis{grid-template-columns:1fr 1fr}}
+.sim-tab{width:100%;border-collapse:collapse;font-size:14px}
+.sim-tab th,.sim-tab td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.sim-tab th{font-size:12px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.sim-tab td.num,.sim-tab th.num{text-align:right;font-variant-numeric:tabular-nums}
+.sim-tab td small{display:block;color:var(--muted);font-size:11.5px}
+.sim-tab tr.off td{color:var(--muted)}
+.sim-sel{display:flex;align-items:center;gap:8px;font-weight:600}
+.sim-peso{width:70px;height:34px;text-align:right}
+@media (max-width:640px){
+  .sim-tab thead{display:none}.sim-tab tr{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+  .sim-tab td{border:0;padding:2px 0}.sim-tab td[data-l="Peso"]{grid-column:2;grid-row:1}.sim-tab td[data-l="Situação"]{grid-column:1/-1}
+  .sim-tab td[data-l="Preço sugerido"]{text-align:left}
+}
+.prop-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.prop-img{width:100%;border-radius:10px;border:1px solid var(--line)}
+.prop-grid .summary{min-height:260px}
+@media (max-width:760px){.prop-grid{grid-template-columns:1fr}}
+.emp-funil{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}
+.emp-funil div{border:1px solid var(--line);border-radius:10px;padding:6px 8px;text-align:center;min-width:0}
+.emp-funil span{display:block;font-size:11.5px;color:var(--muted);font-weight:700}
+.emp-funil b{font-family:"Barlow Condensed";font-size:22px}
+@media (max-width:640px){.emp-funil{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.emp-filtros{margin:0 0 10px}
+.emp-lista{display:grid;gap:8px}
+.emp{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.emp.alerta{border-color:var(--bad);background:var(--bad-soft)}.emp.fim{opacity:.7}
+.emp-tx{flex:1 1 240px;min-width:0;text-align:left;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.emp-tx b{font-size:15px}.emp-tx small{color:var(--muted);font-size:12.5px}.emp-tx .emp-al{color:var(--bad);font-weight:700}
+.emp-acts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.select.sm{height:32px;font-size:13px;padding:0 8px;width:auto}
+.emp-onde{display:grid;gap:6px}.emp-onde .btn{justify-content:flex-start}
 /* chave Pix e prazo na folha */
 .pix-linha{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px}
 .pix-linha small{color:var(--muted);font-size:12px;word-break:break-all}
@@ -1057,8 +1100,14 @@ body.readonly .slot.empty{pointer-events:none;opacity:.7}
       </div>
       <div class="intro-acts"><button class="help-link sum" data-act="summary-tab" data-tab="patrocinios" title="Resumo só desta aba, pronto para o WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg> Resumo desta aba</button><button class="help-link" data-act="help" data-topic="patrocinios">? Como funciona</button></div>
     </div>
-    <div class="kpis" id="pat-kpis" style="margin-top:14px"></div>
-    <div id="pat-areas"></div>
+    <nav class="finnav" id="pat-nav" aria-label="Partes de patrocínios"></nav>
+    <div id="pat-sec-patrocinadores">
+      <div class="pat-topo"><button class="btn royal" data-act="pat-proposta">📄 Proposta pronta para mandar</button></div>
+      <div class="kpis" id="pat-kpis" style="margin-top:14px"></div>
+      <div id="pat-areas"></div>
+    </div>
+    <div id="pat-sec-simulador" class="hidden"></div>
+    <div id="pat-sec-empresas" class="hidden"></div>
   </section>
 
   <!-- ================= PLANO DE JOGO ================= -->
@@ -1254,7 +1303,7 @@ const prioRank = p => PRIO_ORDEM[p.prioridade] ?? 3;
 const prioTag = p => p.prioridade && PRIO_LABEL[p.prioridade] ? `<span class="prio ${p.prioridade}">${PRIO_LABEL[p.prioridade]}</span>` : "";
 const MAX_CMP = 4;
 const TABS = ["inicio", "jogos", "financeiro", "patrocinios", "plantel", "radar", "plano", "liga"];
-const COLECOES_EXTRA = ["jogos", "caixa", "acoes", "equipe", "log", "patrocinios", "planos"];
+const COLECOES_EXTRA = ["jogos", "caixa", "acoes", "equipe", "log", "patrocinios", "planos", "prospeccao"];
 const IDEAL_PADRAO = { "Goleiro": 3, "Zagueiro": 4, "Lateral direito": 2, "Lateral esquerdo": 2, "Volante": 3, "Meia": 3, "Meia-atacante": 2, "Ponta direita": 2, "Ponta esquerda": 2, "Ponta": 0, "Centroavante": 2 };
 const CONFIG_PADRAO = { tetoMin: 6000, tetoMax: 8000, jogos1: 11, jogos2: 5, ideal: IDEAL_PADRAO, temporada: "2027" };
 // Ano da temporada atual (config/geral.temporada). Muda sozinho quando a diretoria encerra a temporada.
@@ -1265,7 +1314,7 @@ const ANO = () => state.config.temporada || CONFIG_PADRAO.temporada;
    ========================================================= */
 const state = {
   tab: "inicio",
-  radar: [], plantel: [], jogos: [], caixa: [], acoes: [], equipe: [], log: [], patrocinios: [], planos: [],
+  radar: [], plantel: [], jogos: [], caixa: [], acoes: [], equipe: [], log: [], patrocinios: [], planos: [], prospeccao: [],
   plano: null, planoSujo: false,   // escalação em montagem no Plano de jogo (só vai para o banco ao tocar em Salvar)
   ligaCfg: {}, finCfg: {}, patCfg: {}, finSec: "geral", sim: { add: [] }, fSort: { key: "custo", dir: -1 },
   usuario: (() => { try { return localStorage.getItem("amdc_usuario") || ""; } catch { return ""; } })(),
@@ -1273,7 +1322,7 @@ const state = {
   compare: [],               // [{ col: "radar" | "plantel", id }]
   sigilo: {},                // CPFs (área restrita: só presidente e editores leem)
   cmpOpen: false,
-  loaded: { radar: false, plantel: false, jogos: false, caixa: false, acoes: false, equipe: false, log: false, patrocinios: false, planos: false },
+  loaded: { radar: false, plantel: false, jogos: false, caixa: false, acoes: false, equipe: false, log: false, patrocinios: false, planos: false, prospeccao: false },
   mode: "loading",           // loading | cloud | local | error
   readOnly: false,
   pSort: { key: "nome", dir: 1 },
@@ -2916,7 +2965,7 @@ const SENHA_KEY = "amdc_senha_v1";
 const MARCA_KEY = "amdc_marca_v1", SEP_MARCA = String.fromCharCode(1);
 function lerMarca() { try { return localStorage.getItem(MARCA_KEY) || ""; } catch { return ""; } }
 function senhaParaEnviar() { const m = lerMarca(); return m ? GSS.senha + SEP_MARCA + m : GSS.senha; }
-const GSS = { senha: null, data: { radar: {}, plantel: {}, sigilo: {}, config: {}, jogos: {}, caixa: {}, acoes: {}, equipe: {}, log: {}, patrocinios: {}, planos: {} }, ver: -1, ls: [], timer: null };
+const GSS = { senha: null, data: { radar: {}, plantel: {}, sigilo: {}, config: {}, jogos: {}, caixa: {}, acoes: {}, equipe: {}, log: {}, patrocinios: {}, planos: {}, prospeccao: {} }, ver: -1, ls: [], timer: null };
 const gsDisponivel = () => PLATAFORMA === "google" && typeof google !== "undefined" && google.script && google.script.run;
 function gsCall(fn, ...args) { return gsCallT(30000, fn, ...args); }
 const ERRO_REDE = /NetworkError|Failed to fetch|network|HTTP 0|Load failed|demorou/i;
@@ -2964,7 +3013,7 @@ async function gsLoad() {
   GSS.url = d.urlApp || "";
   GSS.temporadas = Array.isArray(d.temporadas) ? d.temporadas.map(String) : [];
   GSS.data = { radar: d.radar || {}, plantel: d.plantel || {}, sigilo: d.sigilo || {}, config: d.config || {},
-    jogos: d.jogos || {}, caixa: d.caixa || {}, acoes: d.acoes || {}, equipe: d.equipe || {}, log: d.log || {}, patrocinios: d.patrocinios || {}, planos: d.planos || {} };
+    jogos: d.jogos || {}, caixa: d.caixa || {}, acoes: d.acoes || {}, equipe: d.equipe || {}, log: d.log || {}, patrocinios: d.patrocinios || {}, planos: d.planos || {}, prospeccao: d.prospeccao || {} };
   FILA.itens.forEach(aplicarItemLocal);
   gsEmit();
 }
@@ -4044,8 +4093,15 @@ function resumoPatrocinios() {
   AREAS_PAT.filter(a => a.espacos).forEach(a => espacosDe(a.v).forEach(e => { total++; if (!P.some(c => c.area === a.v && c.espaco === e.id)) livres++; }));
   return { n: P.length, combinado, recebido, falta, total, livres, nRenovar, proposta };
 }
+// Parcelas do patrocinador com data já vencida e ainda não recebidas
+const parcelasAtrasadas = c => c.renovar ? [] : parcelasAbertas(c.parcelas, recebidoPat(c.id)).filter(x => x.data && x.data < hojeISO());
 function cartaoPat(c) {
   const rec = recebidoPat(c.id), val = num(c.valor), pct = val > 0 ? Math.min(100, Math.round(rec / val * 100)) : 0;
+  const atr = parcelasAtrasadas(c);
+  if (atr.length) return cartaoPatBase(c, rec, val, pct).replace("</button>", `<span class="tag bad pat-atraso">⚠ Parcela atrasada: ${money(atr[0].falta)} desde ${dataBR(atr[0].data).slice(0, 5)}</span></button>`);
+  return cartaoPatBase(c, rec, val, pct);
+}
+function cartaoPatBase(c, rec, val, pct) {
   return `<button class="slot filled pat" data-act="pat-abrir" data-id="${esc(c.id)}">
     ${c.espaco ? `<span class="num">${esc(nomeEspaco(c.area, c.espaco) || "Espaço removido").toUpperCase()}</span>` : ""}
     <span class="nm">${esc(c.nome)}</span>
@@ -4055,7 +4111,18 @@ function cartaoPat(c) {
       <span class="meta">${rec >= val - 0.004 ? "✓ Tudo recebido" : `Recebido ${money(rec)} · falta ${money(val - rec)}`}</span>${(() => { const pa = parcelasAbertas(c.parcelas, rec)[0]; return pa && pa.data ? `<span class="meta">Próxima parcela: ${money(pa.falta)} em ${dataBR(pa.data)}</span>` : ""; })()}` : `<span class="meta">Valor não informado</span>`}
   </button>`;
 }
+const PAT_SECS = [
+  { v: "patrocinadores", l: "🤝 Patrocinadores" },
+  { v: "simulador", l: "💲 Simulador de preços" },
+  { v: "empresas", l: "📋 Empresas a procurar" },
+];
 function renderPatrocinios() {
+  const sec = PAT_SECS.some(s => s.v === state.patSec) ? state.patSec : "patrocinadores";
+  const nEmp = state.prospeccao.filter(p => !["fechou", "naoquis"].includes(p.etapa)).length;
+  $("#pat-nav").innerHTML = PAT_SECS.map(s => `<button data-act="pat-sec" data-sec="${s.v}" aria-selected="${s.v === sec}">${s.l}${s.v === "empresas" && nEmp ? ` <span class="count">${nEmp}</span>` : ""}</button>`).join("");
+  PAT_SECS.forEach(s => $("#pat-sec-" + s.v).classList.toggle("hidden", s.v !== sec));
+  if (sec === "simulador") return renderSimuladorPat();
+  if (sec === "empresas") return renderEmpresas();
   const r = resumoPatrocinios();
   $("#pat-kpis").innerHTML = `
     <div class="kpi hero"><div class="lbl">Combinado na temporada</div><div class="val">${money(r.combinado)}</div><div class="foot">${r.n} patrocínio${r.n === 1 ? "" : "s"} fechado${r.n === 1 ? "" : "s"}${r.nRenovar ? ` · ${r.nRenovar} para renovar (propostas somam ${money(r.proposta)})` : ""}</div></div>
@@ -4103,6 +4170,7 @@ function openPatrocinio(c = {}, opts = {}) {
           <span class="hint">Valor e data prevista de cada recebimento. Aparecem em <b>Próximos 30 dias</b> no Financeiro. O que já foi recebido quita as parcelas mais antigas primeiro.</span></div>
         <div class="f full" style="grid-column:1/-1"><label for="pt-comb">O que foi combinado</label><textarea class="input" id="pt-comb" name="combinado" rows="3" placeholder="Ex.: logo no peito do uniforme 1 · 3 parcelas de R$ 1.000 · 1 post por mês no Instagram">${esc(c.combinado || "")}</textarea></div>
       </div>
+      ${editando ? `<div class="pat-acoes">${parcelasAtrasadas(c).length ? `<button type="button" class="btn sm danger" data-act="pat-cobrar" data-id="${esc(c.id)}">💬 Cobrar parcela atrasada</button>` : ""}<button type="button" class="btn sm" data-act="pat-post" data-id="${esc(c.id)}">🎉 Post de agradecimento</button></div>` : ""}
       ${editando ? `<div class="sec-modal"><h4>Recebimentos <button type="button" class="btn sm royal edit-only" data-act="pat-receber" data-id="${esc(c.id)}">💰 Registrar recebimento</button></h4>
         <p class="hint" style="margin:-4px 0 8px">${val > 0 ? `Combinado ${money(val)} · recebido ${money(rec)} · ${rec >= val - 0.004 ? "✓ tudo recebido" : `falta ${money(val - rec)}`}` : `Recebido ${money(rec)}`}. Cada recebimento entra no Caixa como "Patrocínio".</p>
         ${recs.length ? `<ul class="log">${recs.map(l => `<li><time>${dataBR(l.data)}</time><span><b>${money(l.valor)}</b> · ${esc(l.forma || "")}${l.descricao ? ` · ${esc(l.descricao)}` : ""}</span></li>`).join("")}</ul>` : `<p class="hint">Nenhum recebimento ainda.</p>`}</div>` : ""}
@@ -4124,9 +4192,11 @@ function openPatrocinio(c = {}, opts = {}) {
     if (A.espacos && state.patrocinios.some(x => x.id !== c.id && x.area === area && x.espaco === d.espaco)) { al.textContent = "Esse espaço acabou de ser ocupado por outro patrocinador. Feche e confira."; al.classList.remove("hidden"); return; }
     const now = new Date().toISOString();
     d.criadoEm = c.criadoEm || now; d.atualizadoEm = now;
-    if (await saveDoc("patrocinios", c.id || newId("patrocinios"), d)) {
+    const pid = c.id || newId("patrocinios");
+    if (await saveDoc("patrocinios", pid, d)) {
       closeModal(); toast(editando ? "Patrocinador atualizado" : "Patrocinador cadastrado", "good");
       registrar(`${editando ? "editou" : "cadastrou"} o patrocínio de ${d.nome} (${rotuloPat(d)}${d.valor ? `, ${money(d.valor)}` : ""})`);
+      if (opts.empresaId) { const p = find("prospeccao", opts.empresaId); if (p) await opsDoc("prospeccao", p.id, [{ c: ["etapa"], v: "fechou" }, { c: ["patrocinioId"], v: pid }], p); }
     }
   });
 }
@@ -4185,6 +4255,289 @@ function resumoAbaPatrocinios(o) {
   });
   if (!state.patrocinios.length) blocos.push(["• Nenhum patrocinador cadastrado ainda"]);
   return juntarBlocos(blocos);
+}
+
+/* ---------- Simulador de preços do uniforme: quanto cobrar por espaço para cobrir uma % do custo da temporada ---------- */
+const PESO_PADRAO = { peito: 40, "costas-cima": 18, "costas-baixo": 14, calcao: 12, "manga-dir": 8, "manga-esq": 8 };
+const simCfg = () => (state.patCfg || {}).sim || {};
+const chaveEsp = (area, id) => area + ":" + id;
+const pesoEsp = (area, e) => { const p = simCfg().pesos || {}, k = chaveEsp(area, e.id); return k in p ? num(p[k]) : (PESO_PADRAO[e.id] ?? 8); };
+const selEsp = (area, e) => { const s = simCfg().sel || {}, k = chaveEsp(area, e.id); return k in s ? !!s[k] : area === "uniforme1"; };
+const pctSim = () => { const v = simCfg().pct; return v == null || v === "" ? 50 : num(v); };
+const fatorU2 = () => { const v = simCfg().fatorU2; return v == null || v === "" ? 100 : num(v); };
+function calcSimulador() {
+  const o = orcamento(), custo = o.D.previsto, pct = pctSim(), meta = custo * pct / 100, fat = fatorU2() / 100;
+  const linhas = [];
+  AREAS_PAT.filter(a => a.espacos).forEach(a => espacosDe(a.v).forEach(e => {
+    const c = state.patrocinios.find(x => !x.renovar && x.area === a.v && x.espaco === e.id);
+    const peso = pesoEsp(a.v, e), sel = !!c || selEsp(a.v, e);
+    linhas.push({ area: a.v, e, c, peso, sel, pesoEf: peso * (a.v === "uniforme2" ? fat : 1) });
+  }));
+  const soma = linhas.filter(l => l.sel).reduce((s, l) => s + l.pesoEf, 0);
+  linhas.forEach(l => { l.preco = l.sel && soma > 0 ? Math.round(meta * l.pesoEf / soma / 10) * 10 : 0; });
+  const vendido = linhas.filter(l => l.c).reduce((s, l) => s + num(l.c.valor), 0);
+  const nSel = a => linhas.filter(l => l.sel && (!a || l.area === a)).length;
+  return { o, custo, pct, meta, fat, linhas, soma, vendido, falta: Math.max(0, meta - vendido), nSel };
+}
+function renderSimuladorPat() {
+  const s = calcSimulador(), ro = state.readOnly ? "disabled" : "";
+  const tabela = area => {
+    const A = AREA_PAT[area], ls = s.linhas.filter(l => l.area === area);
+    return `<div class="panel" style="margin-top:14px"><div class="pat-h"><h3>${A.ic} ${A.l} <span class="tag neutral">${s.nSel(area)} patrocinador${s.nSel(area) === 1 ? "" : "es"}</span></h3></div>
+      <div class="table-wrap" style="margin-top:0"><table class="sim-tab"><thead><tr><th>Vai ter patrocinador?</th><th class="num">Peso</th><th class="num">Preço sugerido</th><th>Situação</th></tr></thead><tbody>
+      ${ls.map(l => { const k = chaveEsp(area, l.e.id);
+        return `<tr class="${l.sel ? "" : "off"}"><td><label class="sim-sel"><input type="checkbox" data-act="patsim-sel" data-k="${esc(k)}" ${l.sel ? "checked" : ""} ${l.c || state.readOnly ? "disabled" : ""}> ${esc(l.e.nome)}</label></td>
+          <td class="num" data-l="Peso"><input class="input sim-peso" type="number" min="0" step="1" inputmode="numeric" data-act="patsim-peso" data-k="${esc(k)}" value="${l.peso}" ${ro} aria-label="Peso de ${esc(l.e.nome)}"></td>
+          <td class="num" data-l="Preço sugerido"><b>${l.sel ? money(l.preco) : "—"}</b>${num(l.e.preco) > 0 ? `<small>pedido hoje: ${money(l.e.preco)}</small>` : ""}</td>
+          <td data-l="Situação">${l.c ? `<span class="tag good">Fechado: ${esc(l.c.nome)}</span> <small>${money(l.c.valor)}</small>` : l.sel ? `<span class="tag warn">Livre para vender</span>` : `<span class="tag neutral">Sem patrocinador</span>`}</td></tr>`; }).join("")}
+      </tbody></table></div></div>`;
+  };
+  $("#pat-sec-simulador").innerHTML = `
+    <div class="panel" style="margin-top:14px">
+      <h3>💲 Quanto cobrar por cada espaço do uniforme</h3>
+      <p class="hint">Escolha quanto do <b>custo da temporada</b> os patrocínios do uniforme devem pagar, marque <b>quais espaços vão ter patrocinador</b> e o simulador divide o valor pelos espaços. Quanto maior o <b>peso</b>, mais caro o espaço (peito 40 vale 5 vezes uma manga 8). As escolhas ficam salvas para toda a diretoria.</p>
+      ${s.custo > 0 ? "" : `<div class="pj-linha ruim">O custo da temporada ainda está zerado. Cadastre o elenco no Plantel e preencha o <b>Orçamento da temporada</b> no Financeiro.</div>`}
+      <div class="sim-kpis">
+        <div><span>Custo da temporada</span><b>${money(s.custo)}</b><small>${esc(s.o.c.l.toLowerCase())} <br><button class="btn sm ghost" data-act="tab" data-tab="financeiro" data-sec="orcamento" style="height:26px;padding:0 8px;font-size:12px;margin-top:4px">ver no Financeiro →</button></small></div>
+        <div><span>Patrocínio do uniforme cobre</span><b class="sim-pct"><input class="input" type="number" min="0" max="200" step="5" id="sim-pct" data-act="patsim-pct" value="${s.pct}" ${ro} aria-label="Porcentagem do custo"> %</b><small>do custo da temporada</small></div>
+        <div class="dest"><span>Meta com o uniforme</span><b>${money(s.meta)}</b><small>${s.nSel()} patrocinador${s.nSel() === 1 ? "" : "es"} no uniforme</small></div>
+        <div><span>Já fechado</span><b style="color:var(--good)">${money(s.vendido)}</b><small>falta vender ${money(s.falta)}</small></div>
+      </div>
+      <div class="f" style="margin-top:12px;max-width:340px"><label for="sim-fat">O Uniforme 2 vale quanto do Uniforme 1?</label><div style="display:flex;align-items:center;gap:6px"><input class="input" type="number" min="0" max="200" step="5" id="sim-fat" data-act="patsim-fat" value="${fatorU2()}" ${ro} style="width:90px"> %</div><span class="hint">100% = mesmo preço. Ex.: 70% se o uniforme 2 é usado em menos jogos.</span></div>
+    </div>
+    ${tabela("uniforme1")}${tabela("uniforme2")}
+    <div class="panel sim-fim" style="margin-top:14px">
+      <p style="margin:0">Somando os preços sugeridos dos <b>${s.nSel()}</b> espaços marcados: <b>${money(s.linhas.filter(l => l.sel).reduce((t, l) => t + l.preco, 0))}</b> (meta ${money(s.meta)}; os preços são arredondados de 10 em 10).</p>
+      <div class="pj-acoes" style="margin-top:10px"><button class="btn primary edit-only" data-act="patsim-aplicar">✓ Usar estes preços como "valor pedido"</button><button class="btn royal" data-act="pat-proposta">📄 Proposta pronta para mandar</button></div>
+      <p class="hint" style="margin-top:8px">"Usar estes preços" grava o preço sugerido como <b>valor pedido</b> dos espaços <b>livres</b> marcados. É esse valor que aparece na proposta e nos espaços livres. Nada muda nos patrocinadores já fechados.</p>
+    </div>`;
+}
+async function setSim(caminho, v) {
+  if (state.readOnly) return;
+  await opsDoc("config", "patrocinio", [{ c: ["sim", ...caminho], v }], state.patCfg);
+}
+async function aplicarPrecosSim() {
+  const s = calcSimulador(), ops = [];
+  AREAS_PAT.filter(a => a.espacos).forEach(a => {
+    const lista = espacosDe(a.v).map(e => { const l = s.linhas.find(x => x.area === a.v && x.e.id === e.id);
+      return l && l.sel && !l.c && l.preco > 0 ? { ...e, preco: l.preco } : { ...e }; });
+    ops.push({ c: ["espacos", a.v], v: lista });
+  });
+  if (await opsDoc("config", "patrocinio", ops, state.patCfg)) {
+    toast("Preços gravados como valor pedido", "good");
+    registrar(`aplicou os preços do simulador de patrocínio (${s.pct}% do custo da temporada, meta ${money(s.meta)})`);
+  }
+}
+
+/* ---------- Proposta pronta (texto + imagem do uniforme com os espaços livres e o preço) ---------- */
+// Preço de um espaço livre na proposta: o valor pedido; se não houver, o preço do simulador (se o espaço estiver marcado)
+function espacosLivresProposta() {
+  const s = calcSimulador(), out = [];
+  AREAS_PAT.filter(a => a.espacos).forEach(a => espacosDe(a.v).forEach(e => {
+    const l = s.linhas.find(x => x.area === a.v && x.e.id === e.id);
+    if (l.c) return;
+    const preco = num(e.preco) > 0 ? num(e.preco) : l.sel ? l.preco : 0;
+    if (num(e.preco) > 0 || l.sel) out.push({ area: a.v, e, preco });
+  }));
+  return out;
+}
+function textoProposta() {
+  const L = [`⚽ *AMDC FC · Seja nosso patrocinador!*`, ``, `O AMDC FC (Amigos do Chico Futebol Clube), de Sertãozinho, vai disputar o Campeonato Amador ${ANO()}. Estes são os espaços livres no nosso uniforme para a temporada:`];
+  const livres = espacosLivresProposta();
+  ["uniforme1", "uniforme2"].forEach(a => {
+    const ls = livres.filter(x => x.area === a); if (!ls.length) return;
+    L.push(``, `*${AREA_PAT[a].l}*`, ...ls.map(x => `• ${x.e.nome}${x.preco > 0 ? `: ${money(x.preco)}` : ""}`));
+  });
+  if (!livres.length) L.push(``, `(Todos os espaços do uniforme já estão fechados.)`);
+  L.push(``, `Também temos espaço no *banner* do campo e divulgação no nosso *Instagram*.`, ``, `Vamos conversar? 🤝`, `${state.usuario ? state.usuario + " · " : ""}AMDC FC`);
+  return L.join("\n");
+}
+function imagemProposta() {
+  const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const g = cv.getContext("2d"), livres = espacosLivresProposta();
+  g.fillStyle = "#131C47"; g.fillRect(0, 0, W, H);
+  g.fillStyle = "#2747C9"; g.fillRect(0, 0, W, 210);
+  const crest = document.querySelector("img.crest");
+  try { if (crest && crest.complete) g.drawImage(crest, 40, 30, 150, 150); } catch {}
+  g.fillStyle = "#fff"; g.textAlign = "left"; g.font = "bold 58px Arial"; g.fillText("SEJA NOSSO PATROCINADOR", 215, 100);
+  g.font = "30px Arial"; g.fillStyle = "#DDE3FA"; g.fillText(`AMDC FC · Sertãozinho · temporada ${ANO()}`, 215, 150);
+  // camisa (frente e costas) com os espaços
+  const camisa = (cx, cy, titulo, area, lados) => {
+    g.save(); g.translate(cx, cy);
+    g.fillStyle = area === "uniforme2" ? "#FFFFFF" : "#2747C9"; g.strokeStyle = "#FFFFFF"; g.lineWidth = 4;
+    g.beginPath(); g.moveTo(-90, -150); g.lineTo(-175, -105); g.lineTo(-140, -20); g.lineTo(-105, -40); g.lineTo(-105, 150); g.lineTo(105, 150); g.lineTo(105, -40); g.lineTo(140, -20); g.lineTo(175, -105); g.lineTo(90, -150); g.quadraticCurveTo(0, -105, -90, -150); g.closePath(); g.fill(); g.stroke();
+    g.restore();
+    g.fillStyle = "#fff"; g.font = "bold 30px Arial"; g.textAlign = "center"; g.fillText(titulo, cx, cy - 175);
+    lados.forEach(([id, dx, dy, w]) => {
+      const x = livres.find(v => v.area === area && v.e.id === id);
+      const vendido = !x && state.patrocinios.some(c => !c.renovar && c.area === area && c.espaco === id);
+      if (!x && !vendido) return;   // espaço que a diretoria não quer vender: não aparece
+      const h = 50; g.fillStyle = vendido ? "rgba(19,28,71,.55)" : "#FFD54A"; g.fillRect(cx + dx - w / 2, cy + dy - h / 2, w, h);
+      g.fillStyle = vendido ? "#FFFFFF" : "#131C47"; g.font = `bold ${w < 130 ? 16 : 19}px Arial`;
+      g.fillText(vendido ? "VENDIDO" : (x.preco > 0 ? money(x.preco) : "LIVRE"), cx + dx, cy + dy + 6);
+    });
+  };
+  const U = ["uniforme1", "uniforme2"].filter(a => livres.some(x => x.area === a) || state.patrocinios.some(c => c.area === a));
+  const areas = U.length ? U : ["uniforme1"];
+  areas.forEach((a, i) => {
+    const y = areas.length === 1 ? 560 : 470 + i * 430, cxF = 330, cxC = 750;
+    camisa(cxF, y, `${AREA_PAT[a].l} · frente`, a, [["peito", 0, 0, 160], ["manga-dir", -136, -66, 112], ["manga-esq", 136, -66, 112]]);
+    camisa(cxC, y, `${AREA_PAT[a].l} · costas`, a, [["costas-cima", 0, -60, 160], ["costas-baixo", 0, 80, 160]]);
+  });
+  // lista completa (inclui calção e espaços criados pela diretoria)
+  let y = areas.length === 1 ? 830 : 1180;
+  g.textAlign = "left"; g.font = "bold 26px Arial"; g.fillStyle = "#FFD54A";
+  const linhas = livres.map(x => `${AREA_PAT[x.area].l} · ${x.e.nome}${x.preco > 0 ? ": " + money(x.preco) : ""}`);
+  if (areas.length === 1) { g.fillText("Espaços livres", 60, y); y += 42; g.font = "26px Arial"; g.fillStyle = "#fff"; linhas.slice(0, 10).forEach(t => { g.fillText("• " + t, 60, y); y += 38; }); }
+  else { g.font = "22px Arial"; g.fillStyle = "#fff"; const t = livres.filter(x => !["peito", "manga-dir", "manga-esq", "costas-cima", "costas-baixo"].includes(x.e.id)).map(x => `${AREA_PAT[x.area].l} · ${x.e.nome}${x.preco > 0 ? ": " + money(x.preco) : ""}`); if (t.length) g.fillText("Também livres: " + t.join(" · ").slice(0, 80), 60, y); }
+  g.textAlign = "center"; g.font = "24px Arial"; g.fillStyle = "#C9D1F2";
+  g.fillText("Amarelo = espaço livre (valor da temporada) · Banner no campo e Instagram também disponíveis", W / 2, H - 40);
+  return cv.toDataURL("image/png");
+}
+function abrirProposta(tel) {
+  const url = imagemProposta(), texto = textoProposta();
+  const dig = String(tel || "").replace(/\D/g, ""), wa = WA_BASE + (dig ? (dig.length <= 11 ? "55" + dig : dig) : "") + "?text=" + encodeURIComponent(texto);
+  openModal(`<div class="modal wide" id="pat-prop"><div class="modal-head"><div><h3>Proposta pronta</h3><p>Imagem do uniforme com os espaços livres e o texto de apresentação</p></div><button type="button" class="x" data-act="close" aria-label="Fechar">✕</button></div>
+    <div class="modal-body"><div class="prop-grid"><img src="${url}" alt="Proposta de patrocínio" class="prop-img"><div><textarea class="summary" id="sum-text" readonly></textarea>
+      <p class="hint">1) Mande a imagem (⬇ Baixar ou Compartilhar). 2) Depois mande o texto (Copiar ou Abrir no WhatsApp). Os preços vêm do <b>valor pedido</b> de cada espaço livre (ou do simulador).</p></div></div></div>
+    <div class="modal-foot"><a class="btn" href="${url}" download="proposta-amdc.png" data-act="link">⬇ Baixar imagem</a><button class="btn" data-act="img-compartilhar" data-nome="proposta-amdc.png">Compartilhar imagem</button><span class="spacer"></span><a class="btn" id="sum-wa" href="${wa}" target="_blank" rel="noopener" data-act="link">Abrir no WhatsApp</a><button class="btn primary" data-act="sum-copy">Copiar texto</button></div></div>`);
+  $("#sum-text").value = texto; state.imgAtual = url;
+  registrar("gerou a proposta de patrocínio");
+}
+async function compartilharImagem(nome) {
+  try {
+    const blob = await (await fetch(state.imgAtual)).blob();
+    const file = new File([blob], nome || "amdc.png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "AMDC FC" }); return; }
+  } catch (e) { if (e && e.name === "AbortError") return; }
+  toast("Este aparelho não compartilha direto daqui. Use ⬇ Baixar e envie pelo WhatsApp.", "bad");
+}
+
+/* ---------- Cobrar parcela atrasada e post de agradecimento ---------- */
+function linkWaPara(tel, texto) {
+  const dig = String(tel || "").replace(/\D/g, "");
+  return WA_BASE + (dig ? (dig.length <= 11 ? "55" + dig : dig) : "") + "?text=" + encodeURIComponent(texto);
+}
+function cobrarParcela(id) {
+  const c = find("patrocinios", id); if (!c) return;
+  const atr = parcelasAtrasadas(c); if (!atr.length) return;
+  const tot = atr.reduce((s, x) => s + x.falta, 0);
+  const texto = [`Olá, ${c.nome}! Tudo bem?`, ``, `Aqui é ${state.usuario || "a diretoria"}, do AMDC FC. Passando para lembrar ${atr.length === 1 ? `da parcela do patrocínio de *${money(atr[0].falta)}*, prevista para ${dataBR(atr[0].data)}` : `das parcelas do patrocínio que estão em aberto (${atr.map(x => `${money(x.falta)} de ${dataBR(x.data)}`).join(", ")}), total de *${money(tot)}*`}.`, ``, `Qualquer dúvida, estou à disposição. Obrigado pela parceria com o AMDC! ⚽`].join("\n");
+  abrirTexto("Cobrar parcela atrasada", c.contato ? `Abre a conversa com ${c.nome} (${c.contato})` : "Sem telefone no cadastro: escolha o contato no WhatsApp", texto);
+  $("#sum-wa").href = linkWaPara(c.contato, texto);
+  registrar(`gerou a cobrança da parcela atrasada de ${c.nome}`);
+}
+function imagemAgradecimento(c) {
+  const W = 1080, H = 1080, cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const g = cv.getContext("2d");
+  const gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, "#131C47"); gr.addColorStop(1, "#2747C9"); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  const crest = document.querySelector("img.crest");
+  try { if (crest && crest.complete) g.drawImage(crest, W / 2 - 130, 90, 260, 260); } catch {}
+  g.textAlign = "center"; g.fillStyle = "#fff";
+  g.font = "bold 96px Arial"; g.fillText("OBRIGADO,", W / 2, 500);
+  let tam = 88; g.font = `bold ${tam}px Arial`; const nome = String(c.nome || "").toUpperCase();
+  while (g.measureText(nome).width > W - 120 && tam > 40) { tam -= 4; g.font = `bold ${tam}px Arial`; }
+  g.fillStyle = "#FFD54A"; g.fillText(nome, W / 2, 610);
+  g.fillStyle = "#fff"; g.font = "40px Arial"; g.fillText("pela parceria com o AMDC FC!", W / 2, 700);
+  g.font = "32px Arial"; g.fillStyle = "#DDE3FA"; g.fillText(`Patrocinador ${ANO()} · ${rotuloPat(c)}`, W / 2, 790);
+  g.font = "bold 30px Arial"; g.fillStyle = "#fff"; g.fillText("AMIGOS DO CHICO FUTEBOL CLUBE · SERTÃOZINHO", W / 2, H - 80);
+  return cv.toDataURL("image/png");
+}
+function postAgradecimento(id) {
+  const c = find("patrocinios", id); if (!c) return;
+  const url = imagemAgradecimento(c);
+  const texto = [`🤝 *Obrigado, ${c.nome}!*`, ``, `${c.nome} é patrocinador do AMDC FC na temporada ${ANO()} (${rotuloPat(c)}). Muito obrigado por acreditar no nosso time e no futebol amador de Sertãozinho! 💙🤍`, ``, `Prestigie quem apoia o AMDC! ⚽`].join("\n");
+  openModal(`<div class="modal wide" id="pat-postm"><div class="modal-head"><div><h3>Post de agradecimento</h3><p>Imagem e texto para o Instagram e os grupos</p></div><button type="button" class="x" data-act="close" aria-label="Fechar">✕</button></div>
+    <div class="modal-body"><div class="prop-grid"><img src="${url}" alt="Agradecimento a ${esc(c.nome)}" class="prop-img"><div><textarea class="summary" id="sum-text" readonly></textarea><p class="hint">Mande a imagem e o texto como legenda. Dá para editar o texto depois de copiar.</p></div></div></div>
+    <div class="modal-foot"><button class="btn ghost" data-act="pat-abrir" data-id="${esc(c.id)}">← Voltar</button><a class="btn" href="${url}" download="obrigado-${esc(String(c.nome).toLowerCase().replace(/[^a-z0-9]+/g, "-"))}.png" data-act="link">⬇ Baixar imagem</a><button class="btn" data-act="img-compartilhar" data-nome="obrigado-patrocinador.png">Compartilhar imagem</button><span class="spacer"></span><a class="btn" id="sum-wa" href="#" target="_blank" rel="noopener" data-act="link">Abrir no WhatsApp</a><button class="btn primary" data-act="sum-copy">Copiar texto</button></div></div>`);
+  $("#sum-text").value = texto; $("#sum-wa").href = WA_BASE + "?text=" + encodeURIComponent(texto); state.imgAtual = url;
+  registrar(`gerou o post de agradecimento a ${c.nome}`);
+}
+
+/* ---------- Empresas a procurar (prospecção de patrocínio) ---------- */
+const ETAPAS_EMP = [
+  { v: "procurar", l: "A procurar", ic: "📌" }, { v: "visitei", l: "Já conversamos", ic: "🗣️" }, { v: "proposta", l: "Proposta enviada", ic: "📄" },
+  { v: "fechou", l: "Fechou", ic: "✅" }, { v: "naoquis", l: "Não quis", ic: "✖" },
+];
+const ETAPA_EMP = Object.fromEntries(ETAPAS_EMP.map(e => [e.v, e]));
+const empAtiva = p => !["fechou", "naoquis"].includes(p.etapa);
+const diasSemContato = p => p.ultimoContato ? -diasAte(p.ultimoContato) : null;
+const empAlerta = p => empAtiva(p) && (p.etapa || "procurar") !== "procurar" && (diasSemContato(p) == null || diasSemContato(p) >= ALERTA_DIAS);
+function renderEmpresas() {
+  const f = state.empFiltro || "todas", eu = state.usuario || "";
+  let lista = [...state.prospeccao];
+  if (f === "minhas") lista = lista.filter(p => p.responsavel && p.responsavel === eu);
+  if (f === "alerta") lista = lista.filter(empAlerta);
+  const ordem = p => ETAPAS_EMP.findIndex(e => e.v === (p.etapa || "procurar"));
+  lista.sort((a, b) => (empAlerta(b) - empAlerta(a)) || ordem(a) - ordem(b) || String(a.nome).localeCompare(b.nome, "pt-BR"));
+  const cont = v => state.prospeccao.filter(p => (p.etapa || "procurar") === v).length, nAl = state.prospeccao.filter(empAlerta).length;
+  const card = p => { const e = ETAPA_EMP[p.etapa || "procurar"], d = diasSemContato(p);
+    return `<div class="emp ${empAlerta(p) ? "alerta" : ""} ${empAtiva(p) ? "" : "fim"}">
+      <button class="emp-tx" data-act="emp-abrir" data-id="${esc(p.id)}"><b>${esc(p.nome)}</b><small>${[p.ramo, p.interesse ? "quer: " + p.interesse : "", p.responsavel ? "cuida: " + p.responsavel : "sem responsável"].filter(Boolean).map(esc).join(" · ")}</small>
+        <small class="${empAlerta(p) ? "emp-al" : ""}">${d == null ? "Nenhum contato registrado" : d === 0 ? "Último contato: hoje" : d === 1 ? "Último contato: ontem" : `Último contato: há ${d} dias`}${empAlerta(p) ? ` · ⚠ ${ALERTA_DIAS}+ dias sem retorno` : ""}</small></button>
+      <div class="emp-acts"><select class="select sm" data-act="emp-etapa" data-id="${esc(p.id)}" aria-label="Etapa" ${state.readOnly ? "disabled" : ""}>${ETAPAS_EMP.map(x => `<option value="${x.v}" ${x.v === (p.etapa || "procurar") ? "selected" : ""}>${x.ic} ${x.l}</option>`).join("")}</select>
+        ${empAtiva(p) ? `<button class="btn sm edit-only" data-act="emp-contato" data-id="${esc(p.id)}">✓ Contato hoje</button><button class="btn sm" data-act="emp-proposta" data-id="${esc(p.id)}">📄 Proposta</button>` : ""}
+        ${p.etapa === "fechou" && !p.patrocinioId ? `<button class="btn sm royal edit-only" data-act="emp-cadastrar" data-id="${esc(p.id)}">Cadastrar patrocinador</button>` : ""}</div></div>`; };
+  $("#pat-sec-empresas").innerHTML = `
+    <div class="panel" style="margin-top:14px">
+      <div class="pat-h"><h3>📋 Empresas a procurar</h3><button class="btn sm primary edit-only" data-act="emp-nova">＋ Adicionar empresa</button></div>
+      <p class="hint">Lista das empresas que a diretoria quer procurar, com a etapa de cada uma e quem está cuidando. Se ninguém falar com a empresa por ${ALERTA_DIAS} dias depois do primeiro contato, ela fica com aviso vermelho. Quando fechar, toque em <b>Cadastrar patrocinador</b>.</p>
+      <div class="emp-funil">${ETAPAS_EMP.map(e => `<div><span>${e.ic} ${e.l}</span><b>${cont(e.v)}</b></div>`).join("")}</div>
+      <div class="emp-filtros seg-mini pj-cmp-modo">${[["todas", "Todas"], ["minhas", `Minhas${eu ? "" : " (escolha quem está usando)"}`], ["alerta", `⚠ Sem retorno (${nAl})`]].map(([v, l]) => `<button class="${f === v ? "on" : ""}" data-act="emp-filtro" data-v="${v}">${l}</button>`).join("")}</div>
+      <div class="emp-lista">${lista.map(card).join("") || `<div class="empty-state">${state.prospeccao.length ? "Nenhuma empresa neste filtro." : "Nenhuma empresa ainda. Toque em <b>＋ Adicionar empresa</b> para começar a lista."}</div>`}</div>
+    </div>`;
+}
+function openEmpresa(p = {}) {
+  const ed = !!p.id, dir = state.equipe.filter(m => ["presidente", "vice", "diretoria"].includes(m.papel)).map(m => m.nome).sort((a, b) => a.localeCompare(b, "pt-BR"));
+  openModal(`<form class="modal" id="emp-form" novalidate><div class="modal-head"><div><h3>${ed ? esc(p.nome) : "Nova empresa"}</h3><p>Empresa que a diretoria quer procurar para patrocinar</p></div><button type="button" class="x" data-act="close" aria-label="Fechar">✕</button></div>
+    <div class="modal-body"><div class="form-alert hidden" id="form-alert"></div><div class="grid2">
+      <div class="f full" style="grid-column:1/-1"><label for="em-nome">Empresa</label><input class="input" id="em-nome" name="nome" value="${esc(p.nome || "")}" placeholder="Ex.: Auto Peças X"></div>
+      <div class="f"><label for="em-ramo">Ramo</label><input class="input" id="em-ramo" name="ramo" value="${esc(p.ramo || "")}" placeholder="Ex.: mercado, oficina, academia"></div>
+      ${contatoField(p)}
+      <div class="f"><label for="em-resp">Quem da diretoria vai cuidar</label><select class="select" id="em-resp" name="responsavel"><option value="">Ninguém ainda</option>${dir.map(n => `<option ${n === p.responsavel ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></div>
+      <div class="f"><label for="em-etapa">Etapa</label><select class="select" id="em-etapa" name="etapa">${ETAPAS_EMP.map(x => `<option value="${x.v}" ${x.v === (p.etapa || "procurar") ? "selected" : ""}>${x.ic} ${x.l}</option>`).join("")}</select></div>
+      <div class="f"><label for="em-ult">Último contato</label><input class="input" id="em-ult" name="ultimoContato" type="date" value="${esc(p.ultimoContato || "")}" max="${hojeISO()}"></div>
+      <div class="f"><label for="em-int">Interesse</label><input class="input" id="em-int" name="interesse" value="${esc(p.interesse || "")}" placeholder="Ex.: peito do uniforme 1, banner"></div>
+      <div class="f full" style="grid-column:1/-1"><label for="em-obs">Anotações</label><textarea class="input" id="em-obs" name="obs" rows="3" placeholder="Ex.: falar com o dono no sábado; pediu proposta por escrito">${esc(p.obs || "")}</textarea></div>
+    </div></div>
+    <div class="modal-foot">${ed ? `<button type="button" class="btn danger edit-only" data-act="emp-excluir" data-id="${esc(p.id)}">Excluir</button>` : ""}<span class="spacer"></span><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn primary edit-only" id="save-btn">${ed ? "Salvar" : "Adicionar"}</button></div></form>`);
+  const form = $("#emp-form");
+  if (state.readOnly) form.querySelectorAll("input,select,textarea").forEach(x => { x.disabled = true; });
+  form.addEventListener("input", e => { if (e.target.name === "contato") e.target.value = telFormat(e.target.value); });
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const v = n => String(form.querySelector(`[name="${n}"]`)?.value ?? "").trim();
+    const d = { nome: v("nome").replace(/\s+/g, " "), ramo: v("ramo"), contato: telFormat(v("contato")), responsavel: v("responsavel"), etapa: ETAPA_EMP[v("etapa")] ? v("etapa") : "procurar", ultimoContato: v("ultimoContato"), interesse: v("interesse"), obs: v("obs") };
+    if (!d.nome) { const al = $("#form-alert"); al.textContent = "Informe o nome da empresa."; al.classList.remove("hidden"); return; }
+    const now = new Date().toISOString();
+    const ok = ed ? await salvarMudancas("prospeccao", p.id, { ...d, atualizadoEm: now }, p) : await saveDoc("prospeccao", newId("prospeccao"), { ...d, criadoEm: now, atualizadoEm: now });
+    if (ok) { closeModal(); toast(ed ? "Empresa atualizada" : "Empresa adicionada", "good"); registrar(`${ed ? "atualizou" : "adicionou"} a empresa ${d.nome} na lista de patrocínio (${ETAPA_EMP[d.etapa].l})`); }
+  });
+}
+async function setEtapaEmp(id, etapa) {
+  const p = find("prospeccao", id); if (!p || !ETAPA_EMP[etapa] || state.readOnly) return;
+  if (await opsDoc("prospeccao", id, [{ c: ["etapa"], v: etapa }, { c: ["ultimoContato"], v: hojeISO() }], p)) registrar(`mudou ${p.nome} para "${ETAPA_EMP[etapa].l}" (patrocínio)`);
+}
+async function contatoHojeEmp(id) {
+  const p = find("prospeccao", id); if (!p) return;
+  if (await opsDoc("prospeccao", id, [{ c: ["ultimoContato"], v: hojeISO() }], p)) { toast(`Contato com ${p.nome} registrado`, "good"); registrar(`registrou contato com ${p.nome} (patrocínio)`); }
+}
+async function excluirEmpresa(id) {
+  const p = find("prospeccao", id); if (!p) return;
+  if (!await confirmBox({ title: "Excluir empresa", text: `<p style="margin:0">Tirar <b>${esc(p.nome)}</b> da lista de empresas a procurar?</p>`, ok: "Excluir" })) { openEmpresa(p); return; }
+  if (await deleteDoc("prospeccao", id)) { toast("Empresa excluída"); registrar(`excluiu a empresa ${p.nome} da lista de patrocínio`); }
+}
+// Fechou: escolher onde a empresa vai aparecer e abrir o cadastro de patrocinador já preenchido
+function cadastrarDaEmpresa(id) {
+  const p = find("prospeccao", id); if (!p) return;
+  const ops = [];
+  AREAS_PAT.forEach(a => {
+    if (a.espacos) espacosDe(a.v).forEach(e => { if (!state.patrocinios.some(c => c.area === a.v && c.espaco === e.id)) ops.push({ area: a.v, espaco: e.id, l: `${a.ic} ${a.l} · ${e.nome}` }); });
+    else ops.push({ area: a.v, espaco: "", l: `${a.ic} ${a.l}` });
+  });
+  state.empCad = p.id;
+  openModal(`<div class="modal small"><div class="modal-head"><div><h3>${esc(p.nome)} fechou! 🎉</h3><p>Onde vai aparecer o patrocínio?</p></div><button type="button" class="x" data-act="close" aria-label="Fechar">✕</button></div>
+    <div class="modal-body"><div class="emp-onde">${ops.map(o => `<button class="btn" data-act="emp-onde" data-area="${o.area}" data-espaco="${esc(o.espaco)}">${esc(o.l)}</button>`).join("")}</div></div></div>`);
 }
 
 /* =========================================================
@@ -5562,7 +5915,7 @@ document.addEventListener("click", async e => {
   if (!el) return;
   const act = el.dataset.act, id = el.dataset.id;
   if (act === "prazo-set") return;
-  if (act === "plano-abrir" || act === "plano-formacao" || act === "plano-jogo" || act === "plano-cmp" || act === "convoc-toggle" || act === "convoc-campo") return;
+  if (act === "plano-abrir" || act === "plano-formacao" || act === "plano-jogo" || act === "plano-cmp" || act === "convoc-toggle" || act === "convoc-campo" || act === "patsim-pct" || act === "patsim-fat" || act === "patsim-peso" || act === "patsim-sel" || act === "emp-etapa") return;
   if (act === "link" || act === "status-quick" || act === "prio-quick" || act === "cmp-add" || act === "pres-toggle" || act === "extra-set" || act === "sim-toggle" || act === "orc-set") return;
   if (act === "cmp-toggle" || act === "cmp-remove") {
     toggleCompare(el.dataset.col, id);
@@ -5599,6 +5952,25 @@ document.addEventListener("click", async e => {
   if (act === "plano-cmp-modo") { if (state.cmpPlano) state.cmpPlano.modo = el.dataset.v; return renderComparar(); }
   if (act === "convoc-msg") return mensagemConvocacao();
   if (act === "pix-copiar") return copiarPix(id);
+  if (act === "pat-sec") { state.patSec = el.dataset.sec; return renderAll(); }
+  if (act === "pat-proposta") return abrirProposta("");
+  if (act === "img-compartilhar") return compartilharImagem(el.dataset.nome);
+  if (act === "pat-cobrar") return cobrarParcela(id);
+  if (act === "pat-post") return postAgradecimento(id);
+  if (act === "patsim-aplicar") { if (state.readOnly) return; return aplicarPrecosSim(); }
+  if (act === "emp-nova") { if (state.readOnly) return; return openEmpresa({ responsavel: state.usuario && state.equipe.some(m => m.nome === state.usuario) ? state.usuario : "" }); }
+  if (act === "emp-abrir") { const p = find("prospeccao", id); if (p) openEmpresa(p); return; }
+  if (act === "emp-contato") { if (state.readOnly) return; return contatoHojeEmp(id); }
+  if (act === "emp-excluir") { if (state.readOnly) return; return excluirEmpresa(id); }
+  if (act === "emp-filtro") { state.empFiltro = el.dataset.v; return renderEmpresas(); }
+  if (act === "emp-cadastrar") { if (state.readOnly) return; return cadastrarDaEmpresa(id); }
+  if (act === "emp-onde") { const p = find("prospeccao", state.empCad); if (p) openPatrocinio({ nome: p.nome, contato: p.contato }, { area: el.dataset.area, espaco: el.dataset.espaco, empresaId: p.id }); return; }
+  if (act === "emp-proposta") {
+    const p = find("prospeccao", id); if (!p) return;
+    abrirProposta(p.contato);
+    if (!state.readOnly && ["procurar", "visitei"].includes(p.etapa || "procurar")) { await opsDoc("prospeccao", id, [{ c: ["etapa"], v: "proposta" }, { c: ["ultimoContato"], v: hojeISO() }], p); registrar(`mandou a proposta para ${p.nome} (patrocínio)`); }
+    return;
+  }
   if (act === "plano-compartilhar") return compartilharImagemPlano();
   if (act === "plano-excluir") {
     const pl = planoAtual(); if (!pl.id) return;
@@ -5881,6 +6253,17 @@ document.addEventListener("change", async e => {
     state.plano = d ? { ...JSON.parse(JSON.stringify(d)), id: d.id } : planoVazio(planoAtual().formacao);
     state.planoSujo = false; renderPlano(); return;
   }
+  const psm = e.target.closest('[data-act^="patsim-"]');
+  if (psm && psm.dataset.act !== "patsim-aplicar") {
+    if (state.readOnly) return;
+    const a = psm.dataset.act;
+    if (a === "patsim-pct") return setSim(["pct"], Math.max(0, Math.min(200, num(psm.value))));
+    if (a === "patsim-fat") return setSim(["fatorU2"], Math.max(0, Math.min(200, num(psm.value))));
+    if (a === "patsim-peso") return setSim(["pesos", psm.dataset.k], Math.max(0, num(psm.value)));
+    if (a === "patsim-sel") return setSim(["sel", psm.dataset.k], !!psm.checked);
+  }
+  const emt = e.target.closest('[data-act="emp-etapa"]');
+  if (emt) return setEtapaEmp(emt.dataset.id, emt.value);
   const pjg = e.target.closest('[data-act="plano-jogo"]');
   if (pjg) { planoAtual().jogoId = pjg.value; return marcarSujo(); }
   const pcm = e.target.closest('[data-act="plano-cmp"]');
