@@ -1048,7 +1048,9 @@ body.readonly .slot.empty{pointer-events:none;opacity:.7}
   .bonus-row .select{grid-column:1/3}
   .cards{grid-template-columns:1fr}
   .slots{grid-template-columns:repeat(2,1fr)}
-  .posmap{grid-template-columns:1fr 1fr}
+  .posmap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .posmap .pos{min-width:0}
+  .posmap .pos-foot .tag{white-space:normal}
   .tab .yr{display:none}
   .tabs{gap:4px}
   .tabs .tools{gap:6px}
@@ -1076,6 +1078,38 @@ body.readonly .slot.empty{pointer-events:none;opacity:.7}
   .backdrop{padding:10px 6px}
   .ideal-grid{grid-template-columns:1fr}
   .budget-head .big{font-size:24px}
+}
+/* Gols do AMDC e artilharia */
+.gols-resumo{margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.gols{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.gol-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.gol-row small{display:block;font-size:11.5px;color:var(--muted)}
+.gol-row.on .gol-nm{font-weight:700}
+.gol-bt{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.gol-bt b{min-width:22px;text-align:center;font-family:"Barlow Condensed";font-size:20px}
+.gol-bt button{width:38px;height:34px;border-radius:9px;border:1.5px solid var(--line);background:#fff;font-size:17px;font-weight:800;color:var(--royal);cursor:pointer}
+.gol-bt button:disabled{opacity:.35;cursor:default}
+.gol-row.on .gol-bt b{color:var(--good)}
+.jg-gols{display:block;margin-top:2px;color:var(--navy);font-weight:600}
+.art-l{list-style:none;margin:0;padding:0}
+.art-l li{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.art-l li:last-child{border-bottom:0}
+.art-pos{font-family:"Barlow Condensed";font-weight:800;font-size:18px;color:var(--royal);min-width:30px}
+.art-nm{flex:1;min-width:0}
+.art-nm small{display:block;font-size:12px;color:var(--muted)}
+.art-l b{font-family:"Barlow Condensed";font-size:19px;white-space:nowrap}
+/* Atleta machucado */
+.mach-form{background:var(--bad-soft, #FDECEC);border-radius:10px;padding:10px 12px;margin:6px 0;display:flex;flex-direction:column;gap:6px}
+.mach-form label{font-weight:700;font-size:13.5px}
+.mach-bts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.mach-home{margin-top:10px;font-size:14px;color:#fff;background:rgba(229,72,77,.22);border-radius:9px;padding:7px 10px}
+.mach-home small{color:#C9D1F2}
+.pres label.mach .nm{text-decoration:line-through;text-decoration-color:var(--bad)}
+.pres label.mach small{color:var(--bad)}
+.jog.mach .bola{opacity:.55;border-color:var(--bad)}
+.jog .mach-ic{position:absolute;bottom:14px;left:calc(50% + 10px);font-size:14px;line-height:1}
+@media (max-width:640px){
+  .gols{grid-template-columns:1fr}
 }
 </style>
 </head>
@@ -1130,6 +1164,7 @@ body.readonly .slot.empty{pointer-events:none;opacity:.7}
       <div class="toolbar"><button class="btn edit-only" id="btn-gerar-rodadas" data-act="gerar-rodadas">⚡ Gerar as 11 rodadas da 1ª fase</button><button class="btn primary edit-only" data-act="novo-jogo">＋ Adicionar jogo</button></div>
     </div>
     <div id="jogos-lista"></div>
+    <div id="jogos-artilharia"></div>
   </section>
 
   <!-- ================= FINANCEIRO ================= -->
@@ -1781,6 +1816,12 @@ function resumoPlantel() {
 const vagasLivres = (origem, exceptId) =>
   VAGAS[origem] - state.plantel.filter(p => p.origem === origem && p.id !== exceptId).length;
 
+// Atleta machucado: { desde, volta (opcional), por, em }. Não tira do plantel nem da folha; só avisa onde ele aparece.
+const machucado = p => p && p.machucado && p.machucado.desde ? p.machucado : null;
+const machTexto = p => { const m = machucado(p); return !m ? "" : `machucado${m.volta ? ` · volta prevista ${dataBR(m.volta).slice(0, 5)}` : ""}`; };
+const machucados = () => state.plantel.filter(machucado).sort((a, b) => String(machucado(a).volta || "9").localeCompare(machucado(b).volta || "9") || String(a.nome).localeCompare(b.nome, "pt-BR"));
+const TAMANHOS = ["PP", "P", "M", "G", "GG", "XGG"];
+const tamanhoField = (id, val) => `<div class="f"><label for="${id}">Tamanho do uniforme</label><select class="select" id="${id}" name="tamanho"><option value="">Ainda não sei</option>${TAMANHOS.map(t => `<option ${t === val ? "selected" : ""}>${t}</option>`).join("")}</select></div>`;
 /* =========================================================
    Render
    ========================================================= */
@@ -1919,6 +1960,7 @@ function renderPlantel() {
             <span class="num">VAGA ${n} · ${esc(POS_SIGLA[p.posicao] || "—")}${p.posicao2 ? `/${esc(POS_SIGLA[p.posicao2] || "")}` : ""}</span>
             <span class="nm">${esc(p.nome)}</span>
             <span class="meta">${esc(p.posicao || "")}${p.posicao2 ? ` / ${esc(p.posicao2)}` : ""}${id != null ? ` · ${id} anos` : ""}</span>
+            ${machucado(p) ? `<span class="tag bad" style="align-self:flex-start;font-size:10.5px;padding:2px 7px" title="${esc(machTexto(p))}">🩹 Machucado${machucado(p).volta ? ` · volta ${dataBR(machucado(p).volta).slice(0, 5)}` : ""}</span>` : ""}
             ${pendencias(p).length ? `<span class="tag warn" style="align-self:flex-start;font-size:10.5px;padding:2px 7px" title="Falta: ${esc(pendencias(p).join(", "))}">Docs pendentes</span>` : ""}
             <span class="money">${money(custoJogo(p))}<small style="font-size:13px;color:var(--muted);font-weight:600"> /jogo</small></span>
           </button>`);
@@ -1954,7 +1996,7 @@ function renderPlantel() {
   const body = rows.map(p => {
     const ap = aptoAtleta(p), pd = pendencias(p);
     return `<tr data-act="edit-plantel" data-id="${esc(p.id)}">
-      <td><div class="strong">${esc(p.nome)}</div><div class="small">${temCpf(p) ? `CPF ${cpfTela(p)}` : state.readOnly ? "CPF restrito" : "CPF pendente"} · ${p.nascimento ? dataBR(p.nascimento) : "nascimento pendente"}</div>${p.contato ? `<div style="margin-top:2px">${contatoHTML(p.contato)}</div>` : ""}</td>
+      <td><div class="strong">${esc(p.nome)}${machucado(p) ? ` <span class="tag bad" style="font-size:10.5px;padding:1px 6px">🩹 ${esc(machTexto(p))}</span>` : ""}</div><div class="small">${temCpf(p) ? `CPF ${cpfTela(p)}` : state.readOnly ? "CPF restrito" : "CPF pendente"} · ${p.nascimento ? dataBR(p.nascimento) : "nascimento pendente"}</div>${p.contato ? `<div style="margin-top:2px">${contatoHTML(p.contato)}</div>` : ""}</td>
       <td>${esc(p.posicao || "—")}${p.posicao2 ? `<div class="small">2ª: ${esc(p.posicao2)}</div>` : ""}</td>
       <td><span class="tag ${p.origem === "sertaozinho" ? "sz" : "fora"}">${ORIGEM_LABEL[p.origem] || "—"}</span></td>
       <td class="num">${idade(p.nascimento) ?? "—"}</td>
@@ -2888,6 +2930,7 @@ const getHelp = () => [
       <li><b>Pagamento:</b> o financeiro toca em <b>Pago · Pix</b> ou <b>Dinheiro</b>. O valor fica guardado e entra no Caixa automaticamente. O prazo é a <b>quarta-feira depois do jogo</b>: enquanto faltar alguém, o jogo mostra "N atletas para pagar · prazo" (fica vermelho no último dia e depois do prazo).</li>
       <li><b>Chave Pix:</b> cadastre no Plantel (campo "Chave Pix" do atleta). Na folha aparece a chave de cada um com o botão <b>📋 Copiar Pix</b>.</li>
       <li><b>💬 Ficha de pagamento (Pix)</b> monta, para o WhatsApp do financeiro, todos que foram ao jogo com o valor e a chave Pix de quem falta pagar, com ✅ para quem já foi pago. É para o financeiro: <b>não mande no grupo dos atletas</b>.</li>
+      <li><b>⚽ Gols do AMDC:</b> depois do jogo, toque em <b>＋</b> ao lado de quem fez gol (só aparece quem jogou). Quem tem bônus "por gol" já recebe na folha. A <b>🏆 Artilharia</b> fica embaixo do calendário, e <b>💬 Resultado para o grupo</b> monta o texto com o placar e os gols, sem valores.</li>
     </ol>
     <div class="hl">A <b>previsão da temporada</b> mostra quanto o plantel custa se o time cair na 1ª fase (${J1()} jogos), nas quartas, na semi ou se chegar à final (${J1() + J2()} jogos).</div>` },
   { id: "financeiro", ic: "📊", t: "Financeiro: planejar e acompanhar", h: `
@@ -2925,6 +2968,7 @@ const getHelp = () => [
       <li><b>Valor variável</b> (ex.: o Bilucão, que paga os salários): fica fora da meta e das somas.</li>
       <li><b>Ajustar espaços e preços</b> muda nome, quantidade de cotas e preço de tabela. Os contratos já fechados não mudam.</li>
       <li><b>Logo da empresa:</b> no cadastro do patrocinador, toque em <b>📎 Enviar logo</b> e escolha o arquivo que a empresa mandou (de preferência o original: PDF, AI, SVG, CDR ou PNG grande, até 5 MB). Fica guardado no Google Drive do clube. Quem ainda não mandou aparece com <b>Falta a logo</b>. Em cada peça, <b>⬇ Baixar logos</b> junta todas num arquivo .zip para mandar à confecção.</li>
+      <li><b>📋 Lista de tamanhos:</b> nos uniformes, na comissão e na diretoria, junta o tamanho de cada um (P, M, G…) para mandar à confecção, com quem ainda não informou. O tamanho é preenchido no cadastro do atleta (Plantel) e no da equipe (Liga).</li>
       <li><b>🔒 Fechar peça:</b> use quando a arte daquela peça for para a confecção. Depois de fechada, não dá mais para cadastrar, trocar ou tirar marcas nem mudar espaços. As cotas não vendidas saem do "Ainda para vender". Recebimentos, parcelas, valor, contato e logo continuam normais. Se a arte for refeita, dá para <b>Reabrir</b> (fica no histórico).</li>
       <li><b>💰 Registrar recebimento</b> lança a entrada no Caixa como "Patrocínio", ligada ao patrocinador. Assim a aba mostra <b>combinado × recebido × falta receber</b>, sem lançar duas vezes.</li>
     </ol>
@@ -3022,6 +3066,8 @@ const getHelp = () => [
       <dt>Custos de entrada</dt><dd>Luvas + bônus garantidos. Ficam fora do gasto por jogo (e do teto), mas entram no custo total da temporada no Financeiro.</dd>
       <dt>Docs pendentes</dt><dd>Atleta cadastrado sem nome completo, CPF ou data de nascimento. Os dados são necessários para a inscrição na liga — complete assim que possível.</dd>
       <dt>Chuteira</dt><dd>Se o clube fornece chuteira ao atleta (sim/não).</dd>
+      <dt>Tamanho do uniforme</dt><dd>PP, P, M, G, GG ou XGG. Pode ficar para depois. Vai para a <b>📋 Lista de tamanhos</b> da aba Patrocínios.</dd>
+      <dt>🩹 Machucado</dt><dd>Na ficha do atleta (toque no nome dele), <b>Marcar machucado</b>, com a volta prevista se souberem. Ele aparece com a etiqueta vermelha no Plantel, riscado na convocação, avisado no Plano de jogo e no Início. Continua no plantel e na folha. Quando voltar, toque em <b>Voltou</b>.</dd>
       <dt>Investimento total previsto</dt><dd>Temporada + luvas + bônus garantidos — usado na comparação.</dd>
     </dl>` },
   { id: "resumo", ic: "💬", t: "Resumo para WhatsApp", h: `
@@ -3411,6 +3457,7 @@ function renderJogos() {
   { const c = cenarioAtual(), pl = planoElenco(state.plantel, c);
     $("#jogos-cenarios").innerHTML = `<div class="fin-strip">📊 <span>Previsão com o elenco (${esc(c.l.toLowerCase())}): <b>${money(pl.jogos)}</b> em ${pl.j1 + pl.j2} jogos · ${money(pl.porJogo)} por jogo</span><button class="btn sm" data-act="tab" data-tab="financeiro" data-sec="plano">Ver planejamento no Financeiro →</button></div>`; }
 
+  renderArtilharia();
   if (!state.jogos.length) {
     $("#jogos-lista").innerHTML = `<div class="panel"><div class="empty-state"><b>Nenhum jogo cadastrado</b>Toque em <b>⚡ Gerar as 11 rodadas da 1ª fase</b> para criar o calendário (adversários e datas podem ser preenchidos depois).</div></div>`;
     return;
@@ -3427,7 +3474,7 @@ function renderJogos() {
         : fo.linhas.length ? `<span class="tag good">✓ Folha paga</span>` : `<span class="tag warn">Marcar presença</span>`;
       return `<button class="jogo" data-act="jogo-abrir" data-id="${esc(j.id)}">
         <div class="rd">${esc(rotuloJogo(j))}<small>${dataJogoBR(j)}</small></div>
-        <div class="adv">${j.mando === "fora" ? "@ " : "vs "}${esc(j.adversario || "Adversário a definir")}<small>${esc(j.local || "Local a definir")}${real ? ` · ${fo.linhas.length} presente${fo.linhas.length === 1 ? "" : "s"} · folha ${money(fo.total)}` : ""}</small></div>
+        <div class="adv">${j.mando === "fora" ? "@ " : "vs "}${esc(j.adversario || "Adversário a definir")}<small>${esc(j.local || "Local a definir")}${real ? ` · ${fo.linhas.length} presente${fo.linhas.length === 1 ? "" : "s"} · folha ${money(fo.total)}` : ""}${marcadores(j).length ? `<span class="jg-gols">⚽ ${esc(marcadores(j).map(m => nomeGol({ ...m, j })).join(", "))}</span>` : ""}</small></div>
         <div class="st">${temPlacar(j) ? `<span class="placar">${num(j.placarNos)} × ${num(j.placarEles)}</span>` : ""}${st}</div>
       </button>`;
     }).join("")}</div>`).join("");
@@ -3560,7 +3607,7 @@ function renderConfirmacao(j) {
     : `Mande o link no grupo dos atletas: cada um toca no próprio nome e responde <b>Vou</b> ou <b>Não vou</b>.`;
   box.innerHTML = `<div class="conf-resumo"><span class="tag good">✅ ${k.vao.length} vão</span><span class="tag bad">❌ ${k.nao.length} não vão</span><span class="tag neutral">⏳ ${k.sem.length} sem resposta</span></div>
     <p class="hint" style="margin:8px 0 10px">${status} ${fim ? "" : `Se alguém responder por mensagem, toque em ✅ ou ❌ ao lado do nome.`}</p>
-    <div class="conf-list">${[...k.vao, ...k.nao, ...k.sem].map(p => { const r = k.resp(p); return `<div class="conf-row ${r}"><span>${lkAtl(p.id, firstLast(p.nome))}<small>${esc(POS_SIGLA[p.posicao] || "")}</small></span>
+    <div class="conf-list">${[...k.vao, ...k.nao, ...k.sem].map(p => { const r = k.resp(p); return `<div class="conf-row ${r}"><span>${lkAtl(p.id, firstLast(p.nome))}<small>${esc(POS_SIGLA[p.posicao] || "")}${machucado(p) ? " · 🩹 machucado" : ""}</small></span>
       <span class="conf-bt"><button class="${r === "vou" ? "on" : ""}" data-act="conf-set" data-id="${esc(p.id)}" data-resp="vou" aria-label="Vai" ${fim || state.readOnly ? "disabled" : ""}>✅</button><button class="${r === "nao" ? "on" : ""}" data-act="conf-set" data-id="${esc(p.id)}" data-resp="nao" aria-label="Não vai" ${fim || state.readOnly ? "disabled" : ""}>❌</button></span></div>`; }).join("")}</div>`;
 }
 
@@ -3583,6 +3630,9 @@ function openJogo(id) {
       <div class="sec-modal"><h4>4. Quem compareceu <span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm edit-only" data-act="pres-confirmados">Copiar confirmados</button><button class="btn sm edit-only" data-act="pres-todos">Marcar todos</button><button class="btn sm ghost edit-only" data-act="pres-limpar">Limpar</button></span></h4>
         <p class="hint" style="margin:-4px 0 10px">Toque no nome de quem foi ao jogo. Só quem compareceu entra na folha de pagamento.</p>
         <div id="jg-pres"></div></div>
+      <div class="sec-modal" id="jg-gols-sec"><h4>⚽ Gols do AMDC <button class="btn sm royal" data-act="resultado-msg">💬 Resultado para o grupo</button></h4>
+        <p class="hint" style="margin:-4px 0 10px">Toque em ＋ para cada gol de quem jogou. Quem tem bônus por gol já recebe na folha.</p>
+        <div id="jg-gols"></div></div>
       <div class="sec-modal"><h4>5. Folha de pagamento <span style="display:flex;gap:6px"><button class="btn sm" data-act="folha-whats">💬 Ficha de pagamento (Pix)</button></span></h4>
         <div id="jg-folha"></div></div>
       <div class="sec-modal"><h4>6. Custo real do jogo <button class="btn sm edit-only" data-act="lanc-novo" data-tipo="saida" data-jogo="${esc(id)}">＋ Gasto deste jogo</button></h4>
@@ -3613,11 +3663,12 @@ function renderJogoModal() {
   renderConfirmacao(j);
   renderConvocacao(j);
   renderCustoJogo(j);
+  renderGols(j);
   const pres = new Set(j.presentes || []), pg = j.pagamentos || {};
   const atletas = [...state.plantel].sort((a, b) => (POSICOES.indexOf(a.posicao) - POSICOES.indexOf(b.posicao)) || String(a.nome).localeCompare(b.nome, "pt-BR"));
   $("#jg-pres").innerHTML = atletas.length ? `<div class="pres">${atletas.map(p => {
     const on = pres.has(p.id), lock = !!pg[p.id];
-    return `<label class="${on ? "on" : ""} ${lock ? "lock" : ""}" title="${lock ? "Já pago — desfaça o pagamento para tirar da lista" : ""}"><input type="checkbox" data-act="pres-toggle" data-id="${esc(p.id)}" ${on ? "checked" : ""} ${lock || state.readOnly ? "disabled" : ""}><span>${esc(p.nome)}<small>${esc(POS_SIGLA[p.posicao] || "")} · ${p.origem === "fora" ? "de fora" : "Sertãozinho"}</small></span></label>`;
+    return `<label class="${on ? "on" : ""} ${lock ? "lock" : ""}" title="${lock ? "Já pago — desfaça o pagamento para tirar da lista" : ""}"><input type="checkbox" data-act="pres-toggle" data-id="${esc(p.id)}" ${on ? "checked" : ""} ${lock || state.readOnly ? "disabled" : ""}><span>${esc(p.nome)}<small>${machucado(p) ? "🩹 machucado · " : ""}${esc(POS_SIGLA[p.posicao] || "")} · ${p.origem === "fora" ? "de fora" : "Sertãozinho"}</small></span></label>`;
   }).join("")}</div>` : `<div class="empty-state">Cadastre atletas no Plantel para marcar presença.</div>`;
 
   const fo = folhaJogo(j);
@@ -3665,7 +3716,7 @@ function renderConvocacao(j) {
   const ic = p => ({ vou: "✅", nao: "❌" })[k.resp(p)] || "⏳";
   const n = state.plantel.filter(p => sel.has(p.id)).length;
   box.innerHTML = `<p class="hint" style="margin:4px 0 10px">Toque no nome de cada convocado. Ao lado do nome: ✅ confirmou · ❌ não vai · ⏳ sem resposta. <b id="cv-total">${n} convocado${n === 1 ? "" : "s"}</b>.</p>
-    <div class="pres">${atletasPorPosicao().map(p => `<label class="${sel.has(p.id) ? "on" : ""}"><input type="checkbox" data-act="convoc-toggle" data-id="${esc(p.id)}" ${sel.has(p.id) ? "checked" : ""} ${state.readOnly ? "disabled" : ""}><span>${ic(p)} ${esc(p.nome)}<small>${esc(POS_SIGLA[p.posicao] || "")} · ${p.origem === "fora" ? "de fora" : "Sertãozinho"}</small></span></label>`).join("")}</div>`;
+    <div class="pres">${atletasPorPosicao().map(p => `<label class="${sel.has(p.id) ? "on" : ""}${machucado(p) ? " mach" : ""}"><input type="checkbox" data-act="convoc-toggle" data-id="${esc(p.id)}" ${sel.has(p.id) ? "checked" : ""} ${state.readOnly ? "disabled" : ""}><span>${ic(p)} <span class="nm">${esc(p.nome)}</span><small>${machucado(p) ? `🩹 ${esc(machTexto(p))} · ` : ""}${esc(POS_SIGLA[p.posicao] || "")} · ${p.origem === "fora" ? "de fora" : "Sertãozinho"}</small></span></label>`).join("")}</div>`;
 }
 async function toggleConvocado(id, on) {
   const j = find("jogos", state.jogoOpen); if (!j) return;
@@ -3705,7 +3756,74 @@ async function setExtra(id, bonus, qtd) {
 async function togglePresenca(id, on) {
   const j = find("jogos", state.jogoOpen); if (!j) return;
   if (!on && (j.pagamentos || {})[id]) { toast("Esse atleta já foi pago. Desfaça o pagamento antes.", "bad"); renderJogoModal(); return; }
-  await opsDoc("jogos", j.id, [on ? { c: ["presentes"], add: [id] } : { c: ["presentes"], remove: [id] }], j);
+  const ops = [on ? { c: ["presentes"], add: [id] } : { c: ["presentes"], remove: [id] }];
+  if (!on && golsDe(j, id)) ops.push({ c: ["gols", id], del: true });   // quem não jogou não tem gol
+  await opsDoc("jogos", j.id, ops, j);
+}
+
+/* ---------- Gols do AMDC e artilharia ---------- */
+const golsDe = (j, id) => (j.presentes || []).includes(id) ? Math.max(0, Math.round(num((j.gols || {})[id]))) : 0;
+const totalGols = j => (j.presentes || []).reduce((s, id) => s + golsDe(j, id), 0);
+const ehBonusGol = b => tipoBonus(b) === "ocorrencia" && /(^|[^a-zà-ú])gols?([^a-zà-ú]|$)/i.test(String(b.nome || ""));
+const marcadores = j => (j.presentes || []).filter(id => golsDe(j, id)).map(id => ({ id, p: find("plantel", id), n: golsDe(j, id) }))
+  .sort((a, b) => b.n - a.n || String(a.p ? a.p.nome : "").localeCompare(b.p ? b.p.nome : "", "pt-BR"));
+const nomeGol = m => `${m.p ? firstLast(m.p.nome) : (((m.j && (m.j.pagamentos || {})[m.id]) || {}).nome) || "atleta removido"}${m.n > 1 ? ` (${m.n})` : ""}`;
+function artilharia() {
+  const t = {};
+  state.jogos.forEach(j => (j.presentes || []).forEach(id => { const n = golsDe(j, id); if (!n) return; t[id] = t[id] || { id, gols: 0, jogos: 0 }; t[id].gols += n; t[id].jogos++; }));
+  return Object.values(t).map(x => ({ ...x, p: find("plantel", x.id) })).filter(x => x.p)
+    .sort((a, b) => b.gols - a.gols || a.jogos - b.jogos || String(a.p.nome).localeCompare(b.p.nome, "pt-BR"));
+}
+const golsAtleta = id => state.jogos.reduce((s, j) => s + golsDe(j, id), 0);
+function renderArtilharia() {
+  const box = $("#jogos-artilharia"); if (!box) return;
+  const A = artilharia();
+  box.innerHTML = `<div class="panel artilharia" style="margin-top:14px"><h3>🏆 Artilharia ${esc(ANO())}${A.length ? ` <span class="tag neutral">${A.reduce((s, x) => s + x.gols, 0)} gols</span>` : ""}</h3>
+    ${A.length ? `<ol class="art-l">${A.map((x, i) => `<li><span class="art-pos">${i + 1}º</span><span class="art-nm">${lkAtl(x.id, x.p.nome)}<small>${esc(POS_SIGLA[x.p.posicao] || "")} · ${x.jogos} jogo${x.jogos === 1 ? "" : "s"} com gol</small></span><b>${x.gols} gol${x.gols === 1 ? "" : "s"}</b></li>`).join("")}</ol>`
+      : `<p class="hint">Ninguém marcou gol ainda. Depois de cada jogo, abra o jogo e marque em <b>⚽ Gols do AMDC</b> quem fez gol.</p>`}</div>`;
+}
+function renderGols(j) {
+  const box = $("#jg-gols"); if (!box) return;
+  const pres = (j.presentes || []).map(id => ({ id, p: find("plantel", id) })).filter(x => x.p)
+    .sort((a, b) => (POSICOES.indexOf(a.p.posicao) - POSICOES.indexOf(b.p.posicao)) || String(a.p.nome).localeCompare(b.p.nome, "pt-BR"));
+  if (!pres.length) { box.innerHTML = `<div class="empty-state">Marque quem compareceu (passo 4) para marcar os gols.</div>`; return; }
+  const tot = totalGols(j), pl = temPlacar(j) ? num(j.placarNos) : null;
+  const aviso = pl == null ? `<span class="tag neutral">${tot} gol${tot === 1 ? "" : "s"} marcado${tot === 1 ? "" : "s"}</span> <span class="hint">Preencha o placar em "1. Dados do jogo".</span>`
+    : tot === pl ? `<span class="tag good">✓ ${tot} gol${tot === 1 ? "" : "s"}, igual ao placar</span>`
+    : tot < pl ? `<span class="tag warn">${tot} de ${pl} gols do placar marcados</span>${tot ? ` <span class="hint">Se foi gol contra do adversário, pode deixar assim.</span>` : ""}`
+    : `<span class="tag bad">${tot} gols marcados, mas o placar diz ${pl}</span>`;
+  box.innerHTML = `<div class="gols-resumo">${aviso}</div><div class="gols">${pres.map(({ id, p }) => { const n = golsDe(j, id), bg = (p.bonus || []).find(ehBonusGol), pago = (j.pagamentos || {})[id];
+    return `<div class="gol-row${n ? " on" : ""}"><span class="gol-nm">${lkAtl(id, p.nome)}<small>${esc(POS_SIGLA[p.posicao] || "")}${bg ? ` · bônus por gol ${money(num(bg.valor))}${pago ? " (já pago)" : ""}` : ""}</small></span>
+      <span class="gol-bt"><button type="button" data-act="gol-menos" data-id="${esc(id)}" aria-label="Tirar um gol de ${esc(firstLast(p.nome))}" ${!n || state.readOnly ? "disabled" : ""}>−</button><b>${n}</b><button type="button" data-act="gol-mais" data-id="${esc(id)}" aria-label="Mais um gol de ${esc(firstLast(p.nome))}" ${state.readOnly ? "disabled" : ""}>＋</button></span></div>`; }).join("")}</div>`;
+}
+const logGols = {};
+async function mudarGols(id, delta) {
+  const j = find("jogos", state.jogoOpen), p = find("plantel", id); if (!j || !p || !(j.presentes || []).includes(id)) return;
+  const n = Math.max(0, Math.min(30, golsDe(j, id) + delta));
+  if (n === golsDe(j, id)) return;
+  const ops = [n ? { c: ["gols", id], v: n } : { c: ["gols", id], del: true }];
+  // Bônus por gol: a quantidade da folha acompanha os gols (enquanto o atleta não foi pago)
+  const bg = (p.bonus || []).find(ehBonusGol);
+  if (bg && !(j.pagamentos || {})[id]) ops.push(n ? { c: ["extras", id, bg.nome], v: n } : { c: ["extras", id, bg.nome], del: true });
+  if (!await opsDoc("jogos", j.id, ops, j)) return;
+  // Histórico: um registro só depois que param de tocar (não um por toque)
+  const k = j.id + "|" + id;
+  clearTimeout((logGols[k] || {}).t);
+  logGols[k] = { t: setTimeout(() => { delete logGols[k]; const jj = find("jogos", j.id); if (jj) registrar(`marcou ${golsDe(jj, id)} gol${golsDe(jj, id) === 1 ? "" : "s"} de ${p.nome} em ${rotuloJogo(jj)}`); }, 2500) };
+}
+function textoResultado(j) {
+  const ms = marcadores(j).map(m => ({ ...m, j }));
+  const L = [`⚽ *AMDC FC ${num(j.placarNos)} x ${num(j.placarEles)} ${j.adversario || "adversário"}*`, `${rotuloJogo(j)} · ${FASES[j.fase] || ""}${j.data ? ` · ${dataLonga(j.data)}` : ""}`];
+  if (ms.length) L.push(``, `*Gols:* ${ms.map(nomeGol).join(", ")}`);
+  const A = artilharia().slice(0, 3);
+  if (A.length) L.push(``, `🏆 *Artilharia:* ${A.map(x => `${firstLast(x.p.nome)} ${x.gols}`).join(" · ")}`);
+  L.push(``, `Vamos, AMDC! 💙`);
+  return L.join("\n");
+}
+function mensagemResultado() {
+  const j = find("jogos", state.jogoOpen); if (!j) return;
+  if (!temPlacar(j)) { toast("Preencha o placar em \"1. Dados do jogo\" e toque em Salvar dados.", "bad"); return; }
+  abrirTexto("Resultado para o grupo", "Sem valores: pode mandar no grupo dos atletas ou nas redes", textoResultado(j), j.id);
 }
 async function marcarPagamento(id, forma) {
   const j = find("jogos", state.jogoOpen); if (!j) return;
@@ -4056,6 +4174,7 @@ function openMembro(m = {}) {
       <div class="f"><label for="mb-papel">Cargo</label><select class="select" id="mb-papel" name="papel">${Object.entries(PAPEIS).map(([v, l]) => `<option value="${v}" ${v === (m.papel || "diretoria") ? "selected" : ""}>${l}</option>`).join("")}</select></div>
       <div class="f"><label for="mb-funcao">Função</label><input class="input" id="mb-funcao" name="funcao" value="${esc(m.funcao || "")}" placeholder="Ex.: técnico, financeiro, massagista"></div>
       ${contatoField(m)}
+      ${tamanhoField("mb-tamanho", m.tamanho || "")}
       <div class="f"><span class="lab">Cadastro no Copa Fácil</span>${seg("copaFacil", [{ value: "sim", label: "Feito" }, { value: "nao", label: "Pendente" }], m.copaFacil ? "sim" : "nao")}</div>
     </div></div>
     <div class="modal-foot">${m.id ? `<button type="button" class="btn danger" data-act="membro-excluir" data-id="${esc(m.id)}">Excluir</button>` : ""}<span class="spacer"></span><button type="button" class="btn" data-act="close">Cancelar</button><button class="btn primary" id="save-btn">Salvar</button></div></form>`);
@@ -4064,7 +4183,7 @@ function openMembro(m = {}) {
   f.addEventListener("submit", async e => {
     e.preventDefault();
     const v = n => String(f.querySelector(`[name="${n}"]`)?.value ?? "").trim();
-    const d = { nome: v("nome"), papel: v("papel"), funcao: v("funcao"), contato: telFormat(v("contato")), copaFacil: f.querySelector('[name="copaFacil"]:checked')?.value === "sim", criadoEm: m.criadoEm || new Date().toISOString(), atualizadoEm: new Date().toISOString() };
+    const d = { nome: v("nome"), papel: v("papel"), funcao: v("funcao"), contato: telFormat(v("contato")), copaFacil: f.querySelector('[name="copaFacil"]:checked')?.value === "sim", tamanho: TAMANHOS.includes(v("tamanho")) ? v("tamanho") : "", criadoEm: m.criadoEm || new Date().toISOString(), atualizadoEm: new Date().toISOString() };
     if (!d.nome) { toast("Informe o nome", "bad"); return; }
     if (await saveDoc("equipe", m.id || newId("equipe"), d)) { closeModal(); toast("Membro salvo", "good"); registrar(`${m.id ? "editou" : "adicionou"} ${d.nome} (${PAPEIS[d.papel]})`); }
   });
@@ -4170,8 +4289,8 @@ function renderInicio() {
       <div class="home-col">
         <div class="next-game" id="home-jogo">${contagem}
           <div class="lbl">Próximo jogo</div>
-          ${px ? `<div class="vs">${px.mando === "fora" ? "@ " : "vs "}${esc(px.adversario || "Adversário a definir")}</div><div class="meta">${esc(rotuloJogo(px))} · ${FASES[px.fase]} · ${px.data ? esc(dataLonga(px.data)) + (px.hora ? ` · ${esc(px.hora)}` : "") : "Data a definir"}${px.local ? ` · ${esc(px.local)}` : ""}</div>${conf}<button class="btn sm" data-act="jogo-abrir" data-id="${esc(px.id)}">Ver presença e convocação</button>`
-            : `<div class="vs">Sem jogo marcado</div><div class="meta">Crie o calendário na aba Jogos</div><button class="btn sm" data-act="tab" data-tab="jogos">Criar o calendário em Jogos</button>`}
+          ${px ? `<div class="vs">${px.mando === "fora" ? "@ " : "vs "}${esc(px.adversario || "Adversário a definir")}</div><div class="meta">${esc(rotuloJogo(px))} · ${FASES[px.fase]} · ${px.data ? esc(dataLonga(px.data)) + (px.hora ? ` · ${esc(px.hora)}` : "") : "Data a definir"}${px.local ? ` · ${esc(px.local)}` : ""}</div>${conf}${machucadosHTML()}<button class="btn sm" data-act="jogo-abrir" data-id="${esc(px.id)}">Ver presença e convocação</button>`
+            : `<div class="vs">Sem jogo marcado</div><div class="meta">Crie o calendário na aba Jogos</div>${machucadosHTML()}<button class="btn sm" data-act="tab" data-tab="jogos">Criar o calendário em Jogos</button>`}
           ${semanaHTML()}
         </div>
         <div class="panel" id="home-ativ"><h3>🕑 Últimas atividades</h3>
@@ -4213,7 +4332,7 @@ const juntarE = L => L.length <= 1 ? L.join("") : L.slice(0, -1).join(", ") + " 
 /* ---------- Painel por cima da tela (ficha do atleta e "de onde vem") ---------- */
 function abrirSheet(tipo, id) { state.sheet = { tipo, id }; renderSheet(); }
 function fecharSheet() {
-  state.sheet = null;
+  state.sheet = null; state.machForm = null;
   const r = $("#sheet-root"); if (r) r.innerHTML = "";
   if (!$("#modal-root").innerHTML) document.body.style.overflow = "";
 }
@@ -4243,23 +4362,27 @@ function fichaAtletaHTML(id) {
   const luvas = num(p.assinatura), luvasPg = luvasPagoValor(p);
   const px = resumoJogos().proximo, resp = px ? confJogo(px).resp(p) : "";
   const pl = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
-  const tags = `<div class="fi-tags"><span class="tag ${p.origem === "fora" ? "fora" : "sz"}">${esc(ORIGEM_LABEL[p.origem] || "Origem ?")}</span>${p.posicao ? `<span class="tag neutral">${esc(POS_SIGLA[p.posicao] || "")} · ${esc(p.posicao)}</span>` : ""}${anos != null ? `<span class="tag neutral">${anos} anos</span>` : ""}</div>`;
+  const tags = `<div class="fi-tags"><span class="tag ${p.origem === "fora" ? "fora" : "sz"}">${esc(ORIGEM_LABEL[p.origem] || "Origem ?")}</span>${p.posicao ? `<span class="tag neutral">${esc(POS_SIGLA[p.posicao] || "")} · ${esc(p.posicao)}</span>` : ""}${anos != null ? `<span class="tag neutral">${anos} anos</span>` : ""}${machucado(p) ? `<span class="tag bad">🩹 Machucado</span>` : ""}</div>`;
   const contrato = fiLinha(`<b>${money(num(p.porJogo))}</b> por jogo${num(p.gasolina) ? ` + ${money(num(p.gasolina))} de gasolina` : ""}${temFase2(p) ? ` · 2ª fase: ${money(num(p.porJogo2))}` : ""}`)
     + ((p.bonus || []).length ? fiLinha(p.bonus.map(b => esc(bonusTexto(b))).join(" · "), "fi-s") : "")
     + (luvas > 0.004 ? fiLinha(`Luvas: ${money(luvas)} combinadas · ${luvasPg >= luvas - 0.004 ? `<span class="fi-ok">✓ tudo pago</span>` : `<span class="fi-bad">falta pagar ${money(luvas - luvasPg)}</span>`}`, "fi-s") : "");
   const pagamento = fiLinha(pix ? `Pix: <b>${esc(pix)}</b>` : `<span class="fi-bad">Sem chave Pix no cadastro</span>`)
     + fiLinha(pagos.length ? `Já recebeu ${money(recebido)} em ${pl(pagos.length, "jogo", "jogos")}` : "Ainda não recebeu por nenhum jogo", "fi-s")
     + devendo.map(d => fiLinha(`${lkJogo(d.j, rotuloJogo(d.j))}: <span class="fi-bad">falta pagar ${money(d.v)}</span>`, "fi-s")).join("");
-  const jogosTx = fiLinha(disputados.length ? `Foi a <b>${foi.length}</b> de ${pl(disputados.length, "jogo disputado", "jogos disputados")}` : "Nenhum jogo disputado ainda")
+  const gols = golsAtleta(id), m = machucado(p);
+  const machTx = m ? fiLinha(`<span class="fi-bad">🩹 Machucado desde ${dataBR(m.desde).slice(0, 5)}${m.volta ? ` · volta prevista ${dataLonga(m.volta)}` : " · sem data para voltar"}</span>${m.por ? `<small class="fi-s"> · marcado por ${esc(m.por)}</small>` : ""}`) : "";
+  const machForm = state.machForm === id && !m ? `<div class="mach-form edit-only"><label for="mach-volta">Volta prevista <span class="hint">(opcional)</span></label><input class="input" type="date" id="mach-volta" min="${hojeISO()}"><div class="mach-bts"><button type="button" class="btn sm ghost" data-act="mach-cancelar">Cancelar</button><button type="button" class="btn sm danger" data-act="mach-salvar" data-id="${esc(id)}">🩹 Confirmar machucado</button></div></div>` : "";
+  const jogosTx = machTx + machForm + fiLinha(disputados.length ? `Foi a <b>${foi.length}</b> de ${pl(disputados.length, "jogo disputado", "jogos disputados")}${gols ? ` · ⚽ <b>${gols}</b> gol${gols === 1 ? "" : "s"}` : ""}` : "Nenhum jogo disputado ainda")
     + (px ? fiLinha(`${lkJogo(px, rotuloJogo(px))}: ${resp === "vou" ? `<span class="fi-ok">✅ confirmou</span>` : resp === "nao" ? `<span class="fi-bad">❌ não vai</span>` : "⏳ sem resposta"}`, "fi-s") : "");
   const liga = ap.ok ? fiLinha(`<span class="fi-ok">✓ Apto a jogar</span>`) : fiLinha(`<span class="fi-bad">Não apto · falta ${esc(juntarE(faltaLiga(p)))}</span>`);
   const cadastro = pend.length ? fiBloco("Cadastro", fiLinha(`<span class="fi-bad">Incompleto · falta ${esc(juntarE(pend))}</span>`)) : "";
   const contato = fiLinha(p.contato ? contatoHTML(p.contato) : `<span class="fi-s">Sem contato no cadastro</span>`)
+    + fiLinha(p.tamanho ? `Uniforme: <b>${esc(p.tamanho)}</b>` : `<span class="fi-s">Tamanho do uniforme não informado</span>`, "fi-s")
     + (p.chuteira ? fiLinha(`Chuteira: ${p.chuteiraEntrega === "entregue" ? `<span class="fi-ok">✓ entregue</span>` : `<span class="fi-warn">combinada, entrega não confirmada</span>`}`, "fi-s") : "")
     + (p.obs ? fiLinha(esc(p.obs), "fi-s") : "");
   return `${sheetHead(p.nome, "", tags)}
     <div class="sheet-body">${fiBloco("Contrato", contrato)}${fiBloco("Pagamento", pagamento)}${fiBloco("Jogos", jogosTx)}${fiBloco("Liga", liga)}${cadastro}${fiBloco("Contato", contato)}</div>
-    <div class="sheet-foot">${pix ? `<button type="button" class="btn" data-act="pix-copiar" data-id="${esc(id)}">📋 Copiar Pix</button>` : ""}<button type="button" class="btn primary edit-only" data-act="edit-plantel" data-id="${esc(id)}">Editar no Plantel</button></div>`;
+    <div class="sheet-foot">${m ? `<button type="button" class="btn edit-only" data-act="mach-voltou" data-id="${esc(id)}">✓ Voltou (tirar machucado)</button>` : state.machForm === id ? "" : `<button type="button" class="btn edit-only" data-act="mach-abrir" data-id="${esc(id)}">🩹 Marcar machucado</button>`}${pix ? `<button type="button" class="btn" data-act="pix-copiar" data-id="${esc(id)}">📋 Copiar Pix</button>` : ""}<button type="button" class="btn primary edit-only" data-act="edit-plantel" data-id="${esc(id)}">Editar no Plantel</button></div>`;
 }
 
 /* ---------- De onde vem cada número do saldo ---------- */
@@ -4351,6 +4474,32 @@ function semanaHTML() {
     <span class="sm-tx"><b>${esc(p.t)}</b><small>${esc(p.s)}${TX[p.st] ? ` · <em>${TX[p.st]}</em>` : ""}</small></span></button></li>`).join("")}</ol></div>`;
 }
 
+
+/* ---------- Atleta machucado (marcado na ficha) ---------- */
+function abrirMachucado(id) { state.machForm = id; renderSheet(); setTimeout(() => { const i = $("#mach-volta"); if (i) i.focus(); }, 30); }
+async function salvarMachucado(id) {
+  const p = find("plantel", id); if (!p) return;
+  const volta = String(($("#mach-volta") || {}).value || "");
+  if (volta && volta < hojeISO()) { toast("A volta prevista não pode ser antes de hoje.", "bad"); return; }
+  const v = { desde: hojeISO(), volta, por: state.usuario || "", em: new Date().toISOString() };
+  if (await opsDoc("plantel", id, [{ c: ["machucado"], v }], p)) {
+    state.machForm = null; renderSheet();
+    toast(`${firstLast(p.nome)} marcado como machucado`, "good");
+    registrar(`marcou ${p.nome} como machucado${volta ? ` (volta prevista ${dataBR(volta)})` : ""}`);
+  }
+}
+async function tirarMachucado(id) {
+  const p = find("plantel", id); if (!p || !machucado(p)) return;
+  if (await opsDoc("plantel", id, [{ c: ["machucado"], del: true }], p)) {
+    renderSheet(); toast(`${firstLast(p.nome)} voltou: não está mais machucado`, "good");
+    registrar(`tirou ${p.nome} da lista de machucados (voltou)`);
+  }
+}
+// Início: quem está machucado (aparece no quadro do próximo jogo)
+function machucadosHTML() {
+  const L = machucados(); if (!L.length) return "";
+  return `<div class="mach-home" id="home-mach">🩹 <b>Machucado${L.length === 1 ? "" : "s"}:</b> ${L.map(p => `${lkAtl(p.id, firstLast(p.nome))}${machucado(p).volta ? ` <small>(volta ${dataBR(machucado(p).volta).slice(0, 5)})</small>` : ""}`).join(", ")}</div>`;
+}
 /* =========================================================
    PATROCÍNIOS: tabela de cotas (8 peças, preço de tabela por cota)
    Tabela da diretoria de 07/12/2026 (artes "Sua marca no nosso time").
@@ -4496,7 +4645,7 @@ function blocoPeca(a) {
   const logos = LOGO_APP() && daPeca.length ? `<span class="pat-logos ${nLogo < daPeca.length ? "falta" : ""}">🖼 ${nLogo} de ${daPeca.length} logo${daPeca.length === 1 ? "" : "s"}</span>${nLogo ? `<button class="btn sm" data-act="pat-logos-zip" data-area="${a.v}">⬇ Baixar logos</button>` : ""}` : "";
   return `<div class="slot-group${F ? " pat-fechada" : ""}" id="pat-peca-${a.v}"><div class="pat-h"><h3>${a.ic} ${a.l} ${F ? `<span class="tag good pat-tag-fechada">🔒 Fechada</span>` : `<span class="tag ${st.qtd && st.vend >= st.qtd ? "good" : "neutral"}">${st.vend} de ${st.qtd} cota${st.qtd === 1 ? "" : "s"}</span>`}</h3>
       <span class="pat-peca-tot">${F ? `vendido <b>${money(st.contr)}</b> · ${st.vend} cota${st.vend === 1 ? "" : "s"}${st.naoVendidas ? ` · ${st.naoVendidas} não vendida${st.naoVendidas === 1 ? "" : "s"} ${st.naoVendidas === 1 ? "ficou" : "ficaram"} de fora` : ""}` : `vendido <b>${money(st.contr)}</b> · para vender <b>${money(st.pot)}</b>`}</span>
-      ${logos}
+      ${logos}${TAM_PECAS[a.v] ? `<button class="btn sm" data-act="pat-tamanhos" data-area="${a.v}">📋 Lista de tamanhos</button>` : ""}
       ${F ? `<span class="pat-fech-tx">fechada em ${dataBR(diaLocal(F.em))}${F.por ? ` por ${esc(F.por)}` : ""}</span><button class="btn sm ghost edit-only" data-act="pat-reabrir" data-area="${a.v}">Reabrir</button>`
         : `<button class="btn sm edit-only" data-act="pat-espacos" data-area="${a.v}">Ajustar espaços e preços</button><button class="btn sm edit-only" data-act="pat-fechar" data-area="${a.v}">🔒 Fechar peça</button>`}</div>
     ${simples.length ? `<div class="slots">${simples.join("")}</div>` : ""}${grades.join("")}</div>`;
@@ -5044,6 +5193,34 @@ function cadastrarDaEmpresa(id) {
     <div class="modal-body"><div class="emp-onde">${ops.map(o => `<button class="btn" data-act="emp-onde" data-area="${o.area}" data-espaco="${esc(o.espaco)}">${esc(o.l)}</button>`).join("")}</div></div></div>`);
 }
 
+
+/* ---------- Lista de tamanhos para a confecção (atletas e equipe) ---------- */
+const TAM_PECAS = { uniforme1: ["atletas"], uniforme2: ["atletas"], chegada: ["atletas", "comissao", "diretoria"], comissao: ["comissao"], diretoria: ["diretoria"] };
+const TAM_GRUPO = { atletas: "Atletas", comissao: "Comissão técnica", diretoria: "Diretoria" };
+function pessoasDaPeca(area) {
+  const out = [];
+  (TAM_PECAS[area] || []).forEach(g => {
+    if (g === "atletas") state.plantel.forEach(p => out.push({ nome: p.nome, tam: p.tamanho || "", g }));
+    else state.equipe.filter(m => g === "comissao" ? m.papel === "comissao" : m.papel !== "comissao").forEach(m => out.push({ nome: m.nome, tam: m.tamanho || "", g }));
+  });
+  return out.sort((a, b) => String(a.nome).localeCompare(b.nome, "pt-BR"));
+}
+function textoTamanhos(area) {
+  const peca = PECAS_PAT.find(x => x.v === area), P = pessoasDaPeca(area);
+  const com = P.filter(x => x.tam), sem = P.filter(x => !x.tam);
+  const L = [`*AMDC FC · Tamanhos · ${peca ? peca.l : area}*`, `Para a confecção · ${(TAM_PECAS[area] || []).map(g => TAM_GRUPO[g].toLowerCase()).join(", ")}`, ``];
+  L.push(TAMANHOS.filter(t => com.some(x => x.tam === t)).map(t => `${t}: ${com.filter(x => x.tam === t).length}`).join(" · ") || "Nenhum tamanho informado ainda.");
+  L.push(`Total: ${P.length} pe${P.length === 1 ? "ça" : "ças"}${sem.length ? ` (${sem.length} sem tamanho)` : ""}`, ``);
+  TAMANHOS.forEach(t => { const q = com.filter(x => x.tam === t); if (q.length) L.push(`*${t}:* ${q.map(x => firstLast(x.nome)).join(", ")}`); });
+  if (sem.length) L.push(``, `⚠️ *Sem tamanho (${sem.length}):* ${sem.map(x => firstLast(x.nome)).join(", ")}`);
+  return L.join("\n");
+}
+function abrirTamanhos(area) {
+  const peca = PECAS_PAT.find(x => x.v === area); if (!TAM_PECAS[area]) return;
+  const sem = pessoasDaPeca(area).filter(x => !x.tam).length;
+  registrar(`gerou a lista de tamanhos de ${peca ? peca.l : area}`);
+  abrirTexto(`Lista de tamanhos · ${peca ? peca.l : area}`, sem ? `${sem} sem tamanho: complete no cadastro do atleta (Plantel) ou da equipe (Liga)` : "Pronta para mandar para a confecção", textoTamanhos(area));
+}
 /* =========================================================
    RELATÓRIO DA TEMPORADA (PDF para a diretoria)
    Prévia na tela + "Salvar PDF" (impressão do navegador). Sem CPF e sem data de nascimento.
@@ -5228,7 +5405,7 @@ function analisePlano(pl = planoAtual()) {
   if (jg) doPlantel.forEach(j => conf[respNoJogo(jg, j)].push(j.p));
   return { jg, conf, tit, ban, doPlantel, doRadar, custoTit: soma(tit.map(x => x.j)), custoBanco: soma(ban), custoPlantel: soma(doPlantel), custoRadar: soma(doRadar),
     luvasRadar: doRadar.reduce((s, j) => s + num(j.p.assinatura), 0), sz: conta("sertaozinho"), fo: conta("fora"), semOrigem: doRadar.filter(j => !["sertaozinho", "fora"].includes(j.p.origem)).length,
-    foraPos, elencoComRadar, vazias: pl.titulares.filter(t => !jogadorRef(t.ref)).length };
+    foraPos, elencoComRadar, mach: doPlantel.map(j => j.p).filter(machucado), vazias: pl.titulares.filter(t => !jogadorRef(t.ref)).length };
 }
 function renderPlano() {
   const pl = planoAtual(), a = analisePlano(pl);
@@ -5243,13 +5420,14 @@ function renderPlano() {
     <p class="hint pj-status">${pl.id ? `<b>${esc(pl.nome)}</b>${state.planoSujo ? " · <span style=\"color:var(--warn)\">alterações ainda não salvas</span>" : " · salvo"}` : state.planoSujo ? `<span style="color:var(--warn)">Plano novo, ainda não salvo. Toque em <b>💾 Salvar</b> para guardar.</span>` : "Monte a escalação: toque numa posição para escolher o jogador."}</p>`;
   const el = pl.titulares.map((t, i) => {
     const j = jogadorRef(t.ref), fora = j && !casaPos(j.p, t.pos), cf = respNoJogo(a.jg, j);
-    return `<button class="jog ${j ? j.col : "vazio"}${cf ? " cf-" + cf : ""}" data-slot="${i}" style="left:${t.x}%;top:${t.y}%" title="${esc(t.pos)}${j ? ` · ${esc(j.p.nome)}` : ""}${cf ? ` · ${CF_TEXTO[cf]}` : ""}">
+    const mh = j && j.col === "plantel" && machucado(j.p);
+    return `<button class="jog ${j ? j.col : "vazio"}${cf ? " cf-" + cf : ""}${mh ? " mach" : ""}" data-slot="${i}" style="left:${t.x}%;top:${t.y}%" title="${esc(t.pos)}${j ? ` · ${esc(j.p.nome)}` : ""}${cf ? ` · ${CF_TEXTO[cf]}` : ""}${mh ? " · machucado" : ""}">${mh ? `<span class="mach-ic" title="Machucado">🩹</span>` : ""}
       <span class="bola">${j ? esc(initials(j.p.nome)) : esc(POS_SIGLA[t.pos] || "?")}</span>${fora ? `<span class="alerta" title="Fora de posição">!</span>` : ""}${cf ? `<span class="cfm ${cf}">${CF_ICONE[cf]}</span>` : ""}
       <span class="nome">${j ? esc(firstLast(j.p.nome)) : `+ ${esc(POS_SIGLA[t.pos] || "")}`}</span></button>`;
   }).join("");
   $("#plano-campo").innerHTML = `<div class="l-borda"></div><div class="l-meio"></div><div class="l-circ"></div><div class="l-area t"></div><div class="l-area b"></div><div class="l-peq t"></div><div class="l-peq b"></div>${el}`;
   $("#plano-banco").innerHTML = `<div class="pj-h"><h3>🪑 Banco de reservas <span class="tag neutral">${pl.banco.length}/${MAX_BANCO}</span></h3>${pl.banco.length < MAX_BANCO ? `<button class="btn sm" data-act="plano-banco-add">＋ Reserva</button>` : ""}</div>
-    ${pl.banco.length ? `<div class="pj-banco">${pl.banco.map((r, i) => { const j = jogadorRef(r); return `<span class="pj-chip ${j ? j.col : ""}"><span>${j ? esc(firstLast(j.p.nome)) : "jogador não encontrado"}<small>${j ? esc(POS_SIGLA[j.p.posicao] || "") + (j.col === "radar" ? " · radar" : "") + (respNoJogo(a.jg, j) ? " · " + CF_TEXTO[respNoJogo(a.jg, j)] : "") : ""}</small></span><button data-act="plano-banco-rem" data-i="${i}" aria-label="Tirar do banco">✕</button></span>`; }).join("")}</div>` : `<p class="hint">Nenhum reserva ainda.</p>`}`;
+    ${pl.banco.length ? `<div class="pj-banco">${pl.banco.map((r, i) => { const j = jogadorRef(r); return `<span class="pj-chip ${j ? j.col : ""}"><span>${j ? esc(firstLast(j.p.nome)) : "jogador não encontrado"}<small>${j ? esc(POS_SIGLA[j.p.posicao] || "") + (j.col === "radar" ? " · radar" : "") + (j.col === "plantel" && machucado(j.p) ? " · 🩹 machucado" : "") + (respNoJogo(a.jg, j) ? " · " + CF_TEXTO[respNoJogo(a.jg, j)] : "") : ""}</small></span><button data-act="plano-banco-rem" data-i="${i}" aria-label="Tirar do banco">✕</button></span>`; }).join("")}</div>` : `<p class="hint">Nenhum reserva ainda.</p>`}`;
   const vagasSz = a.sz > VAGAS.sertaozinho, vagasFo = a.fo > VAGAS.fora;
   $("#plano-analise").innerHTML = `
     <div class="pj-h"><h3>📊 Análise</h3></div>
@@ -5260,6 +5438,7 @@ function renderPlano() {
       <div class="${a.elencoComRadar > state.config.tetoMax ? "neg" : ""}"><span>Elenco todo, contratando o radar</span><b>${money(a.elencoComRadar)}</b><small>teto ${money(state.config.tetoMin)} a ${money(state.config.tetoMax)} por jogo</small></div>
     </div>
     <div class="pj-linha ${vagasSz || vagasFo ? "ruim" : "boa"}"><b>Vagas</b> (contratando os do radar): Sertãozinho <b>${a.sz}/${VAGAS.sertaozinho}</b> · De fora <b>${a.fo}/${VAGAS.fora}</b>${vagasSz || vagasFo ? ` · ⚠️ passa ${vagasSz ? `${a.sz - VAGAS.sertaozinho} de Sertãozinho` : ""}${vagasSz && vagasFo ? " e " : ""}${vagasFo ? `${a.fo - VAGAS.fora} de fora` : ""}` : " · ✓ cabe"}${a.semOrigem ? ` · ${a.semOrigem} do radar sem origem definida` : ""}</div>
+    ${a.mach.length ? `<div class="pj-linha ruim" id="pj-mach"><b>🩹 Escalado machucado:</b> ${a.mach.map(p => esc(firstLast(p.nome)) + (machucado(p).volta ? ` (volta ${dataBR(machucado(p).volta).slice(0, 5)})` : "")).join(" · ")}</div>` : ""}
     <div class="pj-linha ${a.foraPos.length ? "ruim" : "boa"}"><b>Fora de posição:</b> ${a.foraPos.length ? a.foraPos.map(f => `${esc(firstLast(f.nome))} (${esc(f.dele)}) jogando de ${esc(f.aqui)}`).join(" · ") : "ninguém ✓"}</div>
     ${a.vazias ? `<div class="pj-linha"><b>Posições vazias:</b> ${a.vazias}</div>` : ""}
     ${a.jg ? `<div class="pj-linha ${a.conf.nao.length ? "ruim" : a.conf.sem.length ? "" : "boa"}" id="pj-presenca"><b>Presença · ${esc(nomeJogo(a.jg))}</b> (titulares e banco do plantel): ${a.conf.vou.length} vão · ${a.conf.sem.length} sem resposta · ${a.conf.nao.length} não vão${a.conf.nao.length ? `<br>⚠️ Escalado, mas disse que não vai: ${a.conf.nao.map(p => esc(firstLast(p.nome))).join(", ")}` : ""}${a.jg.convite ? "" : `<br><span class="hint">O convite de presença deste jogo ainda não foi enviado (aba Jogos).</span>`}</div>` : ""}
@@ -5279,7 +5458,7 @@ function openEscolha(alvo) {
   const item = x => { const id = idade(x.p.nascimento), cf = cfDe(x);
     return `<button class="pj-op ${x.col} ${x.ref === atual ? "on" : ""}${cf ? " cf-" + cf : ""}" data-act="plano-escolher" data-ref="${esc(x.ref)}">
       <span class="sig">${esc(POS_SIGLA[x.p.posicao] || "?")}</span>
-      <span class="tx"><b>${esc(x.p.nome)}</b><small>${esc(x.p.posicao || "posição ?")}${x.p.posicao2 ? ` / ${esc(x.p.posicao2)}` : ""}${x.p.pe ? ` · pé ${esc(x.p.pe.toLowerCase())}` : ""}${id != null ? ` · ${id} anos` : ""} · ${esc(ORIGEM_LABEL[x.p.origem] || "Origem ?")}</small></span>
+      <span class="tx"><b>${esc(x.p.nome)}${x.col === "plantel" && machucado(x.p) ? ` <span class="tag bad" style="font-size:10.5px;padding:1px 6px">🩹 machucado</span>` : ""}</b><small>${esc(x.p.posicao || "posição ?")}${x.p.posicao2 ? ` / ${esc(x.p.posicao2)}` : ""}${x.p.pe ? ` · pé ${esc(x.p.pe.toLowerCase())}` : ""}${id != null ? ` · ${id} anos` : ""} · ${esc(ORIGEM_LABEL[x.p.origem] || "Origem ?")}</small></span>
       <span class="dir"><span class="tag ${x.col === "plantel" ? "sz" : "warn"}">${x.col === "plantel" ? "Plantel" : "Radar"}</span><small>${money(custoJogo(x.p))}/jogo</small>${cf ? `<span class="cft ${cf}">${CF_TEXTO[cf]}</span>` : ""}${usados.has(x.ref) && x.ref !== atual ? `<small class="usado">já escalado · troca</small>` : ""}</span></button>`; };
   const casa = lista.filter(x => pos && casaPos(x.p, pos)), resto = lista.filter(x => !(pos && casaPos(x.p, pos)));
   openModal(`<div class="modal" id="pj-escolha">
@@ -6103,6 +6282,7 @@ function financeFieldset(p, isPlantel) {
         ${seg("chuteira", [{ value: "sim", label: "Sim" }, { value: "nao", label: "Não" }], p.chuteira ? "sim" : "nao")}</div>
       ${isPlantel ? `<div class="f"><span class="lab">Entrega da chuteira</span>
         ${seg("chuteiraEntrega", [{ value: "entregue", label: "Entregue" }, { value: "nao_confirmada", label: "Não confirmada" }], p.chuteiraEntrega === "entregue" ? "entregue" : "nao_confirmada")}</div>` : ""}
+      ${isPlantel ? tamanhoField("f-tamanho", p.tamanho || "") : ""}
     </div>
     <div class="f" style="margin-top:12px"><span class="lab">Bônus</span>
       <div class="bonus-rows" id="bonus-rows">${(p.bonus || []).map(bonusRow).join("")}</div>
@@ -6270,6 +6450,7 @@ async function submitPlayer(form) {
     { const sp = data.luvasParcelas.reduce((s, x) => s + x.valor, 0); if (sp > data.assinatura + 0.004) errs.parcelas = `As parcelas somam ${money(sp)}, mais que as luvas (${money(data.assinatura)}).`; }
     data.chuteiraEntrega = data.chuteira ? (v("chuteiraEntrega") === "entregue" ? "entregue" : "nao_confirmada") : "";
     data.pix = v("pix").replace(/\s+/g, " ").slice(0, 120);
+    data.tamanho = TAMANHOS.includes(v("tamanho")) ? v("tamanho") : "";
     data.cpf = cpfFormat(v("cpf"));
     data.nascimento = v("nascimento");
     // CPF e nascimento podem ficar para depois (ficam como pendência), mas se preenchidos precisam estar certos
@@ -6427,7 +6608,7 @@ document.addEventListener("click", async e => {
   if (el.closest("#sheet-root")) {
     if (act === "sheet-fundo") { if (e.target === el) fecharSheet(); return; }
     if (act === "sheet-fechar") return fecharSheet();
-    if (!["ficha", "origem", "pix-copiar", "link"].includes(act)) fecharSheet();
+    if (!["ficha", "origem", "pix-copiar", "link", "mach-abrir", "mach-salvar", "mach-voltou", "mach-cancelar"].includes(act)) fecharSheet();
   }
   if (act === "ficha") { e.stopPropagation(); return abrirSheet("ficha", id); }
   if (act === "origem") return abrirSheet("origem", el.dataset.k);
@@ -6468,6 +6649,9 @@ document.addEventListener("click", async e => {
   if (act === "plano-comparar") return openComparar();
   if (act === "plano-cmp-modo") { if (state.cmpPlano) state.cmpPlano.modo = el.dataset.v; return renderComparar(); }
   if (act === "convoc-msg") return mensagemConvocacao();
+  if (act === "mach-cancelar") { state.machForm = null; return renderSheet(); }
+  if (act === "pat-tamanhos") return abrirTamanhos(el.dataset.area);
+  if (act === "resultado-msg") return mensagemResultado();
   if (act === "pix-copiar") return copiarPix(id);
   if (act === "pat-sec") { state.patSec = el.dataset.sec; return renderAll(); }
   if (act === "pat-proposta") return abrirProposta("");
@@ -6586,7 +6770,7 @@ document.addEventListener("click", async e => {
   if (act === "agenda-whats") return abrirTexto("Agenda financeira", "Próximos 30 dias e saldo previsto · só para a diretoria", textoAgenda());
   if (act === "membro-editar") { const m = find("equipe", id); if (m) openMembro(m); return; }
   if (act === "pat-abrir") { const c = find("patrocinios", id); if (c) openPatrocinio(c); return; }
-  const EDITA_CLUBE = ["pat-novo", "pat-espacos", "pat-meta", "pat-fechar", "pat-reabrir", "pat-receber", "pat-excluir", "conv-enviar", "conv-lembrar", "conf-set", "pres-confirmados", "gerar-rodadas", "novo-jogo", "pres-todos", "pres-limpar", "pag-marcar", "pag-desfazer", "jogo-excluir", "lanc-novo", "lanc-excluir", "conta-pagar", "acao-nova", "acao-editar", "acao-excluir", "luvas-pagar", "liga-toggle", "liga-ficha", "membro-novo", "membro-copa", "membro-excluir", "equipe-padrao"];
+  const EDITA_CLUBE = ["pat-novo", "pat-espacos", "pat-meta", "pat-fechar", "pat-reabrir", "pat-receber", "pat-excluir", "conv-enviar", "conv-lembrar", "conf-set", "pres-confirmados", "gerar-rodadas", "novo-jogo", "pres-todos", "pres-limpar", "pag-marcar", "pag-desfazer", "gol-mais", "gol-menos", "mach-abrir", "mach-salvar", "mach-voltou", "jogo-excluir", "lanc-novo", "lanc-excluir", "conta-pagar", "acao-nova", "acao-editar", "acao-excluir", "luvas-pagar", "liga-toggle", "liga-ficha", "membro-novo", "membro-copa", "membro-excluir", "equipe-padrao"];
   if (state.readOnly && EDITA_CLUBE.includes(act)) { toast("Acesso somente leitura", "bad"); return; }
   if (act === "gerar-rodadas") return gerarRodadas();
   if (act === "pat-novo") return openPatrocinio({}, { area: el.dataset.area, espaco: el.dataset.espaco || "" });
@@ -6607,6 +6791,10 @@ document.addEventListener("click", async e => {
     return;
   }
   if (act === "pag-marcar") return marcarPagamento(id, el.dataset.forma);
+  if (act === "mach-abrir") return abrirMachucado(id);
+  if (act === "mach-salvar") return salvarMachucado(id);
+  if (act === "mach-voltou") return tirarMachucado(id);
+  if (act === "gol-mais" || act === "gol-menos") return mudarGols(id, act === "gol-mais" ? 1 : -1);
   if (act === "conv-enviar") return enviarConvite(id);
   if (act === "conv-lembrar") return enviarLembrete(id);
   if (act === "conf-set") { if (state.jogoOpen) await setResposta(state.jogoOpen, id, el.dataset.resp); return; }
