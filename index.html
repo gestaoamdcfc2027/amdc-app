@@ -347,6 +347,19 @@ body.com-relatorio{overflow:hidden}
 .pg-cel:hover{border-color:var(--royal);color:var(--royal);background:#F5F7FD}
 .pg-cel.on{border:0;background:var(--navy);color:#fff;font-size:11.5px;font-weight:700}
 .pg-cel.on.ren{background:var(--warn)}.pg-cel.on.atr{background:var(--bad)}.pg-cards{margin-top:10px}
+.pg-cel.off{display:flex;align-items:center;justify-content:center;border:1.5px solid var(--line);background:#EEF0F5;color:#9AA2BD;cursor:default}
+/* Peça fechada (arte foi para a confecção) e logo da empresa */
+.pat-fech-tx{font-size:12.5px;color:var(--muted)}
+.slot-group.pat-fechada .pat-h h3{color:var(--ink)}
+.pat-trava{margin:0 0 12px;padding:10px 12px;border-radius:10px;background:var(--good-soft);color:#14583A;font-size:14px}
+.pat-fech-lista{margin:6px 0 10px;padding-left:20px}.pat-fech-lista li{margin:3px 0}
+.pat-logos{font-size:12.5px;font-weight:700;color:var(--good)}.pat-logos.falta{color:var(--warn)}
+.slot .pat-logo-ok{color:var(--good);font-weight:600}
+.pat-logo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px;border:1px solid var(--line);border-radius:10px;background:#fff;min-height:56px}
+.pat-logo-img{width:56px;height:56px;border-radius:8px;background:var(--ice);display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden;flex:none}
+.pat-logo-img img{max-width:100%;max-height:100%;object-fit:contain}
+.pat-logo-tx{flex:1 1 160px;min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}.pat-logo-tx small{color:var(--muted);font-size:12.5px}
+@media (max-width:640px){.pat-logo .btn{flex:1 1 auto}}
 .pg-quem{margin-top:8px;font-size:13px;color:var(--muted)}
 .parc-sug-in{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#F3F6FF;border:1px solid #D9E0F7;border-radius:10px;padding:10px 12px;margin:4px 0 8px;font-size:14px}
 .parc-sug-in label{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
@@ -1184,7 +1197,7 @@ body.readonly .slot.empty{pointer-events:none;opacity:.7}
     <div class="tab-intro">
       <div>
         <h2>Patrocínios</h2>
-        <p>As cotas de patrocínio da temporada em cada peça: <b>uniformes 1 e 2</b>, <b>comissão técnica</b>, <b>diretoria</b>, <b>uniforme de chegada</b>, <b>mochila</b>, <b>banner</b> e <b>bandeirão</b>. Cada cota aparece vendida ou <b>livre para vender</b>, com o preço de tabela. O que já foi recebido vem do Caixa.</p>
+        <p>As cotas de patrocínio da temporada em cada peça: <b>uniformes 1 e 2</b>, <b>comissão técnica</b>, <b>diretoria</b>, <b>uniforme de chegada</b>, <b>mochila</b>, <b>banner</b> e <b>bandeirão</b>. Cada cota aparece vendida ou <b>livre para vender</b>, com o preço de tabela. O que já foi recebido vem do Caixa. Guarde a <b>logo</b> de cada empresa no cadastro dela e, quando a arte for para a confecção, toque em <b>🔒 Fechar peça</b>.</p>
       </div>
       <div class="intro-acts"><button class="help-link sum" data-act="summary-tab" data-tab="patrocinios" title="Resumo só desta aba, pronto para o WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg> Resumo desta aba</button><button class="help-link" data-act="help" data-topic="patrocinios">? Como funciona</button></div>
     </div>
@@ -1563,6 +1576,7 @@ function errMsg(e) {
   if (code === "ja_existe") return "Outra pessoa já tinha feito isso agora há pouco. A tela foi atualizada: confira.";
   if (code === "vagas") return `Não há mais vaga ${e.origem === "fora" ? "de fora (9/9)" : "de Sertãozinho (16/16)"}: outro diretor acabou de preencher. A tela foi atualizada.`;
   if (code === "ja_contratado") return "Este jogador já foi contratado (ou saiu do radar) agora há pouco. A tela foi atualizada.";
+  if (code === "peca_fechada") return "Esta peça de patrocínio foi fechada (a arte foi para a confecção): marcas e espaços não mudam mais. A tela foi atualizada.";
   if (code === "rede") return "Sem internet agora. Tente de novo quando o sinal voltar.";
   return "Não foi possível salvar agora. Tente novamente em instantes.";
 }
@@ -1574,7 +1588,7 @@ async function attempt(fn) {
       try { await fn(); return true; } catch (e2) { e = e2; }
     }
     if (e && e.code === "invalid_argument") state.readOnly = true;
-    if (e && e.code === "ja_existe" && typeof gsPoll === "function") gsPoll();
+    if (e && (e.code === "ja_existe" || e.code === "peca_fechada") && typeof gsPoll === "function") gsPoll();
     toast(errMsg(e), "bad");
     renderBanner();
     return false;
@@ -2910,6 +2924,8 @@ const getHelp = () => [
       <li><b>Parcelas:</b> o app sugere pela regra da diretoria (fechando em janeiro, até 8x sem juros; uma parcela a menos por mês; de agosto em diante, à vista). Toque em <b>Preencher parcelas</b>, confira as datas e salve.</li>
       <li><b>Valor variável</b> (ex.: o Bilucão, que paga os salários): fica fora da meta e das somas.</li>
       <li><b>Ajustar espaços e preços</b> muda nome, quantidade de cotas e preço de tabela. Os contratos já fechados não mudam.</li>
+      <li><b>Logo da empresa:</b> no cadastro do patrocinador, toque em <b>📎 Enviar logo</b> e escolha o arquivo que a empresa mandou (de preferência o original: PDF, AI, SVG, CDR ou PNG grande, até 5 MB). Fica guardado no Google Drive do clube. Quem ainda não mandou aparece com <b>Falta a logo</b>. Em cada peça, <b>⬇ Baixar logos</b> junta todas num arquivo .zip para mandar à confecção.</li>
+      <li><b>🔒 Fechar peça:</b> use quando a arte daquela peça for para a confecção. Depois de fechada, não dá mais para cadastrar, trocar ou tirar marcas nem mudar espaços. As cotas não vendidas saem do "Ainda para vender". Recebimentos, parcelas, valor, contato e logo continuam normais. Se a arte for refeita, dá para <b>Reabrir</b> (fica no histórico).</li>
       <li><b>💰 Registrar recebimento</b> lança a entrada no Caixa como "Patrocínio", ligada ao patrocinador. Assim a aba mostra <b>combinado × recebido × falta receber</b>, sem lançar duas vezes.</li>
     </ol>
     <div class="hl">Entradas de patrocínio lançadas direto no Caixa também podem ser ligadas: ao escolher a categoria "Patrocínio", aparece o campo <b>Patrocinador</b>.</div>` },
@@ -3080,6 +3096,7 @@ function gsCallT(ms, fn, ...args) {
         if (m.includes("JA_EXISTE")) { rej({ code: "ja_existe", message: m }); return; }
         if (m.includes("VAGAS_ESGOTADAS")) { rej({ code: "vagas", origem: m.includes(":fora") ? "fora" : "sertaozinho", message: m }); return; }
         if (m.includes("JA_CONTRATADO")) { rej({ code: "ja_contratado", message: m }); return; }
+        if (m.includes("PECA_FECHADA")) { rej({ code: "peca_fechada", message: m }); return; }
         if (ERRO_REDE.test(m) || navigator.onLine === false) { rej({ code: "rede", message: m }); return; }
         if (m.includes("NAO_ENCONTRADO")) { rej({ code: "invalid_argument", message: m }); return; }
         rej({ code: "unavailable", message: m });
@@ -4389,16 +4406,29 @@ const rotuloPat = c => {
   return `${A ? A.l : "Fora da tabela"}${e ? ` · ${e.nome}` : ""}${nCotas(c) > 1 ? ` (${nCotas(c)} cotas)` : ""}`;
 };
 const metaPat = () => num((state.patCfg || {}).meta) > 0 ? num(state.patCfg.meta) : META_PAT_PADRAO;
+// Peça FECHADA (a arte foi para a confecção): não entra nem sai marca e os espaços não mudam. Recebimentos continuam.
+// O servidor confere a mesma regra (travaPeca_ no Code.gs). Fica em config/patrocinio.fechadas[peça] = { em, por }.
+const fechadaPat = area => ((state.patCfg || {}).fechadas || {})[area] || null;
+const livresVenda = (area, e, exceto) => fechadaPat(area) ? 0 : cotasLivres(area, e, exceto);
+// Logo da empresa (arquivo no Google Drive do clube; só na versão Google)
+const LOGO_APP = () => PLATAFORMA === "google" && gsDisponivel();
+const LOGO_MAX = 5 * 1024 * 1024;
+// Data e hora gravadas em UTC (toISOString): o dia mostrado é o do Brasil, não o de Londres
+const diaLocal = iso => { const d = new Date(iso || ""); return isNaN(d) ? "" : dataISO(d); };
+const temLogo = c => !!(c.logo && c.logo.id);
+const tamTx = b => { b = num(b); return b >= 1048576 ? (b / 1048576).toLocaleString("pt-BR", { maximumFractionDigits: 1 }) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB"; };
 // Contrato com valor fixo (entra na meta): fechado, sem "valor variável" e fora da renovação
 const contaNaMeta = c => !c.renovar && !c.variavel;
 function statsPeca(area) {
-  let qtd = 0, vend = 0, pot = 0, tabela = 0;
+  let qtd = 0, vend = 0, pot = 0, tabela = 0, sobra = 0;
+  const f = !!fechadaPat(area);
   espacosDe(area).filter(e => !e.foraMeta).forEach(e => {
     const q = qtdEsp(e), oc = Math.min(q, cotasOcupadas(area, e.id)), p = num(e.preco);
-    qtd += q; vend += oc; pot += (q - oc) * p; tabela += q * p;
+    // Peça fechada: as cotas não vendidas saem da conta (não dá mais para vender)
+    qtd += f ? oc : q; vend += oc; pot += f ? 0 : (q - oc) * p; tabela += q * p; sobra += q - oc;
   });
   const contr = state.patrocinios.filter(c => c.area === area && contaNaMeta(c) && !foraTabela(c)).reduce((s, c) => s + num(c.valor), 0);
-  return { qtd, vend, livres: qtd - vend, pot, tabela, contr };
+  return { qtd, vend, livres: qtd - vend, pot, tabela, contr, fechada: f, naoVendidas: f ? sobra : 0 };
 }
 function resumoPatrocinios() {
   const P = state.patrocinios.filter(contaNaMeta), R = state.patrocinios.filter(c => c.renovar);
@@ -4411,7 +4441,8 @@ function resumoPatrocinios() {
   const empresas = new Set(state.patrocinios.filter(c => !c.renovar).map(c => String(c.nome || "").normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase()).filter(Boolean)).size;
   const meta = metaPat();
   return { n: P.length, combinado, recebido, falta, total, vendidas, livres: total - vendidas, potencial, catalogo, previsao: combinado + potencial, meta, empresas,
-    apoios: state.patrocinios.filter(c => c.variavel && !c.renovar), foraTab: state.patrocinios.filter(foraTabela), nRenovar, proposta };
+    apoios: state.patrocinios.filter(c => c.variavel && !c.renovar), foraTab: state.patrocinios.filter(foraTabela), nRenovar, proposta,
+    semLogo: state.patrocinios.filter(c => !c.renovar && !temLogo(c)), comLogo: state.patrocinios.filter(c => !c.renovar && temLogo(c)).length };
 }
 // Parcelas do patrocinador com data já vencida e ainda não recebidas
 const parcelasAtrasadas = c => c.renovar || c.variavel ? [] : parcelasAbertas(c.parcelas, recebidoPat(c.id)).filter(x => x.data && x.data < hojeISO());
@@ -4427,6 +4458,7 @@ function cartaoPatBase(c, rec, val, pct) {
   return `<button class="slot filled pat${c.variavel ? " apoio" : ""}" data-act="pat-abrir" data-id="${esc(c.id)}">
     <span class="num">${esc(e ? e.nome : "Espaço fora da tabela").toUpperCase()}${nCotas(c) > 1 ? ` · ${nCotas(c)} COTAS` : ""}</span>
     <span class="nm">${esc(c.nome)}</span>
+    ${LOGO_APP() && !c.renovar ? (temLogo(c) ? `<span class="meta pat-logo-ok">🖼 Logo recebida</span>` : `<span class="tag warn pat-sem-logo">Falta a logo</span>`) : ""}
     ${c.combinado ? `<span class="meta pat-nota">${esc(c.combinado)}</span>` : ""}
     ${c.variavel ? `<span class="tag neutral">Valor variável · fora da meta</span>`
     : c.renovar ? `<span class="tag warn pat-renovar">Para renovar</span>${val > 0 ? `<span class="money">${money(val)}</span><span class="meta">Proposta de renovação${num(c.valorAnterior) > 0 ? `: +25% sobre ${money(c.valorAnterior)} de ${esc(c.anoAnterior || "")}` : ""}</span>` : ""}`
@@ -4443,10 +4475,11 @@ function gradePat(a, e) {
   const lista = patsDoEspaco(a.v, e.id).sort((x, y) => String(x.criadoEm || "").localeCompare(String(y.criadoEm || "")));
   const q = qtdEsp(e), cel = [];
   lista.forEach(c => { for (let i = 0; i < nCotas(c); i++) cel.push(`<button class="pg-cel on${c.renovar ? " ren" : parcelasAtrasadas(c).length ? " atr" : ""}" data-act="pat-abrir" data-id="${esc(c.id)}" title="${esc(c.nome)}">${esc(c.nome)}</button>`); });
-  const livres = cotasLivres(a.v, e);
+  const livres = livresVenda(a.v, e), fech = !!fechadaPat(a.v), sobra = Math.max(0, q - cotasOcupadas(a.v, e.id));
+  if (fech) for (let i = 0; i < sobra; i++) cel.push(`<span class="pg-cel off" title="Não vendida (peça fechada)">—</span>`);
   for (let i = 0; i < livres; i++) cel.push(`<button class="pg-cel" data-act="pat-novo" data-area="${a.v}" data-espaco="${esc(e.id)}" title="Cota livre · ${esc(money(num(e.preco)))}" aria-label="Cota livre em ${esc(e.nome)}">＋</button>`);
-  const vend = q - livres;
-  return `<div class="pat-grade"><div class="pg-h"><b>${esc(e.nome)}</b><span>${q} cotas de ${money(num(e.preco))} · <b>${vend} vendida${vend === 1 ? "" : "s"}</b> · ${livres} livre${livres === 1 ? "" : "s"}</span></div>
+  const vend = q - sobra;
+  return `<div class="pat-grade"><div class="pg-h"><b>${esc(e.nome)}</b><span>${q} cotas de ${money(num(e.preco))} · <b>${vend} vendida${vend === 1 ? "" : "s"}</b> · ${fech ? `${sobra} não vendida${sobra === 1 ? "" : "s"} (peça fechada)` : `${livres} livre${livres === 1 ? "" : "s"}`}</span></div>
     <div class="pg-cels" style="grid-template-columns:repeat(${Math.max(1, Math.min(6, Math.round(num(e.colunas)) || 6))},minmax(0,1fr))">${cel.join("")}</div>
     ${lista.length ? `<div class="slots pg-cards">${lista.map(cartaoPat).join("")}</div>` : ""}</div>`;
 }
@@ -4456,12 +4489,16 @@ function blocoPeca(a) {
   esp.forEach(e => {
     if (num(e.colunas) > 0) { grades.push(gradePat(a, e)); return; }
     patsDoEspaco(a.v, e.id).forEach(c => simples.push(cartaoPat(c)));
-    const livres = cotasLivres(a.v, e);
+    const livres = livresVenda(a.v, e);
     for (let i = 0; i < livres; i++) simples.push(`<button class="slot empty" data-act="pat-novo" data-area="${a.v}" data-espaco="${esc(e.id)}"><span class="plus">＋</span><span class="num">${esc(e.nome).toUpperCase()}</span><span style="font-size:13px">${e.foraMeta ? "Livre · fora da meta" : `Livre · tabela ${money(num(e.preco))}`}${qtdEsp(e) > 1 ? ` · ${livres} de ${qtdEsp(e)} livres` : ""}</span></button>`);
   });
-  return `<div class="slot-group" id="pat-peca-${a.v}"><div class="pat-h"><h3>${a.ic} ${a.l} <span class="tag ${st.qtd && st.vend >= st.qtd ? "good" : "neutral"}">${st.vend} de ${st.qtd} cota${st.qtd === 1 ? "" : "s"}</span></h3>
-      <span class="pat-peca-tot">vendido <b>${money(st.contr)}</b> · para vender <b>${money(st.pot)}</b></span>
-      <button class="btn sm edit-only" data-act="pat-espacos" data-area="${a.v}">Ajustar espaços e preços</button></div>
+  const F = fechadaPat(a.v), daPeca = state.patrocinios.filter(c => c.area === a.v && !c.renovar), nLogo = daPeca.filter(temLogo).length;
+  const logos = LOGO_APP() && daPeca.length ? `<span class="pat-logos ${nLogo < daPeca.length ? "falta" : ""}">🖼 ${nLogo} de ${daPeca.length} logo${daPeca.length === 1 ? "" : "s"}</span>${nLogo ? `<button class="btn sm" data-act="pat-logos-zip" data-area="${a.v}">⬇ Baixar logos</button>` : ""}` : "";
+  return `<div class="slot-group${F ? " pat-fechada" : ""}" id="pat-peca-${a.v}"><div class="pat-h"><h3>${a.ic} ${a.l} ${F ? `<span class="tag good pat-tag-fechada">🔒 Fechada</span>` : `<span class="tag ${st.qtd && st.vend >= st.qtd ? "good" : "neutral"}">${st.vend} de ${st.qtd} cota${st.qtd === 1 ? "" : "s"}</span>`}</h3>
+      <span class="pat-peca-tot">${F ? `vendido <b>${money(st.contr)}</b> · ${st.vend} cota${st.vend === 1 ? "" : "s"}${st.naoVendidas ? ` · ${st.naoVendidas} não vendida${st.naoVendidas === 1 ? "" : "s"} ${st.naoVendidas === 1 ? "ficou" : "ficaram"} de fora` : ""}` : `vendido <b>${money(st.contr)}</b> · para vender <b>${money(st.pot)}</b>`}</span>
+      ${logos}
+      ${F ? `<span class="pat-fech-tx">fechada em ${dataBR(diaLocal(F.em))}${F.por ? ` por ${esc(F.por)}` : ""}</span><button class="btn sm ghost edit-only" data-act="pat-reabrir" data-area="${a.v}">Reabrir</button>`
+        : `<button class="btn sm edit-only" data-act="pat-espacos" data-area="${a.v}">Ajustar espaços e preços</button><button class="btn sm edit-only" data-act="pat-fechar" data-area="${a.v}">🔒 Fechar peça</button>`}</div>
     ${simples.length ? `<div class="slots">${simples.join("")}</div>` : ""}${grades.join("")}</div>`;
 }
 function renderPatrocinios() {
@@ -4481,6 +4518,7 @@ function renderPatrocinios() {
   $("#pat-progresso").innerHTML = `
     <div class="pat-prog"><span>Cotas vendidas: <b>${r.vendidas} de ${r.total}</b> (${pctTx(pctCotas)})</span><div class="el-bar"><i style="width:${pctCotas}%"></i></div></div>
     <div class="pat-prog"><span>Contratado: <b>${money(r.combinado)}</b> de ${money(r.meta)} (${pctTx(pctMeta)}) · isso é contrato fechado, não dinheiro recebido</span><div class="el-bar"><i style="width:${pctMeta}%"></i></div></div>
+    ${LOGO_APP() && (r.comLogo + r.semLogo.length) ? `<p class="pat-apoio pat-logos-res">🖼 Logos recebidas: <b>${r.comLogo} de ${r.comLogo + r.semLogo.length}</b>${r.semLogo.length ? ` · falta: ${r.semLogo.filter((c, i, l) => l.findIndex(x => x.nome === c.nome) === i).map(c => lkPat(c, c.nome)).join(", ")}` : " · todas recebidas ✓"}</p>` : ""}
     ${r.apoios.length ? `<p class="pat-apoio">🤝 ${r.apoios.filter((c, i, l) => l.findIndex(x => x.nome === c.nome) === i).map(c => lkPat(c, c.nome)).join(", ")}: ${r.apoios.length === 1 ? "apoio" : "apoios"} com valor variável (${[...new Set(r.apoios.map(c => (AREA_PAT[c.area] || {}).l).filter(Boolean))].join(" e ")}), fora da meta e das somas.</p>` : ""}`;
   $("#pat-areas").innerHTML = PECAS_PAT.map(blocoPeca).join("")
     + (r.foraTab.length ? `<div class="slot-group" id="pat-peca-fora"><div class="pat-h"><h3>⚠ Fora da tabela <span class="tag warn">${r.foraTab.length}</span></h3></div>
@@ -4514,8 +4552,11 @@ const FORMAS_PAT = ["Pix", "Transferência", "Boleto", "Cartão", "Dinheiro", "O
 function openPatrocinio(c = {}, opts = {}) {
   const editando = !!c.id;
   const area0 = c.area || opts.area || "", esp0 = c.id ? espId(c) : (opts.espaco || "");
+  if (!editando && area0 && fechadaPat(area0)) { toast(`${(AREA_PAT[area0] || {}).l || "Esta peça"} está fechada: não entra marca nova. Reabra a peça se precisar.`, "bad"); return; }
+  // Patrocinador de peça fechada: nome, lugar e cotas não mudam mais (o resto continua)
+  const trava = editando && !!fechadaPat(c.area);
   // Onde vai a marca: espaços com cota livre (e o atual)
-  const ondes = PECAS_PAT.map(a => ({ a, es: espacosDe(a.v).filter(e => (a.v === area0 && e.id === esp0) || cotasLivres(a.v, e, c.id) > 0) })).filter(g => g.es.length);
+  const ondes = PECAS_PAT.map(a => ({ a, es: espacosDe(a.v).filter(e => (a.v === area0 && e.id === esp0) || livresVenda(a.v, e, c.id) > 0) })).filter(g => g.es.length);
   const atualOk = !!espacoDe(area0, esp0) && AREA_PAT[area0];
   const recs = editando ? caixaReal().filter(l => l.tipo === "entrada" && l.patrocinioId === c.id).sort((x, y) => String(y.data).localeCompare(x.data)) : [];
   const rec = recs.reduce((s, l) => s + num(l.valor), 0), val = num(c.valor);
@@ -4524,6 +4565,7 @@ function openPatrocinio(c = {}, opts = {}) {
     <div class="modal-head"><div><h3>${editando ? esc(c.nome) : "Novo patrocinador"}</h3><p>${A && E0 ? `${A.ic} ${A.l} · ${esc(E0.nome)}` : "Escolha onde vai a marca"}</p></div><button type="button" class="x" data-act="close" aria-label="Fechar">✕</button></div>
     <div class="modal-body">
       <div class="form-alert hidden" id="form-alert"></div>
+      ${trava ? `<p class="pat-trava">🔒 <b>${esc(A.l)}</b> está fechada: o nome, o lugar e as cotas não mudam mais. Valor, parcelas, recebimentos, contato, anotações e logo continuam normais.</p>` : ""}
       <div class="grid2">
         <div class="f full" style="grid-column:1/-1"><label for="pt-nome">Patrocinador (empresa ou pessoa)</label><input class="input" id="pt-nome" name="nome" value="${esc(c.nome || "")}" placeholder="Ex.: Mercado X"></div>
         <div class="f"><label for="pt-onde">Onde vai a marca</label><select class="select" id="pt-onde" name="onde">${atualOk ? "" : `<option value="">Escolha…</option>`}${ondes.map(g => `<optgroup label="${esc(g.a.ic + " " + g.a.l)}">${g.es.map(e => { const v = g.a.v + "|" + e.id, lv = cotasLivres(g.a.v, e, c.id);
@@ -4535,6 +4577,9 @@ function openPatrocinio(c = {}, opts = {}) {
         ${c.renovar ? `<div class="f full" style="grid-column:1/-1"><label for="pt-renovar" style="display:flex;gap:8px;align-items:center;font-weight:700"><input type="checkbox" name="renovar" id="pt-renovar" checked> Renovação ainda em negociação</label>
           <span class="hint">${num(c.valorAnterior) > 0 ? `Em ${esc(c.anoAnterior || "")} o combinado foi ${money(c.valorAnterior)}; a proposta é 25% maior. ` : ""}Enquanto estiver marcado, o valor não entra nas contas. Quando fechar, ajuste o valor e desmarque.</span></div>` : ""}
         ${contatoField(c)}
+        ${LOGO_APP() ? `<div class="f full" style="grid-column:1/-1"><span class="lab">Logo da empresa</span><div class="pat-logo" id="pt-logo"></div>
+          <input type="file" id="pt-logo-in" class="hidden" accept=".png,.jpg,.jpeg,.webp,.gif,.svg,.pdf,.ai,.eps,.cdr">
+          <span class="hint">Peça o arquivo original da empresa (de preferência PDF, AI, SVG, CDR ou PNG grande), até 5 MB. Fica guardado no Google Drive do clube e serve para mandar à confecção.</span></div>` : ""}
         <div class="f full" style="grid-column:1/-1"><span class="lab">Parcelas com data</span>
           <div class="parc-sug edit-only" id="pt-sug"></div>
           <div class="parc-rows">${(c.parcelas || []).map(parcelaRow).join("")}</div>
@@ -4547,7 +4592,7 @@ function openPatrocinio(c = {}, opts = {}) {
         <p class="hint" style="margin:-4px 0 8px">${c.variavel ? `Recebido ${money(rec)} (valor variável)` : val > 0 ? `Combinado ${money(val)} · recebido ${money(rec)} · ${rec >= val - 0.004 ? "✓ tudo recebido" : `falta ${money(val - rec)}`}` : `Recebido ${money(rec)}`}. Cada recebimento entra no Caixa como "Patrocínio". Contrato fechado só vira dinheiro recebido quando o recebimento é registrado aqui.</p>
         ${recs.length ? `<ul class="log">${recs.map(l => `<li><time>${dataBR(l.data)}</time><span><b>${money(l.valor)}</b> · ${esc(l.forma || "")}${l.descricao ? ` · ${esc(l.descricao)}` : ""}</span></li>`).join("")}</ul>` : `<p class="hint">Nenhum recebimento ainda.</p>`}</div>` : ""}
     </div>
-    <div class="modal-foot">${editando ? `<button type="button" class="btn danger edit-only" data-act="pat-excluir" data-id="${esc(c.id)}">Excluir</button>` : ""}<span class="spacer"></span><button type="button" class="btn" data-act="close">${editando ? "Fechar" : "Cancelar"}</button><button class="btn primary edit-only" id="save-btn">Salvar</button></div></form>`);
+    <div class="modal-foot">${editando && !trava ? `<button type="button" class="btn danger edit-only" data-act="pat-excluir" data-id="${esc(c.id)}">Excluir</button>` : ""}<span class="spacer"></span><button type="button" class="btn" data-act="close">${editando ? "Fechar" : "Cancelar"}</button><button class="btn primary edit-only" id="save-btn">Salvar</button></div></form>`);
   const form = $("#pat-form");
   const fechEm = String(c.criadoEm || hojeISO()).slice(0, 10);
   const lugar = () => { const [a, id] = String(form.querySelector('[name="onde"]').value || "").split("|"); return { a, e: a ? espacoDe(a, id) : null }; };
@@ -4589,6 +4634,40 @@ function openPatrocinio(c = {}, opts = {}) {
   });
   atualiza();
   if (state.readOnly) form.querySelectorAll("input,select,textarea").forEach(x => { x.disabled = true; });
+  if (trava) ["nome", "onde", "cotas"].forEach(n => { const x = form.querySelector(`[name="${n}"]`); if (x) x.disabled = true; });
+  // Logo: no cadastro novo o arquivo vai junto quando salvar; no cadastro existente vai na hora
+  let logoPend = null, tirarArmado = false;
+  const pintaLogo = () => {
+    const box = $("#pt-logo"); if (!box) return;
+    const L = temLogo(c) ? c.logo : null;
+    box.innerHTML = logoPend ? `<span class="pat-logo-tx">📎 <b>${esc(logoPend.name)}</b><small>${tamTx(logoPend.size)} · vai junto quando você tocar em Salvar</small></span><button type="button" class="btn sm ghost" data-act="pt-logo-cancelar">Tirar</button>`
+      : L ? `<span class="pat-logo-img" id="pt-logo-img" data-logo="${esc(L.id)}">🖼</span><span class="pat-logo-tx"><b>${esc(L.nome)}</b><small>${tamTx(L.tamanho)} · recebida em ${dataBR(diaLocal(L.em))}${L.por ? ` por ${esc(L.por)}` : ""}</small></span>
+        <button type="button" class="btn sm" data-act="pt-logo-baixar">⬇ Baixar</button><button type="button" class="btn sm edit-only" data-act="pt-logo-escolher">Trocar</button><button type="button" class="btn sm ghost edit-only" data-act="pt-logo-tirar">Tirar</button>`
+      : `<span class="pat-logo-tx"><span class="tag warn">Logo ainda não recebida</span></span><button type="button" class="btn sm royal edit-only" data-act="pt-logo-escolher">📎 Enviar logo</button>`;
+    if (L && String(L.tipo || "").startsWith("image" + "/")) miniLogo(c.id, L.id);
+  };
+  pintaLogo();
+  form.addEventListener("click", async e => {
+    const b = e.target.closest('[data-act^="pt-logo-"]'); if (!b) return;
+    e.stopPropagation(); e.preventDefault();
+    const act = b.dataset.act;
+    if (act === "pt-logo-escolher") { $("#pt-logo-in").click(); return; }
+    if (act === "pt-logo-cancelar") { logoPend = null; pintaLogo(); return; }
+    if (act === "pt-logo-baixar") { baixarLogo(c); return; }
+    if (act === "pt-logo-tirar") {
+      if (!tirarArmado) { tirarArmado = true; b.textContent = "Toque de novo para tirar"; b.classList.add("danger"); setTimeout(() => { tirarArmado = false; if (b.isConnected) { b.textContent = "Tirar"; b.classList.remove("danger"); } }, 4000); return; }
+      tirarArmado = false;
+      if (await tirarLogo(c)) { delete c.logo; pintaLogo(); }
+    }
+  });
+  if ($("#pt-logo-in")) $("#pt-logo-in").addEventListener("change", async () => {
+    const inp = $("#pt-logo-in"), f = inp.files && inp.files[0]; inp.value = "";
+    if (!f) return;
+    if (f.size > LOGO_MAX) { toast("Arquivo grande demais (máximo 5 MB). Peça à empresa uma versão menor, em PDF ou PNG.", "bad"); return; }
+    if (!editando) { logoPend = f; pintaLogo(); return; }
+    const logo = await enviarLogo(c, f);
+    if (logo) { c.logo = logo; pintaLogo(); }
+  });
   form.addEventListener("input", e => {
     if (e.target.name === "contato") e.target.value = telFormat(e.target.value);
     if (e.target.name === "valor") form.dataset.valorMexido = "1";
@@ -4597,20 +4676,23 @@ function openPatrocinio(c = {}, opts = {}) {
   form.addEventListener("submit", async e => {
     e.preventDefault();
     const v = n => String(form.querySelector(`[name="${n}"]`)?.value ?? "").trim();
-    const { a, e: es } = lugar(), cotas = Math.max(1, Math.round(num(v("cotas"))) || 1);
+    const { a, e: es } = lugar(), cotas = trava ? nCotas(c) : Math.max(1, Math.round(num(v("cotas"))) || 1);
     const d = { nome: v("nome").replace(/\s+/g, " "), area: a || "", espaco: es ? es.id : "", cotas, valor: num(v("valor")), precoTabela: es && !es.foraMeta ? num(es.preco) * cotas : 0,
       variavel: !!form.querySelector('[name="variavel"]').checked, forma: FORMAS_PAT.includes(v("forma")) ? v("forma") : "",
       contato: telFormat(v("contato")), combinado: v("combinado"), parcelas: readParcelas(form) };
     // Preço de tabela guardado no fechamento: mudar a tabela depois não muda o contrato
     if (editando && c.area === d.area && espId(c) === d.espaco && nCotas(c) === cotas && num(c.precoTabela) > 0) d.precoTabela = num(c.precoTabela);
+    if (trava) { d.nome = c.nome; d.area = c.area; d.espaco = c.espaco; if (c.cotas === undefined) delete d.cotas; else d.cotas = c.cotas; }
+    if (temLogo(c)) d.logo = c.logo;
     if (c.renovar) { d.renovar = !!form.querySelector('[name="renovar"]')?.checked; d.valorAnterior = c.valorAnterior || 0; d.anoAnterior = c.anoAnterior || ""; }
     const al = $("#form-alert"), erro = t => { al.textContent = t; al.classList.remove("hidden"); al.scrollIntoView({ block: "nearest" }); };
     const somaP = d.parcelas.reduce((s, x) => s + x.valor, 0);
     if (!d.nome) return erro("Informe o nome do patrocinador.");
     if (!es) return erro("Escolha onde vai a marca.");
+    if (!trava && fechadaPat(a) && !(editando && c.area === a && espId(c) === es.id && nCotas(c) === cotas)) return erro(`${AREA_PAT[a].l} está fechada: não entra nem muda marca nela.`);
     if (somaP > d.valor + 0.004 && !d.variavel) return erro(`As parcelas somam ${money(somaP)}, mais que o valor combinado (${money(d.valor)}).`);
     if (d.parcelas.length > 8) return erro("No máximo 8 parcelas.");
-    if (!d.renovar && cotas > cotasLivres(a, es, c.id)) return erro(cotasLivres(a, es, c.id) ? `Só ${cotasLivres(a, es, c.id) === 1 ? "resta 1 cota livre" : `restam ${cotasLivres(a, es, c.id)} cotas livres`} em ${es.nome}.` : `${es.nome} acabou de ser ocupado por outro patrocinador. Feche e confira.`);
+    if (!d.renovar && !trava && cotas > cotasLivres(a, es, c.id)) return erro(cotasLivres(a, es, c.id) ? `Só ${cotasLivres(a, es, c.id) === 1 ? "resta 1 cota livre" : `restam ${cotasLivres(a, es, c.id)} cotas livres`} em ${es.nome}.` : `${es.nome} acabou de ser ocupado por outro patrocinador. Feche e confira.`);
     const now = new Date().toISOString();
     d.criadoEm = c.criadoEm || now; d.atualizadoEm = now;
     const pid = c.id || newId("patrocinios");
@@ -4619,11 +4701,13 @@ function openPatrocinio(c = {}, opts = {}) {
       const tabTx = d.precoTabela > 0 && Math.abs(d.precoTabela - d.valor) > 0.004 && !d.variavel ? `; tabela ${money(d.precoTabela)}` : "";
       registrar(`${editando ? "editou" : "cadastrou"} o patrocínio de ${d.nome} (${rotuloPat(d)}${d.variavel ? ", valor variável" : d.valor ? `, ${money(d.valor)}${tabTx}` : ""})`);
       if (opts.empresaId) { const p = find("prospeccao", opts.empresaId); if (p) await opsDoc("prospeccao", p.id, [{ c: ["etapa"], v: "fechou" }, { c: ["patrocinioId"], v: pid }], p); }
+      if (logoPend) await enviarLogo({ ...d, id: pid }, logoPend);
     }
   });
 }
 function openEspacos(area) {
   const A = AREA_PAT[area], esp = espacosDe(area);
+  if (fechadaPat(area)) { toast(`${A.l} está fechada: os espaços e preços não mudam mais. Reabra a peça se precisar.`, "bad"); return; }
   const linha = e => { const oc = cotasOcupadas(area, e.id);
     return `<div class="esp-row pat" data-id="${esc(e.id)}" data-colunas="${num(e.colunas) || ""}" data-fora="${e.foraMeta ? 1 : ""}"><input class="input" name="esp-nome" value="${esc(e.nome)}" placeholder="Nome do espaço" aria-label="Nome do espaço">
       <input class="input" name="esp-qtd" type="number" inputmode="numeric" min="${Math.max(1, oc)}" step="1" value="${qtdEsp(e)}" aria-label="Quantas cotas" title="Quantas cotas">
@@ -4658,6 +4742,76 @@ function openEspacos(area) {
     }
   });
 }
+/* ---------- Fechar a peça (arte para a confecção) ---------- */
+async function fecharPeca(area) {
+  const A = AREA_PAT[area]; if (!A || fechadaPat(area)) return;
+  const st = statsPeca(area), pats = state.patrocinios.filter(c => c.area === area && !c.renovar);
+  const semLogo = LOGO_APP() ? pats.filter(c => !temLogo(c)) : [], ren = state.patrocinios.filter(c => c.area === area && c.renovar);
+  const ok = await confirmBox({ title: `Fechar ${A.l}`, ok: "🔒 Fechar peça", text: `<p style="margin-top:0">Use quando a arte de <b>${esc(A.l)}</b> for para a confecção. Depois de fechada:</p>
+    <ul class="pat-fech-lista"><li>não dá mais para <b>cadastrar, trocar ou tirar marcas</b> desta peça;</li><li>os espaços e preços não mudam mais;</li>
+    <li>${st.livres ? `as <b>${st.livres} cota${st.livres === 1 ? "" : "s"} não vendida${st.livres === 1 ? "" : "s"}</b> saem do "Ainda para vender";` : "todas as cotas foram vendidas;"}</li>
+    <li>recebimentos, parcelas, valor, contato e logo continuam normais.</li></ul>
+    <p>${pats.length ? `Ficam na peça: <b>${esc(pats.map(c => c.nome).join(", "))}</b>.` : "Nenhuma marca cadastrada nesta peça."}</p>
+    ${semLogo.length ? `<p class="f-neg">⚠ Ainda falta a logo de: <b>${esc(semLogo.map(c => c.nome).join(", "))}</b>.</p>` : ""}
+    ${ren.length ? `<p class="f-neg">⚠ ${esc(ren.map(c => c.nome).join(", "))} ainda está "para renovar".</p>` : ""}` });
+  if (!ok) return;
+  if (await opsDoc("config", "patrocinio", [{ c: ["fechadas", area], v: { em: new Date().toISOString(), por: state.usuario || "" } }], state.patCfg)) {
+    toast(`${A.l} fechada 🔒`, "good");
+    registrar(`fechou a peça ${A.l} dos patrocínios (${st.vend} cota${st.vend === 1 ? "" : "s"} vendida${st.vend === 1 ? "" : "s"}${st.livres ? `, ${st.livres} não vendida${st.livres === 1 ? "" : "s"}` : ""})`);
+  }
+}
+async function reabrirPeca(area) {
+  const A = AREA_PAT[area], F = fechadaPat(area); if (!A || !F) return;
+  const ok = await confirmBox({ title: `Reabrir ${A.l}?`, ok: "Reabrir", text: `<p style="margin:0">${esc(A.l)} foi fechada em ${dataBR(diaLocal(F.em))}${F.por ? ` por ${esc(F.por)}` : ""}. Só reabra se a arte <b>ainda vai ser refeita</b>: depois de reaberta, dá para mexer nas marcas e nos espaços de novo. Fica registrado no histórico.</p>` });
+  if (!ok) return;
+  if (await opsDoc("config", "patrocinio", [{ c: ["fechadas", area], del: true }], state.patCfg)) { toast(`${A.l} reaberta`, "good"); registrar(`reabriu a peça ${A.l} dos patrocínios`); }
+}
+/* ---------- Logo da empresa (Google Drive) ---------- */
+const LOGO_URL = {};
+function b64Blob(b64, tipo) { const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new Blob([u], { type: tipo || "application/octet-stream" }); }
+function baixarBlob(blob, nome) { const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = nome; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000); }
+const erroLogo = e => String((e && e.message) || "").includes("LOGO_GRANDE") ? "Arquivo grande demais (máximo 5 MB)." : String((e && e.message) || "").includes("NAO_ENCONTRADO") ? "Não achei o arquivo da logo. Envie de novo." : errMsg(e);
+async function enviarLogo(c, f) {
+  try {
+    const b64 = await new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1] || ""); r.onerror = () => rej(r.error); r.readAsDataURL(f); });
+    toast(`Enviando a logo de ${c.nome}…`);
+    const r = JSON.parse(await gsCallT(120000, "api_logo_enviar", c.id, JSON.stringify({ nome: f.name, tipo: f.type || "", b64, por: state.usuario || "" })));
+    const d = GSS.data.patrocinios[c.id]; if (d) d.logo = r.logo;
+    gsEmit();
+    toast(`Logo de ${c.nome} guardada ✓`, "good"); registrar(`enviou a logo de ${c.nome} (${f.name})`);
+    return r.logo;
+  } catch (e) { toast(erroLogo(e), "bad"); return null; }
+}
+async function tirarLogo(c) {
+  try {
+    await gsCall("api_logo_apagar", c.id);
+    const d = GSS.data.patrocinios[c.id]; if (d) delete d.logo;
+    gsEmit(); toast("Logo tirada"); registrar(`tirou a logo de ${c.nome}`); return true;
+  } catch (e) { toast(erroLogo(e), "bad"); return false; }
+}
+async function pegarLogo(c) {
+  const r = JSON.parse(await gsCallT(90000, "api_logo", c.id));
+  return { blob: b64Blob(r.b64, r.tipo), nome: r.nome || "logo" };
+}
+async function baixarLogo(c) {
+  try { toast("Baixando a logo…"); const { blob, nome } = await pegarLogo(c); baixarBlob(blob, `${String(c.nome || "logo").replace(/[^\w\u00C0-\u017F -]+/g, " ").trim()} - ${nome}`); }
+  catch (e) { toast(erroLogo(e), "bad"); }
+}
+async function miniLogo(id, logoId) {
+  const pinta = url => { const im = $("#pt-logo-img"); if (im && im.dataset.logo === logoId) im.innerHTML = `<img src="${url}" alt="Logo">`; };
+  if (LOGO_URL[logoId]) return pinta(LOGO_URL[logoId]);
+  try { const { blob } = await pegarLogo({ id }); LOGO_URL[logoId] = URL.createObjectURL(blob); pinta(LOGO_URL[logoId]); } catch {}
+}
+async function baixarLogosPeca(area) {
+  const A = AREA_PAT[area]; if (!A) return;
+  try {
+    toast(`Juntando as logos de ${A.l}…`);
+    const r = JSON.parse(await gsCallT(180000, "api_logos_zip", area));
+    baixarBlob(b64Blob(r.b64, "application/zip"), `logos-${area}.zip`);
+    toast(`${r.n} logo${r.n === 1 ? "" : "s"} de ${A.l} baixada${r.n === 1 ? "" : "s"} (.zip)`, "good");
+    registrar(`baixou as logos de ${A.l}`);
+  } catch (e) { toast(erroLogo(e), "bad"); }
+}
 function openMetaPat() {
   const r = resumoPatrocinios();
   openModal(`<form class="modal small" id="meta-form" novalidate><div class="modal-head"><div><h3>Meta de patrocínio</h3><p>Quanto a diretoria quer fechar em patrocínios na temporada</p></div><button type="button" class="x" data-act="close" aria-label="Fechar">✕</button></div>
@@ -4689,10 +4843,10 @@ function resumoAbaPatrocinios(o) {
     const linhas = [];
     espacosDe(a.v).forEach(e => {
       patsDoEspaco(a.v, e.id).forEach(c => linhas.push(`• ${e.nome}: ${c.nome}${nCotas(c) > 1 ? ` (${nCotas(c)} cotas)` : ""}${c.variavel ? "" : o.fin && num(c.valor) ? ` — ${money(c.valor)}` : ""}${c.renovar ? " (para renovar)" : ""}`));
-      const lv = cotasLivres(a.v, e);
+      const lv = livresVenda(a.v, e);
       if (o.livres && lv > 0 && !e.foraMeta) linhas.push(`• ${e.nome}: _${qtdEsp(e) > 1 ? `${lv} livre${lv === 1 ? "" : "s"}` : "livre"}_${o.fin && num(e.preco) > 0 ? ` (${money(e.preco)}${qtdEsp(e) > 1 ? " cada" : ""})` : ""}`);
     });
-    if (linhas.length) blocos.push([`*${a.l.toUpperCase()}*`, ...linhas]);
+    if (linhas.length) blocos.push([`*${a.l.toUpperCase()}*${fechadaPat(a.v) ? " (fechada)" : ""}`, ...linhas]);
   });
   if (r.foraTab.length) blocos.push(["*FORA DA TABELA*", ...r.foraTab.map(c => `• ${c.nome}${o.fin && num(c.valor) ? ` — ${money(c.valor)}` : ""}`)]);
   if (!state.patrocinios.length) blocos.push(["• Nenhum patrocinador cadastrado ainda"]);
@@ -4704,7 +4858,7 @@ function espacosLivresProposta() {
   const out = [];
   PECAS_PAT.forEach(a => espacosDe(a.v).forEach(e => {
     if (e.foraMeta) return;
-    const lv = cotasLivres(a.v, e);
+    const lv = livresVenda(a.v, e);
     if (lv > 0) out.push({ area: a.v, e, preco: num(e.preco), livres: lv });
   }));
   return out;
@@ -4883,7 +5037,7 @@ async function excluirEmpresa(id) {
 function cadastrarDaEmpresa(id) {
   const p = find("prospeccao", id); if (!p) return;
   const ops = [];
-  PECAS_PAT.forEach(a => espacosDe(a.v).forEach(e => { const lv = cotasLivres(a.v, e);
+  PECAS_PAT.forEach(a => espacosDe(a.v).forEach(e => { const lv = livresVenda(a.v, e);
     if (lv > 0 && !e.foraMeta) ops.push({ area: a.v, espaco: e.id, l: `${a.ic} ${a.l} · ${e.nome} · ${money(num(e.preco))}${qtdEsp(e) > 1 ? ` (${lv} livre${lv === 1 ? "" : "s"})` : ""}` }); }));
   state.empCad = p.id;
   openModal(`<div class="modal small"><div class="modal-head"><div><h3>${esc(p.nome)} fechou! 🎉</h3><p>Onde vai aparecer o patrocínio?</p></div><button type="button" class="x" data-act="close" aria-label="Fechar">✕</button></div>
@@ -6432,12 +6586,15 @@ document.addEventListener("click", async e => {
   if (act === "agenda-whats") return abrirTexto("Agenda financeira", "Próximos 30 dias e saldo previsto · só para a diretoria", textoAgenda());
   if (act === "membro-editar") { const m = find("equipe", id); if (m) openMembro(m); return; }
   if (act === "pat-abrir") { const c = find("patrocinios", id); if (c) openPatrocinio(c); return; }
-  const EDITA_CLUBE = ["pat-novo", "pat-espacos", "pat-meta", "pat-receber", "pat-excluir", "conv-enviar", "conv-lembrar", "conf-set", "pres-confirmados", "gerar-rodadas", "novo-jogo", "pres-todos", "pres-limpar", "pag-marcar", "pag-desfazer", "jogo-excluir", "lanc-novo", "lanc-excluir", "conta-pagar", "acao-nova", "acao-editar", "acao-excluir", "luvas-pagar", "liga-toggle", "liga-ficha", "membro-novo", "membro-copa", "membro-excluir", "equipe-padrao"];
+  const EDITA_CLUBE = ["pat-novo", "pat-espacos", "pat-meta", "pat-fechar", "pat-reabrir", "pat-receber", "pat-excluir", "conv-enviar", "conv-lembrar", "conf-set", "pres-confirmados", "gerar-rodadas", "novo-jogo", "pres-todos", "pres-limpar", "pag-marcar", "pag-desfazer", "jogo-excluir", "lanc-novo", "lanc-excluir", "conta-pagar", "acao-nova", "acao-editar", "acao-excluir", "luvas-pagar", "liga-toggle", "liga-ficha", "membro-novo", "membro-copa", "membro-excluir", "equipe-padrao"];
   if (state.readOnly && EDITA_CLUBE.includes(act)) { toast("Acesso somente leitura", "bad"); return; }
   if (act === "gerar-rodadas") return gerarRodadas();
   if (act === "pat-novo") return openPatrocinio({}, { area: el.dataset.area, espaco: el.dataset.espaco || "" });
   if (act === "pat-espacos") return openEspacos(el.dataset.area);
   if (act === "pat-meta") return openMetaPat();
+  if (act === "pat-fechar") return fecharPeca(el.dataset.area);
+  if (act === "pat-reabrir") return reabrirPeca(el.dataset.area);
+  if (act === "pat-logos-zip") return baixarLogosPeca(el.dataset.area);
   if (act === "pat-excluir") return excluirPatrocinio(id);
   if (act === "pat-receber") { const c = find("patrocinios", id); if (c) openLancamento({}, { tipo: "entrada", categoria: "Patrocínio", patrocinioId: id, voltarPat: id }); return; }
   if (act === "novo-jogo") return openNovoJogo();
