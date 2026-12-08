@@ -1818,7 +1818,9 @@ const vagasLivres = (origem, exceptId) =>
 
 // Atleta machucado: { desde, volta (opcional), por, em }. Não tira do plantel nem da folha; só avisa onde ele aparece.
 const machucado = p => p && p.machucado && p.machucado.desde ? p.machucado : null;
-const machTexto = p => { const m = machucado(p); return !m ? "" : `machucado${m.volta ? ` · volta prevista ${dataBR(m.volta).slice(0, 5)}` : ""}`; };
+// Volta prevista já passou: avisa para conferir se ele voltou (ninguém tirou o aviso)
+const machVencido = p => { const m = machucado(p); return !!(m && m.volta && m.volta < hojeISO()); };
+const machTexto = p => { const m = machucado(p); return !m ? "" : `machucado${m.volta ? ` · volta prevista ${dataBR(m.volta).slice(0, 5)}${machVencido(p) ? " (já passou: voltou?)" : ""}` : ""}`; };
 const machucados = () => state.plantel.filter(machucado).sort((a, b) => String(machucado(a).volta || "9").localeCompare(machucado(b).volta || "9") || String(a.nome).localeCompare(b.nome, "pt-BR"));
 const TAMANHOS = ["PP", "P", "M", "G", "GG", "XGG"];
 const camisaField = (id, val) => `<div class="f"><label for="${id}">Número da camisa <span class="hint">(opcional)</span></label><input class="input" id="${id}" name="camisa" inputmode="numeric" maxlength="2" placeholder="Ex.: 10" value="${esc(val || "")}"><span class="err" data-err="camisa"></span></div>`;
@@ -1961,7 +1963,7 @@ function renderPlantel() {
             <span class="num">VAGA ${n} · ${esc(POS_SIGLA[p.posicao] || "—")}${p.posicao2 ? `/${esc(POS_SIGLA[p.posicao2] || "")}` : ""}</span>
             <span class="nm">${esc(p.nome)}</span>
             <span class="meta">${esc(p.posicao || "")}${p.posicao2 ? ` / ${esc(p.posicao2)}` : ""}${id != null ? ` · ${id} anos` : ""}</span>
-            ${machucado(p) ? `<span class="tag bad" style="align-self:flex-start;font-size:10.5px;padding:2px 7px" title="${esc(machTexto(p))}">🩹 Machucado${machucado(p).volta ? ` · volta ${dataBR(machucado(p).volta).slice(0, 5)}` : ""}</span>` : ""}
+            ${machucado(p) ? `<span class="tag bad" style="align-self:flex-start;font-size:10.5px;padding:2px 7px" title="${esc(machTexto(p))}">🩹 Machucado${machucado(p).volta ? ` · volta ${dataBR(machucado(p).volta).slice(0, 5)}${machVencido(p) ? " ⚠️" : ""}` : ""}</span>` : ""}
             ${pendencias(p).length ? `<span class="tag warn" style="align-self:flex-start;font-size:10.5px;padding:2px 7px" title="Falta: ${esc(pendencias(p).join(", "))}">Docs pendentes</span>` : ""}
             <span class="money">${money(custoJogo(p))}<small style="font-size:13px;color:var(--muted);font-weight:600"> /jogo</small></span>
           </button>`);
@@ -3759,7 +3761,11 @@ async function togglePresenca(id, on) {
   const j = find("jogos", state.jogoOpen); if (!j) return;
   if (!on && (j.pagamentos || {})[id]) { toast("Esse atleta já foi pago. Desfaça o pagamento antes.", "bad"); renderJogoModal(); return; }
   const ops = [on ? { c: ["presentes"], add: [id] } : { c: ["presentes"], remove: [id] }];
-  if (!on && golsDe(j, id)) ops.push({ c: ["gols", id], del: true });   // quem não jogou não tem gol
+  if (!on && golsDe(j, id)) {   // quem não jogou não tem gol (nem o bônus por gol na folha, se ainda não foi pago)
+    ops.push({ c: ["gols", id], del: true }, { c: ["golsNome", id], del: true });
+    const bg = ((find("plantel", id) || {}).bonus || []).find(ehBonusGol);
+    if (bg && (((j.extras || {})[id] || {})[bg.nome] !== undefined)) ops.push({ c: ["extras", id, bg.nome], del: true });
+  }
   await opsDoc("jogos", j.id, ops, j);
 }
 
@@ -3769,11 +3775,14 @@ const totalGols = j => (j.presentes || []).reduce((s, id) => s + golsDe(j, id), 
 const ehBonusGol = b => tipoBonus(b) === "ocorrencia" && /(^|[^a-zà-ú])gols?([^a-zà-ú]|$)/i.test(String(b.nome || ""));
 const marcadores = j => (j.presentes || []).filter(id => golsDe(j, id)).map(id => ({ id, p: find("plantel", id), n: golsDe(j, id) }))
   .sort((a, b) => b.n - a.n || String(a.p ? a.p.nome : "").localeCompare(b.p ? b.p.nome : "", "pt-BR"));
-const nomeGol = m => `${m.p ? firstLast(m.p.nome) : (((m.j && (m.j.pagamentos || {})[m.id]) || {}).nome) || "atleta removido"}${m.n > 1 ? ` (${m.n})` : ""}`;
+// Nome de quem fez o gol fica guardado no jogo: se o atleta sair do elenco depois, o gol continua com nome
+const nomeSalvoGol = (j, id) => String(((j && j.golsNome) || {})[id] || ((j && (j.pagamentos || {})[id]) || {}).nome || "");
+const nomeGol = m => `${m.p ? firstLast(m.p.nome) : firstLast(nomeSalvoGol(m.j, m.id)) || "atleta que saiu"}${m.n > 1 ? ` (${m.n})` : ""}`;
 function artilharia() {
   const t = {};
-  state.jogos.forEach(j => (j.presentes || []).forEach(id => { const n = golsDe(j, id); if (!n) return; t[id] = t[id] || { id, gols: 0, jogos: 0 }; t[id].gols += n; t[id].jogos++; }));
-  return Object.values(t).map(x => ({ ...x, p: find("plantel", x.id) })).filter(x => x.p)
+  state.jogos.forEach(j => (j.presentes || []).forEach(id => { const n = golsDe(j, id); if (!n) return; t[id] = t[id] || { id, gols: 0, jogos: 0, nome: "" }; t[id].gols += n; t[id].jogos++; t[id].nome = t[id].nome || nomeSalvoGol(j, id); }));
+  // quem saiu do elenco continua na artilharia (os gols foram do AMDC), com o nome guardado no jogo
+  return Object.values(t).map(x => ({ ...x, p: find("plantel", x.id) || (x.nome ? { nome: x.nome, posicao: "", saiu: true } : null) })).filter(x => x.p)
     .sort((a, b) => b.gols - a.gols || a.jogos - b.jogos || String(a.p.nome).localeCompare(b.p.nome, "pt-BR"));
 }
 const golsAtleta = id => state.jogos.reduce((s, j) => s + golsDe(j, id), 0);
@@ -3781,7 +3790,7 @@ function renderArtilharia() {
   const box = $("#jogos-artilharia"); if (!box) return;
   const A = artilharia();
   box.innerHTML = `<div class="panel artilharia" style="margin-top:14px"><h3>🏆 Artilharia ${esc(ANO())}${A.length ? ` <span class="tag neutral">${A.reduce((s, x) => s + x.gols, 0)} gols</span>` : ""}</h3>
-    ${A.length ? `<ol class="art-l">${A.map((x, i) => `<li><span class="art-pos">${i + 1}º</span><span class="art-nm">${lkAtl(x.id, x.p.nome)}<small>${esc(POS_SIGLA[x.p.posicao] || "")} · ${x.jogos} jogo${x.jogos === 1 ? "" : "s"} com gol</small></span><b>${x.gols} gol${x.gols === 1 ? "" : "s"}</b></li>`).join("")}</ol>`
+    ${A.length ? `<ol class="art-l">${A.map((x, i) => `<li><span class="art-pos">${i + 1}º</span><span class="art-nm">${lkAtl(x.id, x.p.nome)}<small>${x.p.saiu ? "saiu do elenco" : esc(POS_SIGLA[x.p.posicao] || "")} · ${x.jogos} jogo${x.jogos === 1 ? "" : "s"} com gol</small></span><b>${x.gols} gol${x.gols === 1 ? "" : "s"}</b></li>`).join("")}</ol>`
       : `<p class="hint">Ninguém marcou gol ainda. Depois de cada jogo, abra o jogo e marque em <b>⚽ Gols do AMDC</b> quem fez gol.</p>`}</div>`;
 }
 function renderGols(j) {
@@ -3803,7 +3812,7 @@ async function mudarGols(id, delta) {
   const j = find("jogos", state.jogoOpen), p = find("plantel", id); if (!j || !p || !(j.presentes || []).includes(id)) return;
   const n = Math.max(0, Math.min(30, golsDe(j, id) + delta));
   if (n === golsDe(j, id)) return;
-  const ops = [n ? { c: ["gols", id], v: n } : { c: ["gols", id], del: true }];
+  const ops = n ? [{ c: ["gols", id], v: n }, { c: ["golsNome", id], v: p.nome || "" }] : [{ c: ["gols", id], del: true }, { c: ["golsNome", id], del: true }];
   // Bônus por gol: a quantidade da folha acompanha os gols (enquanto o atleta não foi pago)
   const bg = (p.bonus || []).find(ehBonusGol);
   if (bg && !(j.pagamentos || {})[id]) ops.push(n ? { c: ["extras", id, bg.nome], v: n } : { c: ["extras", id, bg.nome], del: true });
@@ -3890,6 +3899,8 @@ const CAT_PAG_ATLETAS = "Pagamento de atletas (jogos)";
 const TIPOS_ACAO = { pizza: "🍕 Pizza", rifa: "🎟️ Rifa", evento: "🎉 Evento", outro: "Outra ação" };
 const CAT_DA_ACAO = { pizza: "Venda de pizzas", rifa: "Rifa", evento: "Evento", outro: "Outras entradas" };
 const hojeBR = () => hojeISO();
+// Data local (AAAA-MM-DD) de um horário gravado em UTC: pagamento feito depois das 21h não pode cair no dia seguinte
+const isoLocal = s => { const t = new Date(s); return s && !isNaN(t) ? `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, "0")}-${String(t.getDate()).padStart(2, "0")}` : ""; };
 // Extrato: lançamentos manuais + pagamentos dos jogos (gerados das folhas, um por jogo)
 function extrato() {
   const L = caixaReal().map(l => ({ ...l, manual: true }));
@@ -3898,7 +3909,7 @@ function extrato() {
     if (!pg.length) return;
     const valor = pg.reduce((s, x) => s + num(x.valor), 0);
     const ult = pg.map(x => x.em || "").sort().pop() || "";
-    L.push({ id: "jogo-" + j.id, jogoId: j.id, tipo: "saida", categoria: CAT_PAG_ATLETAS, descricao: `Atletas — ${rotuloJogo(j)}${j.adversario ? ` vs ${j.adversario}` : ""} (${pg.length} pago${pg.length === 1 ? "" : "s"})`, valor, data: ult.slice(0, 10), por: [...new Set(pg.map(x => x.por).filter(Boolean))].join(", ") });
+    L.push({ id: "jogo-" + j.id, jogoId: j.id, tipo: "saida", categoria: CAT_PAG_ATLETAS, descricao: `Atletas — ${rotuloJogo(j)}${j.adversario ? ` vs ${j.adversario}` : ""} (${pg.length} pago${pg.length === 1 ? "" : "s"})`, valor, data: isoLocal(ult), por: [...new Set(pg.map(x => x.por).filter(Boolean))].join(", ") });
   });
   return L.sort((a, b) => String(b.data || "").localeCompare(a.data || "") || String(b.criadoEm || "").localeCompare(a.criadoEm || ""));
 }
@@ -4147,7 +4158,7 @@ async function cadastrarEquipePadrao() {
     if (!await saveDoc("equipe", id, { nome, papel, funcao, contato: "", copaFacil: false, criadoEm: now, atualizadoEm: now })) break;
     n++;
   }
-  if (n) { toast(`${n} membros cadastrados`, "good"); registrar(`cadastrou a equipe 2027 (${n} membros)`); }
+  if (n) { toast(`${n} membro${n === 1 ? "" : "s"} cadastrado${n === 1 ? "" : "s"}`, "good"); registrar(`cadastrou a equipe 2027 (${n} membros)`); }
 }
 async function toggleLiga(id, item) {
   const p = find("plantel", id); if (!p) return;
@@ -4207,7 +4218,7 @@ function pendConvite(j) {
   const marco = dataDe(hojeISO()); while (![3, 5].includes(marco.getDay())) marco.setDate(marco.getDate() - 1);   // última quarta ou sexta
   const marcoISO = dataISO(marco);
   const jaLembrou = (j.convite.lembretes || []).some(x => x >= marcoISO);
-  if (marcoISO < String(j.convite.criadoEm).slice(0, 10) || jaLembrou) return null;
+  if (marcoISO <= (isoLocal(j.convite.criadoEm) || String(j.convite.criadoEm).slice(0, 10)) || jaLembrou) return null;   // no dia em que mandou o convite, ainda não pede lembrete
   return { ...base, act: "conv-lembrar", btn: "Mandar lembrete", lista: k.sem.map(p => ({ id: p.id, nome: firstLast(p.nome) })), nivel: "warn", ic: "🔔", t: `Lembrar ${k.sem.length} atleta${k.sem.length === 1 ? "" : "s"} de confirmar presença`, s: `${rotuloJogo(j)} · jogo ${quando} · ${k.vao.length} já confirmaram` };
 }
 function pendenciasClube() {
@@ -4500,7 +4511,7 @@ async function tirarMachucado(id) {
 // Início: quem está machucado (aparece no quadro do próximo jogo)
 function machucadosHTML() {
   const L = machucados(); if (!L.length) return "";
-  return `<div class="mach-home" id="home-mach">🩹 <b>Machucado${L.length === 1 ? "" : "s"}:</b> ${L.map(p => `${lkAtl(p.id, firstLast(p.nome))}${machucado(p).volta ? ` <small>(volta ${dataBR(machucado(p).volta).slice(0, 5)})</small>` : ""}`).join(", ")}</div>`;
+  return `<div class="mach-home" id="home-mach">🩹 <b>Machucado${L.length === 1 ? "" : "s"}:</b> ${L.map(p => `${lkAtl(p.id, firstLast(p.nome))}${machucado(p).volta ? ` <small>(volta ${dataBR(machucado(p).volta).slice(0, 5)}${machVencido(p) ? " · <b>já passou: voltou?</b>" : ""})</small>` : ""}`).join(", ")}</div>`;
 }
 /* =========================================================
    PATROCÍNIOS: tabela de cotas (8 peças, preço de tabela por cota)
