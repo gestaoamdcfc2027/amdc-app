@@ -1821,6 +1821,7 @@ const machucado = p => p && p.machucado && p.machucado.desde ? p.machucado : nul
 const machTexto = p => { const m = machucado(p); return !m ? "" : `machucado${m.volta ? ` · volta prevista ${dataBR(m.volta).slice(0, 5)}` : ""}`; };
 const machucados = () => state.plantel.filter(machucado).sort((a, b) => String(machucado(a).volta || "9").localeCompare(machucado(b).volta || "9") || String(a.nome).localeCompare(b.nome, "pt-BR"));
 const TAMANHOS = ["PP", "P", "M", "G", "GG", "XGG"];
+const camisaField = (id, val) => `<div class="f"><label for="${id}">Número da camisa <span class="hint">(opcional)</span></label><input class="input" id="${id}" name="camisa" inputmode="numeric" maxlength="2" placeholder="Ex.: 10" value="${esc(val || "")}"><span class="err" data-err="camisa"></span></div>`;
 const tamanhoField = (id, val) => `<div class="f"><label for="${id}">Tamanho do uniforme</label><select class="select" id="${id}" name="tamanho"><option value="">Ainda não sei</option>${TAMANHOS.map(t => `<option ${t === val ? "selected" : ""}>${t}</option>`).join("")}</select></div>`;
 /* =========================================================
    Render
@@ -2968,7 +2969,7 @@ const getHelp = () => [
       <li><b>Valor variável</b> (ex.: o Bilucão, que paga os salários): fica fora da meta e das somas.</li>
       <li><b>Ajustar espaços e preços</b> muda nome, quantidade de cotas e preço de tabela. Os contratos já fechados não mudam.</li>
       <li><b>Logo da empresa:</b> no cadastro do patrocinador, toque em <b>📎 Enviar logo</b> e escolha o arquivo que a empresa mandou (de preferência o original: PDF, AI, SVG, CDR ou PNG grande, até 5 MB). Fica guardado no Google Drive do clube. Quem ainda não mandou aparece com <b>Falta a logo</b>. Em cada peça, <b>⬇ Baixar logos</b> junta todas num arquivo .zip para mandar à confecção.</li>
-      <li><b>📋 Lista de tamanhos:</b> nos uniformes, na comissão e na diretoria, junta o tamanho de cada um (P, M, G…) para mandar à confecção, com quem ainda não informou. O tamanho é preenchido no cadastro do atleta (Plantel) e no da equipe (Liga).</li>
+      <li><b>📋 Lista de tamanhos:</b> nos uniformes, na comissão e na diretoria, junta o tamanho de cada um (P, M, G…) para mandar à confecção, com quem ainda não informou. Nos uniformes de jogo, o número da camisa vai do lado do nome. O tamanho e o número são preenchidos no cadastro do atleta (Plantel) e no da equipe (Liga).</li>
       <li><b>🔒 Fechar peça:</b> use quando a arte daquela peça for para a confecção. Depois de fechada, não dá mais para cadastrar, trocar ou tirar marcas nem mudar espaços. As cotas não vendidas saem do "Ainda para vender". Recebimentos, parcelas, valor, contato e logo continuam normais. Se a arte for refeita, dá para <b>Reabrir</b> (fica no histórico).</li>
       <li><b>💰 Registrar recebimento</b> lança a entrada no Caixa como "Patrocínio", ligada ao patrocinador. Assim a aba mostra <b>combinado × recebido × falta receber</b>, sem lançar duas vezes.</li>
     </ol>
@@ -3067,6 +3068,7 @@ const getHelp = () => [
       <dt>Docs pendentes</dt><dd>Atleta cadastrado sem nome completo, CPF ou data de nascimento. Os dados são necessários para a inscrição na liga — complete assim que possível.</dd>
       <dt>Chuteira</dt><dd>Se o clube fornece chuteira ao atleta (sim/não).</dd>
       <dt>Tamanho do uniforme</dt><dd>PP, P, M, G, GG ou XGG. Pode ficar para depois. Vai para a <b>📋 Lista de tamanhos</b> da aba Patrocínios.</dd>
+      <dt>Número da camisa</dt><dd>De 0 a 99. Aparece do lado do nome na lista de tamanhos dos uniformes de jogo, que avisa se tiver número repetido.</dd>
       <dt>🩹 Machucado</dt><dd>Na ficha do atleta (toque no nome dele), <b>Marcar machucado</b>, com a volta prevista se souberem. Ele aparece com a etiqueta vermelha no Plantel, riscado na convocação, avisado no Plano de jogo e no Início. Continua no plantel e na folha. Quando voltar, toque em <b>Voltou</b>.</dd>
       <dt>Investimento total previsto</dt><dd>Temporada + luvas + bônus garantidos — usado na comparação.</dd>
     </dl>` },
@@ -4377,7 +4379,7 @@ function fichaAtletaHTML(id) {
   const liga = ap.ok ? fiLinha(`<span class="fi-ok">✓ Apto a jogar</span>`) : fiLinha(`<span class="fi-bad">Não apto · falta ${esc(juntarE(faltaLiga(p)))}</span>`);
   const cadastro = pend.length ? fiBloco("Cadastro", fiLinha(`<span class="fi-bad">Incompleto · falta ${esc(juntarE(pend))}</span>`)) : "";
   const contato = fiLinha(p.contato ? contatoHTML(p.contato) : `<span class="fi-s">Sem contato no cadastro</span>`)
-    + fiLinha(p.tamanho ? `Uniforme: <b>${esc(p.tamanho)}</b>` : `<span class="fi-s">Tamanho do uniforme não informado</span>`, "fi-s")
+    + fiLinha((p.tamanho ? `Uniforme: <b>${esc(p.tamanho)}</b>` : `<span class="fi-s">Tamanho do uniforme não informado</span>`) + (p.camisa ? ` · Camisa <b>${esc(p.camisa)}</b>` : ""), "fi-s")
     + (p.chuteira ? fiLinha(`Chuteira: ${p.chuteiraEntrega === "entregue" ? `<span class="fi-ok">✓ entregue</span>` : `<span class="fi-warn">combinada, entrega não confirmada</span>`}`, "fi-s") : "")
     + (p.obs ? fiLinha(esc(p.obs), "fi-s") : "");
   return `${sheetHead(p.nome, "", tags)}
@@ -5196,11 +5198,12 @@ function cadastrarDaEmpresa(id) {
 
 /* ---------- Lista de tamanhos para a confecção (atletas e equipe) ---------- */
 const TAM_PECAS = { uniforme1: ["atletas"], uniforme2: ["atletas"], chegada: ["atletas", "comissao", "diretoria"], comissao: ["comissao"], diretoria: ["diretoria"] };
+const TAM_NUMERO = { uniforme1: true, uniforme2: true };
 const TAM_GRUPO = { atletas: "Atletas", comissao: "Comissão técnica", diretoria: "Diretoria" };
 function pessoasDaPeca(area) {
   const out = [];
   (TAM_PECAS[area] || []).forEach(g => {
-    if (g === "atletas") state.plantel.forEach(p => out.push({ nome: p.nome, tam: p.tamanho || "", g }));
+    if (g === "atletas") state.plantel.forEach(p => out.push({ nome: p.nome, tam: p.tamanho || "", num: p.camisa || "", g }));
     else state.equipe.filter(m => g === "comissao" ? m.papel === "comissao" : m.papel !== "comissao").forEach(m => out.push({ nome: m.nome, tam: m.tamanho || "", g }));
   });
   return out.sort((a, b) => String(a.nome).localeCompare(b.nome, "pt-BR"));
@@ -5211,8 +5214,16 @@ function textoTamanhos(area) {
   const L = [`*AMDC FC · Tamanhos · ${peca ? peca.l : area}*`, `Para a confecção · ${(TAM_PECAS[area] || []).map(g => TAM_GRUPO[g].toLowerCase()).join(", ")}`, ``];
   L.push(TAMANHOS.filter(t => com.some(x => x.tam === t)).map(t => `${t}: ${com.filter(x => x.tam === t).length}`).join(" · ") || "Nenhum tamanho informado ainda.");
   L.push(`Total: ${P.length} pe${P.length === 1 ? "ça" : "ças"}${sem.length ? ` (${sem.length} sem tamanho)` : ""}`, ``);
-  TAMANHOS.forEach(t => { const q = com.filter(x => x.tam === t); if (q.length) L.push(`*${t}:* ${q.map(x => firstLast(x.nome)).join(", ")}`); });
-  if (sem.length) L.push(``, `⚠️ *Sem tamanho (${sem.length}):* ${sem.map(x => firstLast(x.nome)).join(", ")}`);
+  // Uniforme de jogo: o número da camisa vai do lado do nome, para a confecção estampar
+  const comNum = TAM_NUMERO[area], nm = x => firstLast(x.nome) + (comNum && x.num ? ` (${x.num})` : "");
+  TAMANHOS.forEach(t => { const q = com.filter(x => x.tam === t); if (q.length) L.push(`*${t}:* ${q.map(nm).join(", ")}`); });
+  if (sem.length) L.push(``, `⚠️ *Sem tamanho (${sem.length}):* ${sem.map(nm).join(", ")}`);
+  if (comNum) {
+    const semNum = P.filter(x => x.g === "atletas" && !x.num);
+    if (semNum.length) L.push(``, `⚠️ *Sem número (${semNum.length}):* ${semNum.map(x => firstLast(x.nome)).join(", ")}`);
+    const rep = {}; P.forEach(x => { if (x.num) (rep[x.num] = rep[x.num] || []).push(firstLast(x.nome)); });
+    Object.keys(rep).filter(k => rep[k].length > 1).sort((a, b) => a - b).forEach(k => L.push(`⚠️ *Número ${k} repetido:* ${rep[k].join(", ")}`));
+  }
   return L.join("\n");
 }
 function abrirTamanhos(area) {
@@ -6282,7 +6293,7 @@ function financeFieldset(p, isPlantel) {
         ${seg("chuteira", [{ value: "sim", label: "Sim" }, { value: "nao", label: "Não" }], p.chuteira ? "sim" : "nao")}</div>
       ${isPlantel ? `<div class="f"><span class="lab">Entrega da chuteira</span>
         ${seg("chuteiraEntrega", [{ value: "entregue", label: "Entregue" }, { value: "nao_confirmada", label: "Não confirmada" }], p.chuteiraEntrega === "entregue" ? "entregue" : "nao_confirmada")}</div>` : ""}
-      ${isPlantel ? tamanhoField("f-tamanho", p.tamanho || "") : ""}
+      ${isPlantel ? tamanhoField("f-tamanho", p.tamanho || "") + camisaField("f-camisa", p.camisa || "") : ""}
     </div>
     <div class="f" style="margin-top:12px"><span class="lab">Bônus</span>
       <div class="bonus-rows" id="bonus-rows">${(p.bonus || []).map(bonusRow).join("")}</div>
@@ -6451,6 +6462,9 @@ async function submitPlayer(form) {
     data.chuteiraEntrega = data.chuteira ? (v("chuteiraEntrega") === "entregue" ? "entregue" : "nao_confirmada") : "";
     data.pix = v("pix").replace(/\s+/g, " ").slice(0, 120);
     data.tamanho = TAMANHOS.includes(v("tamanho")) ? v("tamanho") : "";
+    data.camisa = v("camisa").replace(/\s+/g, "");
+    if (data.camisa && !/^\d{1,2}$/.test(data.camisa)) errs.camisa = "Só números, de 0 a 99.";
+    else if (data.camisa) data.camisa = String(Number(data.camisa));
     data.cpf = cpfFormat(v("cpf"));
     data.nascimento = v("nascimento");
     // CPF e nascimento podem ficar para depois (ficam como pendência), mas se preenchidos precisam estar certos
