@@ -1111,6 +1111,307 @@ body.readonly .slot.empty{pointer-events:none;opacity:.7}
 @media (max-width:640px){
   .gols{grid-template-columns:1fr}
 }
+.btn-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* ---------- Celular: abas embaixo, topo menor ---------- */
+.bnav,.bnav-menu{display:none}
+@media (max-width:720px){
+  body.com-bnav{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
+  .tabs-scroll{display:none!important}
+  .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:45;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(10,15,40,.08);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+  .bnav button{position:relative;background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;color:var(--muted);font-weight:700;font-size:11.5px;border-radius:12px;padding:4px 2px}
+  .bnav button .bn-ic{font-size:21px;line-height:1;filter:grayscale(1);opacity:.75}
+  .bnav button.on{color:var(--royal);background:var(--royal-soft)}
+  .bnav button.on .bn-ic{filter:none;opacity:1}
+  .bnav .bn-dot{position:absolute;top:6px;right:calc(50% - 18px);width:9px;height:9px;border-radius:50%;background:#E5484D;border:2px solid #fff}
+  .bnav-menu{display:flex;flex-direction:column;position:fixed;right:8px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:46;background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(10,15,40,.25);padding:6px;min-width:220px}
+  .bnav-menu.hidden{display:none}
+  .bnav-menu button{display:flex;align-items:center;gap:12px;background:none;border:0;min-height:52px;padding:0 14px;font-size:16px;font-weight:700;color:var(--navy);border-radius:12px;text-align:left}
+  .bnav-menu button .bn-ic{font-size:20px}
+  .bnav-menu button.on{background:var(--royal-soft);color:var(--royal)}
+  .bnav-menu .count{margin-left:auto;background:var(--ice);color:var(--muted);border-radius:999px;padding:1px 9px;font-size:13px}
+  .bnav-menu .count:empty{display:none}
+  /* topo menor */
+  .top-inner{padding:10px 12px 8px;gap:6px}
+  .brand{gap:10px}
+  .crest{width:34px}
+  .brand h1{font-size:20px}
+  .brand p{display:none}
+  .who{padding:5px 9px;font-size:13px}
+  .tabs .tools{padding-bottom:0}
+  .btn.wa{height:34px}
+  /* o que flutua na parte de baixo sobe acima das abas */
+  .toasts{bottom:calc(80px + env(safe-area-inset-bottom))}
+  .cmpbar{bottom:calc(76px + env(safe-area-inset-bottom))}
+  body.has-cmpbar .toasts{bottom:calc(190px + env(safe-area-inset-bottom))}
+}
+/* Botão "Resumo" com nome (não só o ícone) */
+.btn.wa .t.sempre{display:inline!important}
+/* "✓ Tudo salvo" também no celular, pequeno, ao lado do nome */
+@media (max-width:720px){
+  .sync{display:flex!important;padding:4px 9px;font-size:12px;gap:6px;margin-left:auto}
+  .brand h1 span{display:none}
+  .who{margin-left:6px}
+}
+
+/* ---------- Botão "＋" redondo (só no celular) ---------- */
+.fab,.fab-menu{display:none}
+@media (max-width:720px){
+  .fab{display:flex;align-items:center;justify-content:center;position:fixed;right:16px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:44;width:58px;height:58px;border-radius:50%;border:0;background:var(--royal);color:#fff;font-size:30px;font-weight:700;box-shadow:0 10px 24px rgba(30,60,200,.35)}
+  .fab.hidden,body.has-cmpbar .fab{display:none}
+  .fab-menu{display:flex;flex-direction:column;position:fixed;right:16px;bottom:calc(148px + env(safe-area-inset-bottom));z-index:46;background:#fff;border-radius:16px;box-shadow:0 14px 40px rgba(10,15,40,.25);padding:6px;min-width:230px}
+  .fab-menu.hidden{display:none}
+  .fab-menu button{background:none;border:0;min-height:52px;padding:0 14px;font-size:16px;font-weight:700;color:var(--navy);border-radius:12px;text-align:left}
+  .fab-menu button:active{background:var(--royal-soft)}
+  body.com-bnav main{padding-bottom:70px}
+}
+
+/* ---------- Puxar para atualizar ---------- */
+.puxar{position:fixed;top:0;left:50%;transform:translate(-50%,-60px);z-index:80;display:flex;gap:8px;align-items:center;background:#fff;color:var(--navy);border-radius:999px;padding:8px 16px;font-weight:700;font-size:14px;box-shadow:0 8px 24px rgba(10,15,40,.25);opacity:0;transition:opacity .15s;pointer-events:none}
+.puxar.on{opacity:1}
+.puxar .puxar-ic{display:inline-block;transition:transform .2s}
+.puxar.pronto .puxar-ic{transform:rotate(180deg)}
+.puxar.girando{transform:translate(-50%,40px)!important}
+.puxar.girando .puxar-ic{animation:puxar-gira .8s linear infinite}
+@keyframes puxar-gira{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+
+/* ---------- Celular: botões e campos maiores, mais fáceis de tocar ---------- */
+@media (max-width:720px){
+  .btn:not(.wa){min-height:44px}
+  .btn.sm:not(.wa){min-height:40px;padding-left:12px;padding-right:12px}
+  .input,.select,textarea.input{min-height:46px;font-size:16px}
+  .linkbtn{padding:8px 4px;min-height:36px}
+  .modal .x,.sheet-head .x{min-width:44px;min-height:44px}
+  .help-link{min-height:40px}
+  .seg span{min-height:42px;display:flex;align-items:center;justify-content:center}
+}
+
+/* ---------- Início: pendências em linhas curtas que abrem ao tocar ---------- */
+details.pend{display:block;padding:0;border-top:1px solid #EEF1F6}
+details.pend summary{display:flex;align-items:center;gap:12px;padding:11px 0;cursor:pointer;list-style:none;min-height:52px}
+details.pend summary::-webkit-details-marker{display:none}
+details.pend summary b{flex:1;min-width:0;font-size:15px}
+details.pend .pend-seta{font-size:24px;color:var(--muted);transition:transform .15s;line-height:1}
+details.pend[open] .pend-seta{transform:rotate(90deg)}
+details.pend .pend-corpo{padding:0 0 12px 48px;font-size:14.5px}
+details.pend .pend-corpo small{display:block;color:var(--muted);margin-bottom:4px}
+details.pend .pend-corpo .btn{margin-top:8px}
+.pend-dica{margin:-4px 0 6px}
+@media (max-width:720px){details.pend .pend-corpo{padding-left:0}}
+
+/* ---------- Caixa de explicação curta (depois da primeira visita) ---------- */
+.tab-intro.curta{padding:10px 14px;align-items:center;flex-direction:row;flex-wrap:wrap;gap:8px}
+.tab-intro.curta p{display:none}
+.tab-intro.curta h2{font-size:20px}
+.intro-i{background:none;border:0;color:var(--royal);font-size:18px;cursor:pointer;padding:0 4px;vertical-align:middle;line-height:1}
+@media (max-width:720px){.tab-intro.curta{flex-direction:row}.tab-intro.curta .intro-acts{width:auto}}
+.fin-hero .val.val-vazio{font-size:26px;opacity:.85}
+
+/* ---------- ⓘ dos números ---------- */
+.num-i{background:none;border:0;color:inherit;opacity:.7;font-size:14px;padding:0 2px;cursor:pointer;line-height:1;vertical-align:middle}
+.num-bolha{position:absolute;z-index:90;background:var(--navy);color:#fff;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45;box-shadow:0 12px 30px rgba(10,15,40,.3)}
+
+/* ---------- Radar: filtros atrás do "🔍 Filtrar" ---------- */
+.r-filtros{display:none;gap:8px;flex-wrap:wrap;width:100%}
+.r-filtros.aberto{display:flex}
+#r-filtrar .count{margin-left:4px}
+
+/* ---------- Busca rápida ---------- */
+.busca-modal .modal-body{display:flex;flex-direction:column;gap:10px}
+#busca-q{font-size:17px;min-height:48px}
+.busca-res{display:flex;flex-direction:column;gap:4px;max-height:60vh;overflow:auto}
+.busca-it{display:flex;gap:12px;align-items:center;text-align:left;background:none;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-height:54px;cursor:pointer;color:inherit}
+.busca-it:hover,.busca-it:active{background:var(--royal-soft)}
+.busca-it .ic{font-size:20px}
+.busca-it b{display:block}
+.busca-it small{color:var(--muted)}
+.busca-dica{color:var(--muted);margin:6px 2px}
+
+/* ---------- O que há de novo ---------- */
+.nov-lista{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.nov-lista li{display:flex;gap:12px;align-items:flex-start}
+.nov-lista .ic{flex:none;width:36px;height:36px;border-radius:10px;background:var(--royal-soft);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--royal)}
+.nov-lista b{font-size:15.5px}
+.nov-lista p{margin:2px 0 0;color:var(--muted);font-size:14.5px;line-height:1.45}
+/* ===== Extras (sessão 2): cadastro rápido, pagar vários, ficha, aniversário, história, outro diretor no jogo ===== */
+/* Cadastro rápido: só o essencial até tocar em "Mais detalhes" */
+#player-form.rapido .so-detalhe{display:none!important}
+.mais-det{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px;padding:12px;border:1.5px dashed var(--line);border-radius:12px}
+.mais-det .hint{flex:1;min-width:200px;margin:0}
+
+/* Pagar vários de uma vez na folha */
+.pag-varios{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:0 0 10px;padding:10px 12px;border-radius:12px;background:#F4F6FB}
+.pag-varios .pv-todos{display:flex;align-items:center;gap:8px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:none;border:0;padding:4px 0;color:inherit}
+.pag-varios .pv-tot{font-size:14px;margin-right:auto}
+.pag-varios .hint{margin:0}
+.folha .pv-sel{background:none;border:0;padding:4px;margin:-4px 4px -4px -4px;vertical-align:middle;cursor:pointer}
+.pv-box{display:inline-block;width:20px;height:20px;border:2px solid #9AA6C8;border-radius:5px;background:#fff;vertical-align:middle;position:relative;flex:none}
+[aria-checked="true"] > .pv-box{background:var(--royal);border-color:var(--royal)}
+[aria-checked="true"] > .pv-box::after{content:"";position:absolute;left:5px;top:1px;width:5px;height:10px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.folha tr.pv-on td{background:#EEF3FF}
+
+/* Ficha do atleta: extrato e história */
+.fi-extras{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+/* Início: aniversário do dia */
+.aniv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;margin:0 0 14px;padding:12px 14px;border-radius:14px;background:#FFF6E5;border:1.5px solid #F3D9A4;font-size:15px}
+.aniv .lk{font-weight:700}
+
+/* História no clube */
+.hist-desde{margin:0 0 10px;font-size:15px}
+.hist-tab{width:100%;border-collapse:collapse;font-size:15px}
+.hist-tab th,.hist-tab td{padding:8px;border-bottom:1px solid #EDF0F6;text-align:left}
+.hist-tab th{font-size:11.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.hist-tab .num{text-align:right;font-variant-numeric:tabular-nums}
+.hist-tab tfoot td{font-weight:700;background:#F4F6FB}
+
+/* Aviso de boas-vindas depois de cadastrar (fixo embaixo; acima da barra de abas do celular) */
+.bv-aviso{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:42;display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;max-width:calc(100% - 24px);padding:10px 12px;border-radius:14px;background:#fff;border:1.5px solid var(--line);box-shadow:0 8px 28px rgba(19,28,71,.18);font-size:14px}
+@media (max-width:720px){body.com-bnav .bv-aviso{left:12px;right:86px;transform:none;max-width:none;bottom:calc(80px + env(safe-area-inset-bottom,0px))}}
+.bv-aviso .x{margin-left:2px}
+
+/* Outro diretor com o mesmo jogo aberto */
+.jg-outros:empty{display:none}
+.jg-outros{margin-top:6px}
+.jg-outros .tag{white-space:normal;line-height:1.3}
+
+@media (max-width:600px){
+  .pag-varios .btn{flex:1 1 140px}
+  .pag-varios .pv-tot{flex-basis:100%}
+  .aniv .btn{width:100%}
+}
+
+/* ---------- MODO ESCURO (gerado por scripts/gerar_escuro.py: não edite à mão) ---------- */
+html.escuro{color-scheme:dark;
+  --ice:#0E1323; --line:#2B3454; --ink:#E6EAF6; --muted:#A3ABC8; --white:#1A2136;
+  --royal-soft:#25305E; --good-soft:#123A29; --bad-soft:#43201B; --warn-soft:#3D2C10;
+  --good:#4CC38A; --bad:#F07A6B; --warn:#E3A645;
+  --sup:#1A2136; --txt:#E6EAF6;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.35)}
+html.escuro body{background:var(--ice);color:var(--txt)}
+html.escuro .input,html.escuro .select,html.escuro textarea{color:var(--txt)}
+html.escuro .input::placeholder{color:#7E87A8}
+html.escuro .banner.warn{border-color:#6B4F1A}
+html.escuro .banner.bad{border-color:#6B2E26}
+:where(html.escuro) .tab[aria-selected="true"]{color:var(--txt)}
+:where(html.escuro) .banner.warn{color:#F0C77A}
+:where(html.escuro) .banner.bad{color:#F4A89D}
+:where(html.escuro) .kpi{background-color:var(--sup)}
+:where(html.escuro) .meter{background-color:var(--sup)}
+:where(html.escuro) .input,:where(html.escuro) .select{background-color:var(--sup)}
+:where(html.escuro) .btn{background-color:var(--sup)}
+:where(html.escuro) .tag{color:#A9B8F5}
+:where(html.escuro) .slot{background-color:var(--sup)}
+:where(html.escuro) .slot.empty:hover{background-color:var(--sup);color:#A9B8F5}
+:where(html.escuro) .rel-pag{background-color:var(--sup)}
+:where(html.escuro) .rel-pag h2{color:#A9B8F5}
+@media print{
+  :where(html.escuro) body.com-relatorio{background-color:var(--sup)}
+  :where(html.escuro) #relatorio-root{background-color:var(--sup)}
+}
+:where(html.escuro) .banner.info{color:#A9B8F5}
+:where(html.escuro) .jog .bola{background-color:var(--sup);color:var(--txt)}
+:where(html.escuro) .pj-linha.ruim{color:#F0C77A}
+:where(html.escuro) .pj-linha.boa{color:#8FDDB5}
+:where(html.escuro) .pj-leg{background-color:var(--sup)}
+:where(html.escuro) .pj-chip{background-color:var(--sup)}
+:where(html.escuro) .pj-op{background-color:var(--sup)}
+:where(html.escuro) .jog .cfm{border-color:var(--sup)}
+:where(html.escuro) .jog.time-b .bola{background-color:var(--sup);color:var(--txt)}
+:where(html.escuro) .jog.time-b.vazio .bola{color:var(--txt)}
+:where(html.escuro) .jog.time-b .nome{background-color:var(--sup);color:var(--txt)}
+:where(html.escuro) .pj-time.b .pj-cor{background-color:var(--sup)}
+:where(html.escuro) .pj-cmp-modo button{background-color:var(--sup)}
+:where(html.escuro) .emp{background-color:var(--sup)}
+:where(html.escuro) .pat-grade{background-color:var(--sup)}
+:where(html.escuro) .pg-cel:hover{color:#A9B8F5}
+:where(html.escuro) .pat-trava{color:#8FDDB5}
+:where(html.escuro) .pat-logo{background-color:var(--sup)}
+:where(html.escuro) .table-wrap{background-color:var(--sup)}
+:where(html.escuro) .card{background-color:var(--sup)}
+:where(html.escuro) .modal{background-color:var(--sup)}
+:where(html.escuro) .fs legend{color:#A9B8F5}
+:where(html.escuro) .seg input:checked+span{background-color:var(--sup);color:var(--txt)}
+:where(html.escuro) .bonus-row .x{background-color:var(--sup)}
+:where(html.escuro) .conf-bt button{background-color:var(--sup)}
+:where(html.escuro) .form-alert{color:#F4A89D}
+:where(html.escuro) .contact{color:#A9B8F5}
+:where(html.escuro) .budget{background-color:var(--sup)}
+:where(html.escuro) .pos{background-color:var(--sup)}
+:where(html.escuro) .linkbtn{color:#A9B8F5}
+:where(html.escuro) .prio.principal{color:#F0C77A}
+:where(html.escuro) .prio.opcao-b{color:#A9B8F5}
+:where(html.escuro) .cmp-toggle{background-color:var(--sup)}
+:where(html.escuro) .cmp-toggle:hover{color:#A9B8F5}
+:where(html.escuro) .cmpbar .btn.light{background-color:var(--sup);color:var(--txt)}
+:where(html.escuro) .insights h5{color:#A9B8F5}
+:where(html.escuro) .cmp th,:where(html.escuro) .cmp td{background-color:var(--sup)}
+:where(html.escuro) .cmp thead th{background-color:var(--sup)}
+:where(html.escuro) .tab-intro{background-color:var(--sup)}
+:where(html.escuro) .help-link{color:#A9B8F5}
+:where(html.escuro) .finnav button{background-color:var(--sup);color:var(--txt)}
+:where(html.escuro) .fin-hero .msg .btn{background-color:var(--sup);color:var(--txt)}
+:where(html.escuro) .sim-list label{background-color:var(--sup)}
+:where(html.escuro) .orc-sum>div{background-color:var(--sup)}
+:where(html.escuro) .fin-strip{background-color:var(--sup)}
+:where(html.escuro) .step{background-color:var(--sup)}
+:where(html.escuro) .subnav button{background-color:var(--sup);color:var(--txt)}
+:where(html.escuro) .subnav button:hover{color:#A9B8F5}
+:where(html.escuro) .notice{color:var(--txt)}
+:where(html.escuro) .welcome .btn.light{background-color:var(--sup);color:var(--txt)}
+:where(html.escuro) .help-body h4{color:var(--txt)}
+:where(html.escuro) .help-toc button{background-color:var(--sup);color:var(--txt)}
+:where(html.escuro) .help-toc button:hover{color:#A9B8F5}
+:where(html.escuro) .login-card{background-color:var(--sup)}
+:where(html.escuro) .login-erro{color:#F4A89D}
+:where(html.escuro) .login-det{color:#F4A89D}
+:where(html.escuro) .who.vazio{color:var(--txt)}
+:where(html.escuro) .panel{background-color:var(--sup)}
+:where(html.escuro) .next-game .btn{background-color:var(--sup);color:var(--txt)}
+:where(html.escuro) .mini{background-color:var(--sup)}
+:where(html.escuro) .jogo{background-color:var(--sup)}
+:where(html.escuro) .jogo .rd{color:#A9B8F5}
+:where(html.escuro) .cen{background-color:var(--sup)}
+:where(html.escuro) .pres label{background-color:var(--sup)}
+:where(html.escuro) .sec-modal h4{color:#A9B8F5}
+:where(html.escuro) .acao{background-color:var(--sup)}
+:where(html.escuro) .lista{background-color:var(--sup)}
+:where(html.escuro) .lk{color:#A9B8F5}
+:where(html.escuro) .linhas.conta .lo small{color:#A9B8F5}
+:where(html.escuro) .lo b::after{color:#A9B8F5}
+:where(html.escuro) .kpi .de{color:#A9B8F5}
+:where(html.escuro) .lista .it.vai .tx b::after{color:#A9B8F5}
+:where(html.escuro) .sheet{background-color:var(--sup)}
+:where(html.escuro) .sheet-head{background-color:var(--sup)}
+:where(html.escuro) .sheet-head .x{background-color:var(--sup)}
+:where(html.escuro) .sheet-foot{background-color:var(--sup)}
+:where(html.escuro) .or-it{background-color:var(--sup)}
+:where(html.escuro) .semana li.hoje .sm-ic{background-color:var(--sup);color:#A9B8F5}
+:where(html.escuro) .legenda u{color:#A9B8F5}
+:where(html.escuro) .chk{background-color:var(--sup)}
+:where(html.escuro) .membro{background-color:var(--sup)}
+:where(html.escuro) .who-list button{background-color:var(--sup)}
+:where(html.escuro) .who-list button:hover,:where(html.escuro) .who-list button.on{color:#A9B8F5}
+:where(html.escuro) .gol-bt button{background-color:var(--sup);color:#A9B8F5}
+:where(html.escuro) .jg-gols{color:var(--txt)}
+:where(html.escuro) .art-pos{color:#A9B8F5}
+@media (max-width:720px){
+  :where(html.escuro) .bnav{background-color:var(--sup)}
+  :where(html.escuro) .bnav button.on{color:#A9B8F5}
+  :where(html.escuro) .bnav-menu{background-color:var(--sup)}
+  :where(html.escuro) .bnav-menu button{color:var(--txt)}
+  :where(html.escuro) .bnav-menu button.on{color:#A9B8F5}
+}
+@media (max-width:720px){
+  :where(html.escuro) .fab-menu{background-color:var(--sup)}
+  :where(html.escuro) .fab-menu button{color:var(--txt)}
+}
+:where(html.escuro) .puxar{background-color:var(--sup);color:var(--txt)}
+:where(html.escuro) .intro-i{color:#A9B8F5}
+:where(html.escuro) .nov-lista .ic{color:#A9B8F5}
+:where(html.escuro) .pv-box{background-color:var(--sup)}
+:where(html.escuro) [aria-checked="true"] > .pv-box::after{border-color:var(--sup)}
+:where(html.escuro) .bv-aviso{background-color:var(--sup)}
 </style>
 </head>
 <body>
@@ -1136,7 +1437,7 @@ body.readonly .slot.empty{pointer-events:none;opacity:.7}
       <button class="tab" role="tab" data-act="tab" data-tab="plano" id="tab-plano">Plano de jogo <span class="count" id="cnt-plano">0</span></button>
       <button class="tab" role="tab" data-act="tab" data-tab="liga" id="tab-liga">Liga <span class="count" id="cnt-liga">0/0</span></button>
       </div>
-      <div class="tools"><button class="btn wa" data-act="help" data-topic="visao" title="Guia de uso da plataforma"><b style="font-size:15px">?</b><span class="t">Guia</span></button><button class="btn wa" data-act="summary" title="Resumo geral de todo o clube para o WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 1-2.3.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.3 0 .5l-.4.6-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.6-.1 1.2Z"/></svg><span class="t">Resumo</span></button><button class="btn wa hidden" id="btn-instalar" data-act="instalar" title="Instalar o app do AMDC neste celular">📲<span class="t">Instalar</span></button><button class="btn wa hidden" id="btn-sair" data-act="sair" title="Sair da plataforma neste aparelho">Sair</button></div>
+      <div class="tools"><button class="btn wa" data-act="tema" id="btn-tema" title="Modo escuro (bom à noite)" aria-label="Modo escuro">🌙</button><button class="btn wa" data-act="busca" id="btn-busca" title="Buscar atleta, jogo, patrocinador…" aria-label="Buscar">🔍<span class="t">Buscar</span></button><button class="btn wa" data-act="help" data-topic="visao" title="Guia de uso da plataforma"><b style="font-size:15px">?</b><span class="t">Guia</span></button><button class="btn wa" data-act="summary" title="Resumo geral de todo o clube, pronto para mandar no WhatsApp">📤<span class="t sempre">Resumo</span></button><button class="btn wa hidden" id="btn-instalar" data-act="instalar" title="Instalar o app do AMDC neste celular">📲<span class="t">Instalar</span></button><button class="btn wa hidden" id="btn-sair" data-act="sair" title="Sair da plataforma neste aparelho">Sair</button></div>
     </nav>
   </div>
 </header>
@@ -1294,7 +1595,7 @@ body.readonly .slot.empty{pointer-events:none;opacity:.7}
     <div class="kpis" id="radar-kpis" style="margin-top:14px"></div>
 
     <div class="section-title" id="sec-radar-lista">
-      <div><h2>Jogadores no radar</h2><div class="sub">Use os filtros para achar alguém rápido. Toque em <b>⇆ Comparar</b> em 2 a 4 cards para ver lado a lado.</div></div>
+      <div><h2>Jogadores no radar</h2><div class="sub">Busque pelo nome ou toque em <b>🔍 Filtrar</b>. Toque em <b>⇆ Comparar</b> em 2 a 4 cards para ver lado a lado.</div></div>
       <button class="btn primary edit-only" data-act="new-radar">＋ Adicionar ao radar</button>
     </div>
     <div class="toolbar">
@@ -1302,7 +1603,9 @@ body.readonly .slot.empty{pointer-events:none;opacity:.7}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <input class="input search" id="r-search" placeholder="Buscar por nome…">
       </div>
-      <select class="select" id="r-status" aria-label="Filtrar por status"><option value="">Todos os status</option><option value="alerta">⚠ Sem contato há 7+ dias</option></select>
+      <button type="button" class="btn sm" id="r-filtrar" data-act="r-filtrar" aria-expanded="false">🔍 Filtrar <span class="count hidden" id="r-filtrar-n"></span></button>
+      <div class="r-filtros" id="r-filtros">
+      <select class="select" id="r-status" aria-label="Filtrar pela negociação"><option value="">Qualquer negociação</option><option value="alerta">⚠ Sem contato há 7+ dias</option></select>
       <select class="select" id="r-prio" aria-label="Filtrar por prioridade"><option value="">Todas as prioridades</option><option value="principal">★ Alvo principal</option><option value="opcao-b">Opção B</option><option value="reserva">Reserva</option><option value="nenhuma">Sem prioridade</option></select>
       <select class="select" id="r-pos" aria-label="Filtrar por posição"><option value="">Todas as posições</option></select>
       <select class="select" id="r-orig" aria-label="Filtrar por origem">
@@ -1320,6 +1623,7 @@ body.readonly .slot.empty{pointer-events:none;opacity:.7}
         <option value="nome">Ordenar: nome (A–Z)</option>
         <option value="recentes">Ordenar: adicionados recentemente</option>
       </select>
+      </div>
       <button class="btn ghost sm hidden" id="r-clear" data-act="clear-filters">Limpar filtros</button>
     </div>
     <div class="gaps" id="radar-gaps"></div>
@@ -1348,7 +1652,7 @@ body.readonly .slot.empty{pointer-events:none;opacity:.7}
 
     <div class="section-title" id="sec-vagas">
       <div><h2>Vagas do plantel</h2><div class="sub">Cada quadrado é uma vaga. <b>Tracejado = vaga livre</b> (toque para cadastrar). Preenchido = atleta contratado (toque para ver ou editar).</div></div>
-      <button class="btn primary edit-only" data-act="new-plantel">＋ Cadastrar atleta</button>
+      <div class="btn-row"><button class="btn ghost edit-only" data-act="dados-link" title="Link para o grupo: cada atleta preenche tamanho, número da camisa e WhatsApp">📲 Link: atletas preenchem os dados</button><button class="btn primary edit-only" data-act="new-plantel">＋ Cadastrar atleta</button></div>
     </div>
     <div class="meters" id="plantel-meters"></div>
     <div id="plantel-slots"></div>
@@ -1540,6 +1844,20 @@ function diasDesde(iso) {
   const a = new Date(y, m - 1, d), t = new Date(); t.setHours(0, 0, 0, 0);
   return Math.round((t - a) / 86400000);
 }
+// Data "falada" para a tela: hoje, amanhã, ontem, sábado, há 3 dias… (longe disso, 12/03). Nos textos de WhatsApp continua a data normal.
+const DIA_FALADO = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
+function dataFalada(iso, comData) {
+  if (!iso) return "";
+  const d = -diasDesde(iso), [y, m, dd] = iso.slice(0, 10).split("-");
+  const curta = `${dd}/${m}` + (Number(y) !== new Date().getFullYear() ? `/${y}` : "");
+  const f = d === 0 ? "hoje" : d === 1 ? "amanhã" : d === -1 ? "ontem"
+    : d >= 2 && d <= 6 ? DIA_FALADO[new Date(Number(y), Number(m) - 1, Number(dd)).getDay()]
+    : d <= -2 && d >= -6 ? `há ${-d} dias` : "";
+  if (!f) return curta;
+  return comData ? `${f} (${curta})` : f;
+}
+// "vence amanhã", "vence sábado", "vence em 12/03"
+const emData = (iso, comData) => { const f = dataFalada(iso, comData); return /^\d/.test(f) ? "em " + f : f; };
 // Jogadores ativos no radar (não recusaram) ficam em alerta após 7 dias sem contato registrado
 function semContato(p) {
   if (p.status === "recusou") return null;
@@ -1838,6 +2156,7 @@ function renderAll() {
   if (state.sheet) renderSheet();
   renderCmpBar();
   pedirNome();
+  posRender();
 }
 function pedirNome() {
   if (state.usuario || state.whoAsked || !state.loaded.equipe || state.mode === "error" || state.mode === "loading") return;
@@ -1897,16 +2216,18 @@ function renderHeader() {
     $("#view-" + t).classList.toggle("hidden", state.tab !== t);
   });
   mostrarAbaAtiva();
+  syncBnav();
   const dot = $("#syncDot"), txt = $("#syncTxt");
   const map = {
     loading: ["", "Carregando dados…"],
-    cloud: ["ok", "Salvo automaticamente"],
+    cloud: ["ok", "✓ Tudo salvo"],
     slow: ["warn", "Conexão lenta"],
     local: ["warn", "Modo de teste (não salva)"],
     error: ["bad", "Erro de conexão"],
   };
   const [cls, label] = map[state.mode] || map.loading;
   dot.className = "dot " + cls; txt.textContent = state.readOnly ? "Somente leitura" : label;
+  mostrarSalvo();
 }
 
 function renderBanner() {
@@ -2039,6 +2360,11 @@ function renderRadar() {
   if (!loading) renderFlow(); else $("#radar-flow").innerHTML = skeletons(4);
   const filtrando = ["#r-search", "#r-status", "#r-prio", "#r-pos", "#r-orig"].some(sel => $(sel).value);
   $("#r-clear").classList.toggle("hidden", !filtrando);
+  // filtros escondidos atrás do "🔍 Filtrar"; abrem sozinhos quando há algum filtro em uso
+  const nFiltros = ["#r-status", "#r-prio", "#r-pos", "#r-orig"].filter(sel => $(sel).value).length + ($("#r-sort").value !== "prioridade" ? 1 : 0);
+  if (nFiltros) $("#r-filtros").classList.add("aberto");
+  $("#r-filtrar").setAttribute("aria-expanded", $("#r-filtros").classList.contains("aberto") ? "true" : "false");
+  $("#r-filtrar-n").textContent = nFiltros || ""; $("#r-filtrar-n").classList.toggle("hidden", !nFiltros);
   const gaps = carencias();
   $("#radar-gaps").innerHTML = loading || !gaps.length ? "" :
     `<span>Carências do plantel:</span>${gaps.map(g => `<button class="tag bad" data-act="filter-pos" data-pos="${esc(g.pos)}" title="Ver ${esc(g.pos)} no radar">Falta${g.falta > 1 ? "m" : ""} ${g.falta} ${POS_SIGLA[g.pos]}</button>`).join("")}`;
@@ -2335,7 +2661,7 @@ function renderCompare() {
     { label: "Contato", html: p => p.contato ? contatoHTML(p.contato) : `<span class="d">—</span>` },
     { sec: "Negociação" },
     { label: "Prioridade", html: p => p._col === "plantel" ? `<span class="d">Atleta do plantel (referência)</span>` : (prioTag(p) || `<span class="d">Sem prioridade</span>`) },
-    { label: "Status", html: cmpStatus },
+    { label: "Negociação", html: cmpStatus },
     { sec: "Custo por jogo" },
     { label: "Valor por jogo · 1ª fase", money: p => num(p.porJogo) },
     ...(items.some(p => Math.abs(custoJogo2(p) - custoJogo(p)) > 0.004) ? [{ label: "Valor por jogo · 2ª fase", money: p => custoJogo2(p) - num(p.gasolina) }] : []),
@@ -2900,7 +3226,7 @@ const getHelp = () => [
     </ol>
     <div class="hl">Toque em <b>👤</b> no topo para dizer quem você é. Assim o histórico mostra quem marcou cada pagamento ou alteração.</div>
     <div class="hl">Caminho de um jogador: <b>Adicionar ao radar → Negociar → Comparar → Contratar</b>. Ao contratar, ele sai do radar e ocupa uma vaga no plantel.</div>
-    <p>Tudo é <b>salvo automaticamente</b>${PLATAFORMA === "google" ? " na planilha Google do clube. Você pode fechar a página e voltar quando quiser: os dados continuam lá. O que um diretor cadastra aparece para os outros em até 15 segundos" : " e aparece na hora para todos que têm acesso"}. No topo da tela, o indicador mostra "Salvo automaticamente" quando está tudo certo.</p>` },
+    <p>Tudo é <b>salvo automaticamente</b>${PLATAFORMA === "google" ? " na planilha Google do clube. Você pode fechar a página e voltar quando quiser: os dados continuam lá. O que um diretor cadastra aparece para os outros em até 15 segundos" : " e aparece na hora para todos que têm acesso"}. No topo da tela, o indicador mostra "✓ Tudo salvo" quando está tudo certo e "Salvando…" enquanto grava.</p>` },
   { id: "inicio", ic: "🏠", t: "Início: o painel do dia", h: `
     <p>É a primeira tela, igual para todos os diretores. De cima para baixo (no celular):</p>
     <ol>
@@ -3001,7 +3327,7 @@ const getHelp = () => [
   { id: "radar", ic: "🎯", t: "Radar: como acompanhar os jogadores", h: `
     <ol>
       <li><b>Adicionar:</b> toque em <b>＋ Adicionar ao radar</b>. Só nome, posição e pé dominante são obrigatórios; os valores podem ser preenchidos depois.</li>
-      <li><b>Negociação:</b> em cada card escolha o status — <i>Observando, Em contato, Proposta enviada, Aguardando resposta</i> ou <i>Recusou</i>. Ao mudar o status, a data de hoje é registrada como último contato.</li>
+      <li><b>Negociação:</b> em cada card escolha em que pé está — <i>Observando, Em contato, Proposta enviada, Aguardando resposta</i> ou <i>Recusou</i>. Ao mudar, a data de hoje é registrada como último contato.</li>
       <li><b>✓ Contato hoje:</b> registra que vocês conversaram hoje.</li>
       <li><b>Alerta de 7 dias:</b> se ninguém falar com o jogador por 7 dias ou mais, o card fica com um aviso vermelho. O quadro "Sem contato há 7+ dias" mostra quantos estão assim — toque nele para ver quem são.</li>
       <li><b>Prioridade:</b> marque como <b>★ Alvo principal</b>, <b>Opção B</b> ou <b>Reserva</b>. Os alvos principais ficam com borda dourada e aparecem primeiro.</li>
@@ -3086,7 +3412,7 @@ const getHelp = () => [
     <div class="hl">Depois de instalado, abra sempre pelo ícone. A senha é pedida só uma vez em cada celular.</div>` }] : []),
   { id: "acesso", ic: "🔒", t: PLATAFORMA === "google" ? "Acesso, senha e onde ficam os dados" : "Quem pode ver e editar", h: `
     ${PLATAFORMA === "google" ? `<ul>
-      <li>A plataforma abre pelo <b>link fixado no grupo da diretoria</b> — não precisa de conta nem de login.</li>
+      <li>A plataforma abre pelo <b>link fixado no grupo da diretoria</b> — não precisa criar conta.</li>
       <li>Para entrar, é preciso a <b>senha da diretoria</b>. Quem tem a senha vê e altera tudo. Não repasse a senha para fora da diretoria.</li>
       <li><b>CPFs:</b> o celular só recebe o CPF escondido (***.982.247-**). O número inteiro aparece só quando alguém toca em <b>Ver CPF completo</b>, e isso fica no histórico.</li>
       <li><b>Proteção contra chutes:</b> se muitas senhas erradas diferentes forem tentadas em pouco tempo, a entrada fica travada para todos por 15 minutos. Se isso acontecer sem motivo, avise o presidente para trocar a senha.</li>
@@ -3618,7 +3944,7 @@ function renderConfirmacao(j) {
 function openJogo(id) {
   const j = find("jogos", id); if (!j) return;
   openModal(`<div class="modal wide" id="jogo-modal">
-    <div class="modal-head"><div><h3 id="jg-titulo"></h3><p id="jg-sub"></p></div><button type="button" class="x" data-act="close" aria-label="Fechar">✕</button></div>
+    <div class="modal-head"><div><h3 id="jg-titulo"></h3><p id="jg-sub"></p><div id="jg-outros" class="jg-outros" aria-live="polite"></div></div><button type="button" class="x" data-act="close" aria-label="Fechar">✕</button></div>
     <div class="modal-body">
       <form id="jogo-dados" novalidate>
         <div class="sec-modal" style="margin-top:0"><h4>1. Dados do jogo <button class="btn sm edit-only" type="submit">Salvar dados</button></h4>${jogoForm(j)}</div>
@@ -3657,6 +3983,7 @@ function openJogo(id) {
   });
   if (state.readOnly) form.querySelectorAll("input,select").forEach(x => { x.disabled = true; });
   renderJogoModal();
+  if (typeof presencaJogoIniciar === "function") presencaJogoIniciar(id);   // aviso de outro diretor no mesmo jogo (26-presenca-jogo.js)
 }
 function renderJogoModal() {
   const box = $("#jogo-modal");
@@ -3678,7 +4005,13 @@ function renderJogoModal() {
   const fo = folhaJogo(j);
   if (!fo.linhas.length) { $("#jg-folha").innerHTML = `<div class="empty-state"><b>Nenhum atleta marcado como presente</b>Marque quem compareceu no passo 4.</div>`; return; }
   const av = avisoPrazo(j, fo);
-  $("#jg-folha").innerHTML = `${av ? `<div class="pj-linha ${av.atrasado || av.dias <= 1 ? "ruim" : ""}" id="jg-prazo" style="margin:0 0 10px">⏰ <b>${esc(av.txt)}</b></div>` : ""}<div class="table-wrap" style="margin-top:0"><table class="folha"><thead><tr><th>Atleta</th><th class="num">Jogo (${ehFase2(j) ? "2ª fase" : "1ª fase"})</th><th class="num">Gasolina</th><th>Bônus do jogo</th><th class="num">Total</th><th class="num">Pagamento</th></tr></thead><tbody>
+  // Pagar vários de uma vez: caixinha em quem ainda não foi pago
+  const abertos = fo.linhas.filter(l => !l.pago && l.p), sel = pagSelDe(j.id, abertos), multi = !state.readOnly && abertos.length > 1;
+  const selV = abertos.filter(l => sel.has(l.id)).reduce((s, l) => s + l.valor, 0);
+  const barraVarios = multi ? `<div class="pag-varios edit-only" id="jg-pag-varios"><button type="button" class="pv-todos" role="checkbox" aria-checked="${sel.size === abertos.length}" data-act="pag-sel-todos"><span class="pv-box" aria-hidden="true"></span>Marcar todos (${abertos.length})</button>
+    ${sel.size ? `<span class="pv-tot"><b>${sel.size}</b> marcado${sel.size === 1 ? "" : "s"} · ${money(selV)}</span><button class="btn sm royal" data-act="pag-varios" data-forma="pix">Pagos via Pix</button><button class="btn sm" data-act="pag-varios" data-forma="dinheiro">Pagos em dinheiro</button>`
+      : `<span class="hint">Marque a caixinha de quem você já pagou para registrar todos de uma vez.</span>`}</div>` : "";
+  $("#jg-folha").innerHTML = `${av ? `<div class="pj-linha ${av.atrasado || av.dias <= 1 ? "ruim" : ""}" id="jg-prazo" style="margin:0 0 10px">⏰ <b>${esc(av.txt)}</b></div>` : ""}${barraVarios}<div class="table-wrap" style="margin-top:0"><table class="folha"><thead><tr><th>Atleta</th><th class="num">Jogo (${ehFase2(j) ? "2ª fase" : "1ª fase"})</th><th class="num">Gasolina</th><th>Bônus do jogo</th><th class="num">Total</th><th class="num">Pagamento</th></tr></thead><tbody>
     ${fo.linhas.map(l => {
       const c = l.calc;
       const bonusCel = l.pago ? `<span class="small">${esc(l.pago.detalhe || "")}</span>`
@@ -3691,7 +4024,8 @@ function renderJogoModal() {
       const vz = !(c && !l.pago) ? " vazio" : "";
       const pix = !l.pago && pixDe(l.id);
       const pixCel = l.pago ? "" : pix ? `<span class="pix-linha"><small>Pix: ${esc(pix)}</small><button class="btn sm ghost" data-act="pix-copiar" data-id="${esc(l.id)}">📋 Copiar Pix</button></span>` : `<small class="pix-falta">sem chave Pix no cadastro</small>`;
-      return `<tr class="${l.pago ? "pago" : ""}"><td><b>${lkAtl(l.id, l.nome)}</b>${pixCel}</td><td class="num${vz}" data-l="Jogo">${c && !l.pago ? money(c.base) : "—"}</td><td class="num${vz}" data-l="Gasolina">${c && !l.pago ? money(c.gas) : "—"}</td><td style="white-space:normal" class="${!l.pago && c && !c.extras.length ? "vazio" : ""}" data-l="${l.pago ? "Detalhe" : "Bônus"}">${bonusCel}</td><td class="num" data-l="Total"><b>${money(l.valor)}</b></td><td class="num">${pagCel}</td></tr>`;
+      const caixa = multi && !l.pago && l.p ? `<button type="button" class="pv-sel" role="checkbox" aria-checked="${sel.has(l.id)}" data-act="pag-sel" data-id="${esc(l.id)}" aria-label="Marcar ${esc(firstLast(l.nome))} para pagar"><span class="pv-box" aria-hidden="true"></span></button>` : "";
+      return `<tr class="${l.pago ? "pago" : ""}${caixa && sel.has(l.id) ? " pv-on" : ""}"><td>${caixa}<b>${lkAtl(l.id, l.nome)}</b>${pixCel}</td><td class="num${vz}" data-l="Jogo">${c && !l.pago ? money(c.base) : "—"}</td><td class="num${vz}" data-l="Gasolina">${c && !l.pago ? money(c.gas) : "—"}</td><td style="white-space:normal" class="${!l.pago && c && !c.extras.length ? "vazio" : ""}" data-l="${l.pago ? "Detalhe" : "Bônus"}">${bonusCel}</td><td class="num" data-l="Total"><b>${money(l.valor)}</b></td><td class="num">${pagCel}</td></tr>`;
     }).join("")}
   </tbody><tfoot><tr><td colspan="4">Total da folha (${fo.linhas.length} atleta${fo.linhas.length === 1 ? "" : "s"})</td><td class="num">${money(fo.total)}</td><td class="num">${fo.pendente > 0.004 ? `<span class="sai">${money(fo.pendente)} a pagar</span>` : `<span class="ent">✓ Tudo pago</span>`}</td></tr></tfoot></table></div>
   <p class="hint" style="margin-top:8px">O valor de cada atleta fica <b>guardado no momento do pagamento</b>: se o contrato mudar depois, a folha deste jogo não muda. Os pagamentos entram automaticamente no Caixa.</p>`;
@@ -3732,6 +4066,14 @@ async function setCampoConvocacao(k, valor) {
   if (v === ((j.convocacao || {})[k] || "")) return;
   if (await opsDoc("jogos", j.id, [v ? { c: ["convocacao", k], v } : { c: ["convocacao", k], del: true }], j)) toast(k === "chegada" ? (v ? `Chegada às ${v}` : "Horário de chegada apagado") : "Endereço salvo", "good");
 }
+// Link do Google Maps para o campo: usa o endereço da convocação (mais preciso) ou o local do jogo.
+// Se o endereço já for um link, não repete. A URL é montada em pedaços (o Google corta "//" dentro de textos).
+function linkMapa(j) {
+  const cv = (j && j.convocacao) || {}, end = String(cv.endereco || "").trim(), local = String((j && j.local) || "").trim();
+  if (/https?:/i.test(end)) return "";
+  const q = end || local;
+  return q ? "https:" + "/" + "/www.google.com/maps/search/?api=1&query=" + encodeURIComponent(q) : "";
+}
 function textoConvocacao(j) {
   const cv = j.convocacao || {}, sel = new Set(cv.atletas || []), lista = atletasPorPosicao().filter(p => sel.has(p.id));
   const L = [`📣 *AMDC FC · Convocação*`, ``, `*${rotuloJogo(j)}* · ${j.mando === "fora" ? "fora, contra" : "contra"} ${j.adversario || "adversário a definir"}`,
@@ -3739,6 +4081,7 @@ function textoConvocacao(j) {
   if (cv.chegada) L.push(`⏰ Chegada: *${cv.chegada}*`);
   if (j.local) L.push(`📍 ${j.local}`);
   if (cv.endereco) L.push(`🗺️ ${cv.endereco}`);
+  { const mapa = linkMapa(j); if (mapa) L.push(`📍 Como chegar: ${mapa}`); }
   L.push(``, `*Convocados (${lista.length}):*`, ...lista.map(p => `• ${firstLast(p.nome)}`));
   return L.join("\n");
 }
@@ -3845,6 +4188,28 @@ async function marcarPagamento(id, forma) {
   const snap = { valor: c.total, detalhe: c.detalhe, nome: p.nome, forma, em: new Date().toISOString(), por: state.usuario || "" };
   if (await opsDoc("jogos", j.id, [{ c: ["pagamentos", id], novo: snap }, { c: ["presentes"], add: [id] }], j)) { toast(`${firstLast(p.nome)}: ${money(c.total)} pago`, "good"); registrar(`marcou como pago ${p.nome} (${money(c.total)}, ${forma === "dinheiro" ? "dinheiro" : "Pix"}) — ${rotuloJogo(j)}`); }
 }
+// Seleção de "pagar vários" (fica só na tela; é zerada ao trocar de jogo e perde quem já foi pago)
+function pagSelDe(jid, abertos) {
+  if (!state.pagSel || state.pagSel.jogo !== jid) state.pagSel = { jogo: jid, ids: new Set() };
+  const ok = new Set(abertos.map(l => l.id));
+  state.pagSel.ids.forEach(id => { if (!ok.has(id)) state.pagSel.ids.delete(id); });
+  return state.pagSel.ids;
+}
+// Cada marcado vira o mesmo pagamento de sempre (valor guardado hoje, histórico um por um)
+async function pagarVarios(forma) {
+  const j = find("jogos", state.jogoOpen); if (!j || state.readOnly) return;
+  const ids = [...pagSelDe(j.id, folhaJogo(j).linhas.filter(l => !l.pago && l.p))];
+  if (!ids.length) { toast("Marque quem foi pago.", "bad"); return; }
+  let n = 0;
+  for (const id of ids) {
+    if (state.jogoOpen !== j.id) break;   // fecharam a janela no meio: para
+    const jj = find("jogos", j.id); if (!jj || (jj.pagamentos || {})[id]) continue;
+    await marcarPagamento(id, forma);
+    if (((find("jogos", j.id) || {}).pagamentos || {})[id]) { n++; state.pagSel.ids.delete(id); } else break;   // falhou (sem internet?): não insiste nos outros
+  }
+  if (n > 1) toast(`${n} atletas pagos ${forma === "dinheiro" ? "em dinheiro" : "via Pix"}`, "good");
+  renderJogoModal();
+}
 async function desfazerPagamento(id) {
   const j = find("jogos", state.jogoOpen); if (!j) return;
   const ant = (j.pagamentos || {})[id];
@@ -3949,7 +4314,7 @@ function renderCaixa() {
   const itens = [
     ...r.folhas.map(({ j, f }) => `<div class="it"><div class="tx"><b>${esc(rotuloJogo(j))}${j.adversario ? ` vs ${esc(j.adversario)}` : ""}</b><small>Folha de pagamento · ${f.linhas.filter(l => !l.pago).length} atleta(s) sem pagamento</small></div><span class="v sai">${money(f.pendente)}</span><button class="btn sm" data-act="jogo-abrir" data-id="${esc(j.id)}">Abrir folha</button></div>`),
     ...r.contas.map(l => { const venc = l.data && l.data < hojeISO();
-      return `<div class="it" data-act="lanc-editar" data-id="${esc(l.id)}" style="cursor:pointer"><div class="tx"><b>${esc(l.descricao || l.categoria)}</b><small>${esc(l.categoria)} · ${l.data ? `${venc ? "venceu" : "vence"} em ${dataBR(l.data)}` : "sem data"}${l.jogoId && find("jogos", l.jogoId) ? ` · ${esc(rotuloJogo(find("jogos", l.jogoId)))}` : ""}</small></div><span class="v sai">${money(l.valor)}</span><button class="btn sm royal edit-only" data-act="conta-pagar" data-id="${esc(l.id)}">Pago</button></div>`; }),
+      return `<div class="it" data-act="lanc-editar" data-id="${esc(l.id)}" style="cursor:pointer"><div class="tx"><b>${esc(l.descricao || l.categoria)}</b><small>${esc(l.categoria)} · ${l.data ? `${venc ? "venceu" : "vence"} ${emData(l.data, true)}` : "sem data"}${l.jogoId && find("jogos", l.jogoId) ? ` · ${esc(rotuloJogo(find("jogos", l.jogoId)))}` : ""}</small></div><span class="v sai">${money(l.valor)}</span><button class="btn sm royal edit-only" data-act="conta-pagar" data-id="${esc(l.id)}">Pago</button></div>`; }),
     ...r.luvasFalta.map(({ p, falta }) => `<div class="it"><div class="tx"><b>Luvas · ${esc(p.nome)}</b><small>${money(luvasPagoValor(p))} pagos de ${money(p.assinatura)} · ${(() => { const pa = parcelasAbertas(p.luvasParcelas, luvasPagoValor(p))[0]; return pa && pa.data ? `próxima parcela ${money(pa.falta)} em ${dataBR(pa.data)}` : "pagas conforme combinado com o atleta"; })()}</small></div><span class="v sai">${money(falta)}</span><button class="btn sm edit-only" data-act="luvas-pagar" data-id="${esc(p.id)}">Registrar pagamento</button></div>`),
   ];
   $("#caixa-apagar").innerHTML = itens.length ? `<div class="lista">${itens.join("")}</div>` : `<div class="panel"><div class="empty-state"><b>Nada a pagar</b>Folhas, luvas e contas em dia.</div></div>`;
@@ -4282,11 +4647,17 @@ function renderInicio() {
   $("#inicio-root").innerHTML = `
     <div class="hello"><div><h2>${saud}${state.usuario ? `, ${esc(state.usuario)}` : ""}!</h2><p>${new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })} · o que precisa da sua atenção hoje</p></div>
       <div class="intro-acts"><button class="help-link sum" data-act="summary-tab" data-tab="inicio" title="Resumo do painel do dia, pronto para o WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg> Resumo desta aba</button><button class="help-link" data-act="help" data-topic="inicio">? Como funciona</button></div></div>
-    <div class="legenda" id="legenda-cores"><span><i class="g"></i>verde = feito ou pago</span><span><i class="a"></i>amarelo = atenção</span><span><i class="v"></i>vermelho = falta ou atrasado</span><span><u>azul sublinhado</u> = toque para abrir</span></div>
+    ${typeof aniversariosHTML === "function" ? aniversariosHTML() : ""}
     <div class="home-grid">
-      <div class="home-col">
+      <div class="home-col home-col-jogo">
+        <div class="next-game" id="home-jogo">${contagem}
+          <div class="lbl">Próximo jogo</div>
+          ${px ? `<div class="vs">${px.mando === "fora" ? "@ " : "vs "}${esc(px.adversario || "Adversário a definir")}</div><div class="meta">${esc(rotuloJogo(px))} · ${FASES[px.fase]} · ${px.data ? esc(Math.abs(diasDesde(px.data)) <= 6 ? dataFalada(px.data, true) : dataLonga(px.data)) + (px.hora ? ` · ${esc(px.hora)}` : "") : "Data a definir"}${px.local ? ` · ${esc(px.local)}` : ""}</div>${conf}${machucadosHTML()}<button class="btn sm" data-act="jogo-abrir" data-id="${esc(px.id)}">Ver presença e convocação</button>`
+            : `<div class="vs">Sem jogo marcado</div><div class="meta">Crie o calendário na aba Jogos</div>${machucadosHTML()}<button class="btn sm" data-act="tab" data-tab="jogos">Criar o calendário em Jogos</button>`}
+          ${semanaHTML()}
+        </div>
         <div class="panel" id="home-pend"><h3>${pend.length ? `📋 Pendências <span class="tag ${pend.some(x => x.nivel === "bad") ? "bad" : "warn"}">${pend.length}</span>` : "✅ Tudo em dia"}</h3>
-          ${pend.length ? pend.map(x => `<div class="pend"><div class="ic ${x.nivel}">${x.ic}</div><div class="tx"><b>${esc(x.t)}</b><small>${esc(x.s)}</small>${listaPend(x.lista)}</div><button class="btn sm" data-act="${x.act}"${x.tab ? ` data-tab="${x.tab}"` : ""}${x.id ? ` data-id="${esc(x.id)}"` : ""}${x.sec ? ` data-sec="${x.sec}"` : ""}>${x.btn}</button></div>`).join("") : `<p class="hint">Nenhuma pendência no momento. Bom trabalho!</p>`}
+          ${pend.length ? `<p class="hint pend-dica">Toque numa linha para ver os detalhes.</p>` + pend.map(x => `<details class="pend"${state.pendAberta === x.t ? " open" : ""}><summary><span class="ic ${x.nivel}">${x.ic}</span><b>${esc(x.t)}</b><span class="pend-seta" aria-hidden="true">›</span></summary><div class="pend-corpo"><small>${esc(x.s)}</small>${listaPend(x.lista)}<button class="btn sm" data-act="${x.act}"${x.tab ? ` data-tab="${x.tab}"` : ""}${x.id ? ` data-id="${esc(x.id)}"` : ""}${x.sec ? ` data-sec="${x.sec}"` : ""}>${x.btn}</button></div></details>`).join("") : `<p class="hint">Nenhuma pendência no momento. Bom trabalho!</p>`}
         </div>
         <div class="panel" id="home-elenco"><h3>⚽ Montagem do elenco <span class="tag ${faltam <= 0 ? "good" : "neutral"}">${m.n}/${TOTAL_VAGAS}</span></h3>
           <div class="el-bar"><i style="width:${Math.min(100, Math.round(m.n / TOTAL_VAGAS * 100))}%"></i></div>
@@ -4300,12 +4671,6 @@ function renderInicio() {
         </div>
       </div>
       <div class="home-col">
-        <div class="next-game" id="home-jogo">${contagem}
-          <div class="lbl">Próximo jogo</div>
-          ${px ? `<div class="vs">${px.mando === "fora" ? "@ " : "vs "}${esc(px.adversario || "Adversário a definir")}</div><div class="meta">${esc(rotuloJogo(px))} · ${FASES[px.fase]} · ${px.data ? esc(dataLonga(px.data)) + (px.hora ? ` · ${esc(px.hora)}` : "") : "Data a definir"}${px.local ? ` · ${esc(px.local)}` : ""}</div>${conf}${machucadosHTML()}<button class="btn sm" data-act="jogo-abrir" data-id="${esc(px.id)}">Ver presença e convocação</button>`
-            : `<div class="vs">Sem jogo marcado</div><div class="meta">Crie o calendário na aba Jogos</div>${machucadosHTML()}<button class="btn sm" data-act="tab" data-tab="jogos">Criar o calendário em Jogos</button>`}
-          ${semanaHTML()}
-        </div>
         <div class="panel" id="home-ativ"><h3>🕑 Últimas atividades</h3>
           ${log.length ? `<ul class="log">${log.map(l => `<li><time>${quandoBR(l.quando)}</time><span><b>${esc(l.quem)}</b> ${linkarTexto(l.acao)}</span></li>`).join("")}</ul>
             ${state.log.length > 5 ? `<button class="linkbtn" data-act="log-mais" style="margin-top:10px">${state.logMais ? "Mostrar menos" : "Ver mais atividades"}</button>` : ""}` : `<p class="hint">As alterações feitas na plataforma aparecem aqui, com o nome de quem fez.</p>`}
@@ -4394,7 +4759,8 @@ function fichaAtletaHTML(id) {
     + (p.chuteira ? fiLinha(`Chuteira: ${p.chuteiraEntrega === "entregue" ? `<span class="fi-ok">✓ entregue</span>` : `<span class="fi-warn">combinada, entrega não confirmada</span>`}`, "fi-s") : "")
     + (p.obs ? fiLinha(esc(p.obs), "fi-s") : "");
   return `${sheetHead(p.nome, "", tags)}
-    <div class="sheet-body">${fiBloco("Contrato", contrato)}${fiBloco("Pagamento", pagamento)}${fiBloco("Jogos", jogosTx)}${fiBloco("Liga", liga)}${cadastro}${fiBloco("Contato", contato)}</div>
+    <div class="sheet-body">${fiBloco("Contrato", contrato)}${fiBloco("Pagamento", pagamento)}${fiBloco("Jogos", jogosTx)}${fiBloco("Liga", liga)}${cadastro}${fiBloco("Contato", contato)}
+      <div class="fi-extras"><button type="button" class="btn sm" data-act="atl-extrato" data-id="${esc(id)}">🧾 Extrato para o atleta</button><button type="button" class="btn sm" data-act="atl-historia" data-id="${esc(id)}">📜 História no clube</button></div></div>
     <div class="sheet-foot">${m ? `<button type="button" class="btn edit-only" data-act="mach-voltou" data-id="${esc(id)}">✓ Voltou (tirar machucado)</button>` : state.machForm === id ? "" : `<button type="button" class="btn edit-only" data-act="mach-abrir" data-id="${esc(id)}">🩹 Marcar machucado</button>`}${pix ? `<button type="button" class="btn" data-act="pix-copiar" data-id="${esc(id)}">📋 Copiar Pix</button>` : ""}<button type="button" class="btn primary edit-only" data-act="edit-plantel" data-id="${esc(id)}">Editar no Plantel</button></div>`;
 }
 
@@ -5845,8 +6211,8 @@ function renderFinGeral() {
   $("#fin-geral").innerHTML = `
     <div class="fin-hero ${!o.temPrevisto ? "" : res >= 0 ? "f-ok" : "f-neg"}">
       <div><div class="lbl">Resultado previsto da temporada · ${esc(o.c.l.toLowerCase())}</div>
-        <div class="val">${money(res)}</div>
-        <div class="eq">Saldo inicial ${money(o.saldoInicial)} + receitas previstas ${money(o.R.previsto)} − despesas previstas ${money(o.D.previsto)}</div></div>
+        ${o.temPrevisto ? `<div class="val">${money(res)}</div>
+        <div class="eq">Saldo inicial ${money(o.saldoInicial)} + receitas previstas ${money(o.R.previsto)} − despesas previstas ${money(o.D.previsto)}</div>` : `<div class="val val-vazio">Falta o orçamento</div>`}</div>
       <div class="msg"><div>${!o.temPrevisto ? `Preencha o <b>orçamento da temporada</b> (receitas e outros gastos) para saber se a conta fecha.`
         : res >= 0 ? `✓ <b>A conta fecha</b>, com sobra de ${money(res)} no fim da temporada.` : `✕ <b>Faltam ${money(-res)}</b>: é preciso arrecadar mais ou reduzir gastos.`}</div>
         <button class="btn sm" data-act="fin-sec" data-sec="orcamento">${o.temPrevisto ? "Ver receitas e gastos previstos" : "Preencher orçamento"}</button></div>
@@ -5976,11 +6342,14 @@ function lo(act, k, rotulo, origem, valor, cls) {
 }
 function blocoAgenda() {
   const s = saldoPrevisto(), a = agendaFinanceira(), o = origensSaldo(s);
-  const item = (x, atraso) => `<div class="it ${atraso ? "atraso" : ""}${x.ir ? " vai" : ""}"${x.ir ? ` data-act="${x.ir[0]}" data-id="${esc(x.ir[1])}" role="button" tabindex="0"` : ""}><span class="quando">${atraso ? "atrasado" : dataBR(x.data).slice(0, 5)}</span><div class="tx"><b>${esc(x.txt)}</b><small>${atraso ? `desde ${dataBR(x.data)}` : x.tipo === "entrada" ? "entra" : "sai"}${x.previsto ? " · previsto" : ""}</small></div><span class="v ${x.tipo === "entrada" ? "ent" : "sai"}">${x.tipo === "entrada" ? "+" : "−"} ${money(x.valor)}</span></div>`;
+  const item = (x, atraso) => `<div class="it ${atraso ? "atraso" : ""}${x.ir ? " vai" : ""}"${x.ir ? ` data-act="${x.ir[0]}" data-id="${esc(x.ir[1])}" role="button" tabindex="0"` : ""}><span class="quando">${atraso ? "atrasado" : esc(dataFalada(x.data))}</span><div class="tx"><b>${esc(x.txt)}</b><small>${atraso ? `desde ${dataFalada(x.data, true)}` : x.tipo === "entrada" ? "entra" : "sai"}${x.previsto ? " · previsto" : ""}</small></div><span class="v ${x.tipo === "entrada" ? "ent" : "sai"}">${x.tipo === "entrada" ? "+" : "−"} ${money(x.valor)}</span></div>`;
   const lista = [...a.atrasados.map(x => item(x, true)), ...a.prox.map(x => item(x, false))];
+  // Sem nada lançado no Caixa (nem o saldo inicial), o saldo previsto sai muito negativo sem ser verdade: mostra neutro e explica
+  const semCaixa = !caixaReal().length;
   return `<div class="fin-grid" id="fin-agenda">
       <div class="panel"><h3>Saldo previsto até o fim · ${esc(s.c.l.toLowerCase())}</h3>
-        <div class="fin-saldo ${s.saldo >= 0 ? "f-ok" : "f-neg"}" style="font-size:28px;font-weight:800;margin:4px 0 8px;color:${s.saldo >= 0 ? "var(--good)" : "var(--bad)"}">${money(s.saldo)}</div>
+        <div class="fin-saldo ${semCaixa ? "" : s.saldo >= 0 ? "f-ok" : "f-neg"}" style="font-size:28px;font-weight:800;margin:4px 0 8px;color:${semCaixa ? "var(--muted)" : s.saldo >= 0 ? "var(--good)" : "var(--bad)"}">${money(s.saldo)}</div>
+        ${semCaixa ? `<p class="hint" style="margin:0 0 8px">Ainda não tem nada lançado no Caixa, nem o dinheiro que o clube já tem. <button class="linkbtn" data-act="fin-sec" data-sec="caixa">Lance o saldo de hoje</button> para este número ficar certo.</p>` : ""}
         <div class="linhas conta">
           ${lo("fin-sec", "caixa", "Caixa hoje", o.caixa, money(s.rc.saldo), "")}
           ${lo("origem", "receber", "+ Patrocínio a receber", o.receber, money(s.aReceber), "ent")}
@@ -6360,7 +6729,7 @@ function openPlayerForm(kind, p = {}, opts = {}) {
       </div></fieldset>
       <fieldset class="fs"><legend>Negociação</legend>
         <div class="grid2">
-          <div class="f"><label for="f-status">Status</label><select class="select" id="f-status" name="status">${STATUS.map(s => `<option value="${s.v}" ${s.v === (p.status || "observando") ? "selected" : ""}>${s.l}</option>`).join("")}</select></div>
+          <div class="f"><label for="f-status">Negociação</label><select class="select" id="f-status" name="status">${STATUS.map(s => `<option value="${s.v}" ${s.v === (p.status || "observando") ? "selected" : ""}>${s.l}</option>`).join("")}</select></div>
           <div class="f"><label for="f-prio">Prioridade</label><select class="select" id="f-prio" name="prioridade"><option value="">Sem prioridade</option>${PRIORIDADES.map(s => `<option value="${s.v}" ${s.v === p.prioridade ? "selected" : ""}>${s.l}</option>`).join("")}</select></div>
           <div class="f"><label for="f-ult">Último contato</label><input class="input" id="f-ult" name="ultimoContato" type="date" value="${esc(p.ultimoContato || "")}" max="${hojeISO()}"><span class="hint">Depois de ${ALERTA_DIAS} dias sem contato o jogador entra em alerta.</span></div>
         </div></fieldset>`;
@@ -6409,6 +6778,15 @@ function openPlayerForm(kind, p = {}, opts = {}) {
   if (opts.fromRadarId) form.dataset.fromRadar = opts.fromRadarId;
   if (saindo) form.dataset.replace = saindo.id;
   if (p.criadoEm) form.dataset.criado = p.criadoEm;
+  // Cadastro rápido (atleta novo): só nome, posição, origem e valor por jogo; o resto fica em "Mais detalhes"
+  if (isPlantel && !editing && !opts.fromRadarId && !saindo && !state.readOnly) {
+    const manter = new Set(["nome", "origem", "posicao", "porJogo"]);
+    form.querySelectorAll(".modal-body .f").forEach(f => { if (![...f.querySelectorAll("input,select,textarea")].some(x => manter.has(x.name))) f.classList.add("so-detalhe"); });
+    form.querySelectorAll(".modal-body fieldset").forEach(fs => { if (!fs.querySelector(".f:not(.so-detalhe)")) fs.classList.add("so-detalhe"); });
+    form.querySelector("#calc")?.classList.add("so-detalhe");
+    form.querySelector(".modal-body").insertAdjacentHTML("beforeend", `<div class="mais-det"><button type="button" class="btn sm" data-act="form-detalhes" aria-expanded="false">Mais detalhes ▾</button><span class="hint">CPF, nascimento, contato, Pix, gasolina, luvas, bônus, uniforme e observações. Dá para completar depois.</span></div>`);
+    form.classList.add("rapido");
+  }
   updateCalc();
   form.addEventListener("input", e => {
     if (e.target.name === "cpf") e.target.value = cpfFormat(e.target.value);
@@ -6420,6 +6798,11 @@ function openPlayerForm(kind, p = {}, opts = {}) {
   setTimeout(() => { const n = form.querySelector('[name="nome"]'); if (n && !n.value) n.focus(); else if (opts.fromRadarId) form.querySelector('[name="cpf"]')?.focus(); }, 50);
 }
 
+function abrirDetalhesForm(form) {
+  if (!form) return;
+  form.classList.remove("rapido");
+  const b = form.querySelector(".mais-det"); if (b) b.remove();
+}
 function readBonus(form) {
   return [...form.querySelectorAll(".bonus-row")].map(r => ({
     nome: r.querySelector('[name="bonusNome"]').value.trim(),
@@ -6445,7 +6828,8 @@ async function submitPlayer(form) {
   const replaceId = form.dataset.replace || null;
   const saindo = replaceId ? find("plantel", replaceId) : null;
   const fd = new FormData(form);
-  const v = k => String(fd.get(k) ?? "").trim();
+  // Campos de texto pelo .value (o de R$ devolve o número sem formatação, ver 25-dinheiro.js); botões de opção pelo FormData
+  const v = k => { const el = form.querySelector(`[name="${k}"]`); return String((el && el.type !== "radio" && el.type !== "checkbox" ? el.value : fd.get(k)) ?? "").trim(); };
   const errs = {};
   const data = {
     nome: v("nome").replace(/\s+/g, " "),
@@ -6492,6 +6876,7 @@ async function submitPlayer(form) {
   const keys = Object.keys(errs);
   if (keys.length) {
     keys.forEach(k => { const e = form.querySelector(`[data-err="${k}"]`); if (e) { e.textContent = errs[k]; e.closest(".f")?.classList.add("invalid"); } });
+    if (form.querySelector(".so-detalhe .invalid, .so-detalhe.invalid")) abrirDetalhesForm(form);   // erro num campo escondido: mostra tudo
     const al = $("#form-alert"); al.textContent = "Confira os campos destacados."; al.classList.remove("hidden");
     form.querySelector(".invalid")?.scrollIntoView({ behavior: "smooth", block: "center" });
     return;
@@ -6547,6 +6932,8 @@ async function submitPlayer(form) {
     closeModal();
     toast(saindo ? `Troca feita: ${firstLast(data.nome)} entra, ${firstLast(saindo.nome)} volta ao radar` : fromRadar ? `${firstLast(data.nome)} contratado para o plantel!` : id ? "Alterações salvas" : kind === "radar" ? "Jogador adicionado ao radar" : "Atleta cadastrado no plantel", "good");
     if (fromRadar) setTab("plantel");
+    // Atleta novo no plantel: oferece a mensagem de boas-vindas (24-mensagens.js)
+    if (kind === "plantel" && !id && typeof ofertarBoasVindas === "function") ofertarBoasVindas({ ...data, id: docId });
   } else { btn.disabled = false; btn.textContent = label; }
 }
 
@@ -6621,6 +7008,7 @@ function confirmBox({ title, text, ok = "Confirmar", danger = true }) {
 function setTab(t) {
   state.tab = t;
   try { if (location.hash !== "#" + t) history.replaceState(null, "", "#" + t); } catch {}
+  try { localStorage.setItem("amdc_aba", t); } catch {}   // ao abrir de novo, volta na última aba usada
   renderAll();
   window.scrollTo({ top: 0 });
 }
@@ -6741,6 +7129,7 @@ document.addEventListener("click", async e => {
   }
   if (act === "sum-copy") return copySummary();
   if (act === "backdrop") { if (e.target === el) closeModal(); return; }
+  if (act === "r-filtrar") { $("#r-filtros").classList.toggle("aberto"); return renderRadar(); }
   if (act === "filter-alert") { $("#r-status").value = "alerta"; $("#r-sort").value = "sem-contato"; return renderRadar(); }
   if (act === "filter-pos") {
     $("#r-pos").value = el.dataset.pos; $("#r-status").value = ""; $("#r-orig").value = ""; $("#r-search").value = "";
@@ -7044,10 +7433,594 @@ $("#r-status").insertAdjacentHTML("beforeend", STATUS.map(s => `<option value="$
 function fromHash() {
   const h = location.hash.replace("#", "");
   if (h === "caixa") { state.finSec = "caixa"; return "financeiro"; }
-  return TABS.includes(h) ? h : "inicio";
+  if (TABS.includes(h)) return h;
+  let ult = ""; try { ult = localStorage.getItem("amdc_aba") || ""; } catch {}
+  return TABS.includes(ult) ? ult : "inicio";
 }
 window.addEventListener("hashchange", () => { const t = fromHash(); if (t !== state.tab) { state.tab = t; renderAll(); } });
 
+/* =========================================================
+   MENSAGENS PRONTAS: extrato do atleta, boas-vindas, aniversário e história no clube
+   ========================================================= */
+const primeiroNome = n => String(n || "").trim().split(/\s+/)[0] || "";
+const dataCurta = iso => iso ? dataBR(iso).slice(0, 5) : "";
+// Abre o texto pronto; com WhatsApp no cadastro, o botão já vai direto para a conversa da pessoa
+function abrirTextoPara(titulo, sub, texto, contato) {
+  abrirTexto(titulo, sub, texto);
+  const wa = waLink(contato);
+  if (wa) $("#sum-wa").href = wa + "?text=" + encodeURIComponent(texto);
+}
+
+/* ---------- (1) Extrato do atleta: mensagem particular, sem CPF e sem nascimento ---------- */
+function textoExtrato(p) {
+  const id = p.id, jogos = [...state.jogos].sort(ordenarJogos);
+  const nomeJ = j => `${rotuloJogo(j)}${j.adversario ? ` vs ${j.adversario}` : ""}${j.data ? ` (${dataCurta(j.data)})` : ""}`;
+  const pagos = jogos.filter(j => (j.pagamentos || {})[id]).map(j => ({ j, pg: j.pagamentos[id] }));
+  const foi = jogos.filter(j => jogoRealizado(j) && (j.presentes || []).includes(id));
+  const devendo = foi.filter(j => !(j.pagamentos || {})[id]).map(j => ({ j, v: calcAtletaJogo(p, j).total }));
+  const recebido = pagos.reduce((s, x) => s + num(x.pg.valor), 0), falta = devendo.reduce((s, x) => s + x.v, 0);
+  const gols = golsAtleta(id);
+  const L = [`🧾 *AMDC FC · Seu extrato ${ANO()}*`, `Oi, ${primeiroNome(p.nome)}! Aqui está o resumo dos seus valores no clube até hoje (${dataBR(hojeISO())}).`, ``,
+    `*⚽ Jogos*`, foi.length ? `Você jogou ${foi.length} jogo${foi.length === 1 ? "" : "s"}${gols ? ` e fez ${gols} gol${gols === 1 ? "" : "s"}` : ""}.` : `Você ainda não jogou nenhum jogo nesta temporada.`];
+  L.push(``, `*💰 Recebido pelos jogos: ${money(recebido)}*`);
+  if (pagos.length) pagos.forEach(x => L.push(`• ${nomeJ(x.j)}: ${money(x.pg.valor)}${x.pg.forma === "dinheiro" ? " em dinheiro" : " via Pix"}${x.pg.em ? `, pago em ${dataCurta(isoLocal(x.pg.em))}` : ""}`));
+  else L.push(`• Nenhum pagamento de jogo ainda.`);
+  if (devendo.length) { L.push(``, `*⏳ Falta receber dos jogos: ${money(falta)}*`); devendo.forEach(x => L.push(`• ${nomeJ(x.j)}: ${money(x.v)}`)); }
+  const luvas = num(p.assinatura);
+  let luvasPg = 0;
+  if (luvas > 0.004) {
+    luvasPg = luvasPagoValor(p);
+    const lanc = caixaReal().filter(l => l.tipo === "saida" && l.categoria === "Luvas" && l.atletaId === id).sort((a, b) => String(a.data || "").localeCompare(String(b.data || "")));
+    L.push(``, `*🧤 Luvas: ${money(luvas)} combinadas*`);
+    if (lanc.length) lanc.forEach(l => L.push(`• Pago ${l.data ? `em ${dataCurta(l.data)}` : ""}: ${money(l.valor)}`));
+    else if (luvasPg > 0.004) L.push(`• Pago: ${money(luvasPg)}`);
+    const resta = Math.max(0, luvas - luvasPg);
+    if (resta > 0.004) {
+      L.push(`• Falta pagar: ${money(resta)}`);
+      parcelasAbertas(p.luvasParcelas, luvasPg).forEach(x => L.push(`   ${x.data ? `Parcela de ${dataCurta(x.data)}` : "Parcela sem data"}: ${money(x.falta)}`));
+    } else L.push(`• ✅ Luvas pagas por completo`);
+  }
+  L.push(``, `*Total recebido na temporada: ${money(recebido + luvasPg)}*`);
+  if (falta > 0.004) L.push(`Ainda vamos pagar ${money(falta)} dos jogos.`);
+  L.push(``, `Se algo não bater, é só chamar a diretoria. 💙`);
+  return L.join("\n");
+}
+function abrirExtrato(id) {
+  const p = find("plantel", id); if (!p) return;
+  const tem = !!waLink(p.contato);
+  abrirTextoPara("Extrato para o atleta", tem ? "Mensagem particular: o botão abre a conversa só com ele" : "Mensagem particular: sem WhatsApp no cadastro, copie e mande só para ele", textoExtrato(p), p.contato);
+}
+
+/* ---------- (3) Boas-vindas a quem acabou de entrar no plantel ---------- */
+function textoBoasVindas(p) {
+  const prox = state.jogos.filter(j => j.data && j.data >= hojeISO() && !jogoRealizado(j)).sort((a, b) => a.data.localeCompare(b.data) || String(a.hora || "").localeCompare(String(b.hora || ""))).slice(0, 4);
+  const L = [`⚽ *Bem-vindo ao AMDC FC, ${primeiroNome(p.nome)}!*`, ``, `Que bom ter você no time em ${ANO()}. 💙`, ``, `*📅 Próximos jogos*`];
+  if (prox.length) prox.forEach(j => L.push(`• ${DIA_CURTO[dataDe(j.data).getDay()]} ${dataCurta(j.data)}${j.hora ? ` às ${j.hora}` : ""} · ${rotuloJogo(j)}${j.adversario ? ` vs ${j.adversario}` : ""}${j.local ? ` · ${j.local}` : ""}`));
+  else L.push(`As datas ainda vão sair. A gente avisa no grupo dos atletas.`);
+  const docs = faltaLiga(p);
+  if (docs.length) L.push(``, `*📄 Para jogar pela Liga, falta:*`, ...docs.map(d => `• ${d}`));
+  const pedir = [];
+  if (!p.tamanho) pedir.push("Tamanho do uniforme (PP, P, M, G, GG ou XGG)");
+  if (!p.camisa) pedir.push("Número de camisa que você prefere");
+  if (!p.pix) pedir.push("Sua chave Pix, para receber depois dos jogos");
+  if (pedir.length) L.push(``, `*👕 Me responda com:*`, ...pedir.map(x => `• ${x}`));
+  const dir = equipeOrdenada().filter(m => m.papel === "presidente" || m.papel === "vice" || /financ/i.test(String(m.funcao || "")));
+  if (dir.length) L.push(``, `*📞 Diretoria*`, ...dir.map(m => `• ${m.nome} (${/financ/i.test(String(m.funcao || "")) ? "pagamentos" : String(PAPEIS[m.papel] || "").toLowerCase()})${m.contato ? `: ${m.contato}` : ""}`));
+  L.push(``, `Qualquer dúvida, é só chamar. Bem-vindo! 🙌`);
+  return L.join("\n");
+}
+// Logo depois de salvar: aviso no canto com o botão (não trava a tela; some sozinho depois de 15 s)
+function ofertarBoasVindas(p) {
+  state.boasVindas = p;
+  let box = $("#bv-aviso");
+  if (!box) { box = document.createElement("div"); box.id = "bv-aviso"; box.className = "bv-aviso"; box.setAttribute("role", "status"); document.body.appendChild(box); }
+  box.innerHTML = `<span>✅ <b>${esc(firstLast(p.nome))}</b> está no plantel</span><button type="button" class="btn sm primary" data-act="boas-vindas" data-id="${esc(p.id)}">💬 Mensagem de boas-vindas</button><button type="button" class="x" data-act="bv-fechar" aria-label="Fechar aviso">✕</button>`;
+  clearTimeout(ofertarBoasVindas.t);
+  ofertarBoasVindas.t = setTimeout(() => box.remove(), 15000);
+}
+function abrirBoasVindas(id) {
+  const p = find("plantel", id) || (state.boasVindas && state.boasVindas.id === id ? state.boasVindas : null); if (!p) return;
+  abrirTextoPara("Boas-vindas", waLink(p.contato) ? "O botão abre a conversa só com ele" : "Sem WhatsApp no cadastro: copie e mande para ele", textoBoasVindas(p), p.contato);
+}
+
+/* ---------- (11) Aniversário do dia: sem data e sem idade ---------- */
+function aniversariantes() {
+  const hoje = hojeISO(), md = hoje.slice(5), ano = Number(hoje.slice(0, 4));
+  const bissexto = (ano % 4 === 0 && ano % 100 !== 0) || ano % 400 === 0;
+  return state.plantel.filter(p => { const m = String(p.nascimento || "").slice(5, 10); return m && (m === md || (!bissexto && md === "02-28" && m === "02-29")); })
+    .sort((a, b) => String(a.nome).localeCompare(b.nome, "pt-BR"));
+}
+function aniversariosHTML() {
+  const L = aniversariantes(); if (!L.length) return "";
+  const nomes = L.map(p => lkAtl(p.id, firstLast(p.nome)));
+  return `<div class="aniv" id="home-aniv"><span>🎂 Hoje é aniversário ${L.length === 1 ? "do" : "de"} ${juntarE(nomes)}</span><button type="button" class="btn sm" data-act="aniv-msg">💬 Parabéns para o grupo</button></div>`;
+}
+function textoAniversario() {
+  const L = aniversariantes(), nomes = juntarE(L.map(p => firstLast(p.nome)));
+  return [`🎂 *Parabéns, ${nomes}!*`, ``, `O AMDC FC deseja um feliz aniversário, com muita saúde, alegria e gols! Conte sempre com a gente. 💙⚽`].join("\n");
+}
+
+/* ---------- (13) História do atleta no clube (temporadas encerradas + a atual) ---------- */
+const HIST_TEMP = {};   // temporadas encerradas não mudam: guarda depois de abrir uma vez
+async function temporadaGuardada(ano) {
+  if (!HIST_TEMP[ano]) HIST_TEMP[ano] = JSON.parse(await gsCallT(60000, "api_temporada", String(ano)));
+  return HIST_TEMP[ano];
+}
+const linhaHist = (ano, jogos, id, noPlantel) => {
+  const L = Object.values(jogos || {}), foi = L.filter(j => (j.presentes || []).includes(id)).length, gols = L.reduce((s, j) => s + golsDe(j, id), 0);
+  return noPlantel || foi || gols ? { ano: String(ano), foi, gols } : null;
+};
+async function abrirHistoria(id) {
+  const p = find("plantel", id); if (!p) return;
+  openModal(`<div class="modal small" id="hist-modal"><div class="modal-head"><div><h3>📜 ${esc(firstLast(p.nome))} no AMDC</h3><p>Jogos e gols em cada temporada</p></div><button type="button" class="x" data-act="close" aria-label="Fechar">✕</button></div>
+    <div class="modal-body" id="hist-corpo"><p class="hint">Carregando as temporadas…</p></div>
+    <div class="modal-foot"><span class="spacer"></span><button class="btn primary" data-act="close">Fechar</button></div></div>`);
+  const anoAtual = ARQ.ano ? String((GSS.data.config.geral || {}).temporada || "atual") : String(ANO());
+  const anos = (PLATAFORMA === "google" && gsDisponivel() ? (GSS.temporadas || []) : []).filter(a => a !== anoAtual).sort();
+  const linhas = [], falhou = [];
+  for (const a of anos) {
+    try { const d = await temporadaGuardada(a); const l = linhaHist(a, d.jogos, id, !!(d.plantel || {})[id]); if (l) linhas.push(l); }
+    catch (e) { falhou.push(a); }
+  }
+  const atual = linhaHist(anoAtual, ARQ.ano ? GSS.data.jogos : Object.fromEntries(state.jogos.map(j => [j.id, j])), id, true);
+  linhas.push({ ...atual, atual: true });
+  const box = $("#hist-corpo"); if (!box || !$("#hist-modal")) return;   // fecharam enquanto carregava
+  const entrada = p.contratadoEm || p.criadoEm || "";
+  const desde = linhas[0].atual ? (entrada ? `No plantel desde ${dataBR(isoLocal(entrada))}` : `No plantel em ${anoAtual}`) : `No AMDC desde ${linhas[0].ano}`;
+  const tot = linhas.reduce((s, l) => ({ foi: s.foi + l.foi, gols: s.gols + l.gols }), { foi: 0, gols: 0 });
+  box.innerHTML = `<p class="hist-desde">🗓️ <b>${esc(desde)}</b>${linhas.length > 1 ? ` · ${linhas.length} temporadas` : ""}</p>
+    <table class="hist-tab"><thead><tr><th>Temporada</th><th class="num">Jogos</th><th class="num">Gols</th></tr></thead><tbody>
+    ${linhas.map(l => `<tr><td>${esc(l.ano)}${l.atual ? ` <small class="hint">(atual)</small>` : ""}</td><td class="num">${l.foi}</td><td class="num">${l.gols}</td></tr>`).join("")}</tbody>
+    ${linhas.length > 1 ? `<tfoot><tr><td>Total</td><td class="num">${tot.foi}</td><td class="num">${tot.gols}</td></tr></tfoot>` : ""}</table>
+    ${falhou.length ? `<p class="hint">Não deu para abrir ${falhou.join(", ")} agora (sem internet?). Tente de novo mais tarde.</p>` : ""}
+    ${!anos.length && PLATAFORMA === "google" ? `<p class="hint">As temporadas anteriores aparecem aqui depois que a diretoria encerrar uma temporada (Financeiro → Fim da temporada).</p>` : ""}`;
+}
+
+/* ---------- Toques dos botões deste arquivo e da folha (pagar vários) ---------- */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]"); if (!el) return;
+  const act = el.dataset.act, id = el.dataset.id;
+  if (act === "atl-extrato") return abrirExtrato(id);
+  if (act === "atl-historia") return abrirHistoria(id);
+  if (act === "boas-vindas") { const b = $("#bv-aviso"); if (b) b.remove(); return abrirBoasVindas(id); }
+  if (act === "bv-fechar") { const b = $("#bv-aviso"); if (b) b.remove(); return; }
+  if (act === "aniv-msg") return abrirTexto("Parabéns para o grupo", "Sem data e sem idade: pode mandar no grupo dos atletas", textoAniversario());
+  if (act === "form-detalhes") return abrirDetalhesForm(el.closest("form"));
+  if (act === "pag-sel" || act === "pag-sel-todos") {
+    const j = find("jogos", state.jogoOpen); if (!j) return;
+    const abertos = folhaJogo(j).linhas.filter(l => !l.pago && l.p), sel = pagSelDe(j.id, abertos);
+    if (act === "pag-sel") { if (sel.has(id)) sel.delete(id); else sel.add(id); }
+    else { const todos = sel.size === abertos.length; sel.clear(); if (!todos) abertos.forEach(l => sel.add(l.id)); }
+    return renderJogoModal();
+  }
+  if (act === "pag-varios") { if (state.readOnly) { toast("Acesso somente leitura", "bad"); return; } return pagarVarios(el.dataset.forma); }
+});
+
+// Início: a pendência aberta continua aberta quando a tela é redesenhada (ex.: chegou mudança de outro diretor)
+document.addEventListener("toggle", e => {
+  const d = e.target; if (!(d instanceof HTMLDetailsElement) || !d.matches("#home-pend details.pend")) return;
+  const t = (d.querySelector("summary b") || {}).textContent || "";
+  if (d.open) state.pendAberta = t; else if (state.pendAberta === t) state.pendAberta = "";
+}, true);
+/* =========================================================
+   DINHEIRO FORMATADO AO DIGITAR (campos em R$)
+   A pessoa vê "1.500,50". Quem lê o campo pelo código (campo.value) continua recebendo "1500.5",
+   então num() e todas as contas seguem iguais. Só a tela muda.
+   ========================================================= */
+const VALOR_NATIVO = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value");
+// Lê o que está escrito: "1.500,50", "1500,5", "1500.5" ou "R$ 200" viram número
+function lerDinheiro(s) {
+  let t = String(s ?? "").replace(/R\$|\s/g, "");
+  if (!t) return NaN;
+  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+  else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
+  return parseFloat(t);
+}
+const milhar = d => d.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+// Número para a tela: inteiro sem centavos ("1.500"), quebrado com 2 casas ("1.500,50")
+function mostrarDinheiro(v) {
+  const n = typeof v === "number" ? v : lerDinheiro(v);
+  if (!isFinite(n)) return "";
+  const r = Math.round(Math.abs(n) * 100) / 100, int = Math.floor(r), cent = Math.round((r - int) * 100);
+  return (n < 0 ? "-" : "") + milhar(String(int)) + (cent ? "," + String(cent).padStart(2, "0") : "");
+}
+// Enquanto digita: mantém o que a pessoa escreveu, só põe os pontos de milhar (e aceita "." como vírgula)
+function formatarDigitando(s, tecla) {
+  let t = String(s || "");
+  if (tecla === "." || tecla === ",") { const i = t.lastIndexOf(tecla); t = t.slice(0, i).replace(/,/g, "") + "," + t.slice(i + 1).replace(/,/g, ""); }
+  t = t.replace(/[^\d,]/g, "");
+  const k = t.indexOf(",");
+  let int = (k < 0 ? t : t.slice(0, k)).replace(/^0+(?=\d)/, ""), dec = k < 0 ? null : t.slice(k + 1).replace(/,/g, "").slice(0, 2);
+  if (dec !== null && !int) int = "0";
+  return milhar(int) + (dec !== null ? "," + dec : "");
+}
+function ligarDinheiro(inp) {
+  if (inp.dataset.din) return;
+  inp.dataset.din = "1";
+  const cru = VALOR_NATIVO.get.call(inp);
+  inp.type = "text"; inp.setAttribute("inputmode", "decimal"); inp.setAttribute("autocomplete", "off");
+  Object.defineProperty(inp, "value", {
+    configurable: true,
+    get() { const n = lerDinheiro(VALOR_NATIVO.get.call(this)); return isFinite(n) ? String(Math.round(n * 100) / 100) : ""; },
+    set(v) { VALOR_NATIVO.set.call(this, v === "" || v == null ? "" : mostrarDinheiro(v)); },
+  });
+  VALOR_NATIVO.set.call(inp, cru === "" ? "" : mostrarDinheiro(cru));
+}
+// Campo de R$ = os que ficam dentro de .money-in (contrato, bônus, parcelas, caixa, patrocínio, orçamento, preços)
+function ligarDinheiroEm(raiz) {
+  if (!raiz || !raiz.querySelectorAll) return;
+  if (raiz.matches && raiz.matches(".money-in input")) ligarDinheiro(raiz);
+  raiz.querySelectorAll(".money-in input").forEach(ligarDinheiro);
+}
+document.addEventListener("input", e => {
+  const inp = e.target; if (!inp || !inp.dataset || !inp.dataset.din) return;
+  const antes = VALOR_NATIVO.get.call(inp), pos = inp.selectionStart ?? antes.length;
+  const tipo = String(e.inputType || ""), tecla = e.data && e.data.length === 1 ? e.data : "";
+  // Digitou uma tecla ou apagou: formata mantendo o que foi escrito. Colou ou preencheu de uma vez: lê o valor inteiro.
+  const novo = (tipo === "insertText" && tecla) || tipo.startsWith("delete") ? formatarDigitando(antes, tecla) : mostrarDinheiro(antes);
+  if (novo === antes) return;
+  const depois = antes.slice(pos).replace(/[^\d,]/g, "").length;   // quantos números ficam depois do cursor
+  VALOR_NATIVO.set.call(inp, novo);
+  let c = novo.length, vistos = 0;
+  while (c > 0 && vistos < depois) { c--; if (/[\d,]/.test(novo[c])) vistos++; }
+  try { inp.setSelectionRange(c, c); } catch {}
+}, true);
+// Ao sair do campo: "1,5" vira "1,50" e "200," vira "200"
+document.addEventListener("focusout", e => {
+  const inp = e.target; if (!inp || !inp.dataset || !inp.dataset.din) return;
+  const t = VALOR_NATIVO.get.call(inp); if (t) VALOR_NATIVO.set.call(inp, mostrarDinheiro(t));
+});
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) ligarDinheiroEm(n); })))
+  .observe(document.body, { childList: true, subtree: true });
+ligarDinheiroEm(document.body);
+/* =========================================================
+   AVISO DE OUTRO DIRETOR NO MESMO JOGO (só na versão Google / app)
+   Com a janela do jogo aberta, a cada 20 s avisa o servidor que estamos aqui e recebe quem mais está.
+   Para sozinho quando a janela do jogo fecha.
+   ========================================================= */
+const PRES_JOGO = { timer: null, jogo: null };
+function presencaJogoParar() {
+  clearInterval(PRES_JOGO.timer); PRES_JOGO.timer = null; PRES_JOGO.jogo = null;
+  const b = $("#jg-outros"); if (b) b.innerHTML = "";
+}
+const normNome = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").trim().toLowerCase();
+// O servidor devolve a lista de nomes (texto JSON): ["Davi"] ou { nomes: [...] }
+function nomesPresenca(r) {
+  let d = r;
+  try { if (typeof r === "string") d = JSON.parse(r); } catch { return []; }
+  const L = Array.isArray(d) ? d : (d && (d.nomes || d.outros || d.presentes)) || [];
+  const eu = normNome(state.usuario);
+  return [...new Set(L.map(x => String((x && x.nome) || x || "").trim()).filter(n => n && normNome(n) !== eu))];
+}
+function presencaJogoIniciar(id) {
+  presencaJogoParar();
+  if (PLATAFORMA !== "google" || !gsDisponivel() || ARQ.ano) return;
+  PRES_JOGO.jogo = id;
+  const tick = async () => {
+    if (PRES_JOGO.jogo !== id) return;
+    if (state.jogoOpen !== id || !$("#jogo-modal")) return presencaJogoParar();
+    let r;
+    try { r = await gsCallT(8000, "api_presenca", id, state.usuario || ""); }
+    catch (e) {
+      // servidor ainda sem essa função: para de perguntar; sem internet: tenta de novo na próxima
+      if (/FUNCAO_INVALIDA|is not a function|not found|api_presenca|desconhecida/i.test(String((e && e.message) || ""))) presencaJogoParar();
+      return;
+    }
+    if (PRES_JOGO.jogo !== id || state.jogoOpen !== id) return;
+    const outros = nomesPresenca(r), b = $("#jg-outros"); if (!b) return;
+    b.innerHTML = outros.length ? `<span class="tag warn">👤 ${esc(juntarE(outros))} também ${outros.length === 1 ? "está" : "estão"} neste jogo</span>` : "";
+  };
+  tick();
+  PRES_JOGO.timer = setInterval(tick, 20000);
+}
+
+/* ---------- Link "meus dados": o atleta preenche tamanho do uniforme, número da camisa e WhatsApp ----------
+   Um link só, para o grupo dos atletas (config/dadosLink.token). Sem senha, igual ao convite de presença. */
+const tokenDados = () => (PLATAFORMA === "google" && GSS.data && GSS.data.config && GSS.data.config.dadosLink && GSS.data.config.dadosLink.token) || "";
+const linkDados = () => { const t = tokenDados(); return !t ? "" : WEB ? `${baseWeb()}meus-dados.html?d=${t}` : GSS.url ? `${GSS.url}?d=${t}` : ""; };
+function textoLinkDados() {
+  const faltam = state.plantel.filter(p => !p.tamanho || !p.camisa || !String(p.contato || "").replace(/\D/g, "")).map(p => firstLast(p.nome)).sort((a, b) => a.localeCompare(b, "pt-BR"));
+  return [`👕 *AMDC FC · Seus dados para o uniforme*`, ``, `Toque no link, escolha seu nome e preencha o *tamanho do uniforme*, o *número da camisa* e seu *WhatsApp*. Leva 1 minuto:`, linkDados(),
+    ...(faltam.length ? [``, `Ainda falta${faltam.length === 1 ? "" : "m"}:`, ...faltam.map(n => `• ${n}`)] : [``, `✅ Todos já preencheram. Obrigado!`])].join("\n");
+}
+async function enviarLinkDados() {
+  if (!conviteDisponivel()) { toast("O link para os atletas só funciona na versão publicada.", "bad"); return; }
+  if (!tokenDados()) {
+    const novo = { token: novoToken(), criadoEm: new Date().toISOString(), por: state.usuario || "" };
+    if (!await opsDoc("config", "dadosLink", [{ c: ["token"], novo: novo.token }, { c: ["criadoEm"], novo: novo.criadoEm }, { c: ["por"], novo: novo.por }], {})) return;
+    registrar("criou o link para os atletas preencherem tamanho, número da camisa e WhatsApp");
+  }
+  abrirTexto("Link para os atletas", "Toque em \"Abrir no WhatsApp\" e escolha o grupo dos atletas. Quem preencher aparece no Plantel na hora.", textoLinkDados());
+}
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act=dados-link]"); if (!el) return;
+  if (state.readOnly) { toast("Modo só leitura.", "bad"); return; }
+  enviarLinkDados();
+});
+
+/* ---------- Celular: abas embaixo da tela (como no WhatsApp) ----------
+   As 4 mais usadas ficam sempre à mão; o resto fica no "Mais". No computador, nada muda (abas em cima). */
+const BNAV = [["inicio", "🏠", "Início"], ["jogos", "⚽", "Jogos"], ["financeiro", "💰", "Financeiro"], ["plantel", "👥", "Plantel"]];
+const BNAV_MAIS = [["patrocinios", "🤝", "Patrocínios"], ["radar", "🎯", "Radar"], ["plano", "📋", "Plano de jogo"], ["liga", "📄", "Liga"]];
+function montarBnav() {
+  if ($("#bnav")) return;
+  const nav = document.createElement("nav");
+  nav.id = "bnav"; nav.className = "bnav"; nav.setAttribute("aria-label", "Abas");
+  nav.innerHTML = BNAV.map(([t, ic, l]) => `<button type="button" data-act="tab" data-tab="${t}" id="bnav-${t}"><span class="bn-ic">${ic}</span><span class="bn-l">${l}</span><span class="bn-dot hidden" id="bnav-dot-${t}"></span></button>`).join("")
+    + `<button type="button" data-act="bnav-mais" id="bnav-mais"><span class="bn-ic">☰</span><span class="bn-l" id="bnav-mais-l">Mais</span></button>`;
+  document.body.appendChild(nav);
+  const m = document.createElement("div");
+  m.id = "bnav-menu"; m.className = "bnav-menu hidden";
+  m.innerHTML = BNAV_MAIS.map(([t, ic, l]) => `<button type="button" data-act="tab" data-tab="${t}" id="bmenu-${t}"><span class="bn-ic">${ic}</span>${l}<span class="count" id="bmenu-cnt-${t}"></span></button>`).join("");
+  document.body.appendChild(m);
+  document.body.classList.add("com-bnav");
+}
+function syncBnav() {
+  montarBnav(); ajustarIntros(); syncFab();
+  BNAV.forEach(([t]) => $("#bnav-" + t).classList.toggle("on", state.tab === t));
+  const extra = BNAV_MAIS.find(([t]) => t === state.tab);
+  $("#bnav-mais").classList.toggle("on", !!extra);
+  $("#bnav-mais-l").textContent = extra ? extra[2].split(" ")[0] : "Mais";
+  // os mesmos números/alertas das abas de cima
+  $("#bnav-dot-inicio").classList.toggle("hidden", $("#cnt-inicio").classList.contains("hidden"));
+  $("#bnav-dot-financeiro").classList.toggle("hidden", $("#cnt-fin").classList.contains("hidden"));
+  const cnt = { patrocinios: "#cnt-pat", radar: "#cnt-radar", plano: "#cnt-plano", liga: "#cnt-liga" };
+  BNAV_MAIS.forEach(([t]) => { const c = $(cnt[t]); $("#bmenu-cnt-" + t).textContent = c ? c.textContent : ""; $("#bmenu-" + t).classList.toggle("on", state.tab === t); });
+}
+const fecharMenuMais = () => { const m = $("#bnav-menu"); if (m) m.classList.add("hidden"); };
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act=bnav-mais]");
+  if (b) { $("#bnav-menu").classList.toggle("hidden"); return; }
+  if (!e.target.closest("#bnav-menu") || e.target.closest("[data-act=tab]")) fecharMenuMais();
+});
+
+/* ---------- Caixa de explicação de cada aba: inteira só na primeira vez ----------
+   Depois vira uma linha (título + botões); o "ⓘ" ao lado do título mostra o texto de novo. Guardado neste aparelho. */
+const INTRO_AGORA = {};   // abas que estão sendo vistas pela primeira vez nesta visita (ficam inteiras até sair)
+function ajustarIntros() {
+  TABS.forEach(t => {
+    const box = document.querySelector(`#view-${t} .tab-intro`); if (!box) return;
+    let visto = false; try { visto = localStorage.getItem("amdc_intro_" + t) === "1"; } catch {}
+    if (state.tab === t && !visto) { INTRO_AGORA[t] = true; try { localStorage.setItem("amdc_intro_" + t, "1"); } catch {} }
+    const curta = (visto || state.tab !== t) && !INTRO_AGORA[t] && !box.classList.contains("aberta");
+    box.classList.toggle("curta", !!curta && (visto || !INTRO_AGORA[t]));
+    const h2 = box.querySelector("h2");
+    if (h2 && !h2.querySelector(".intro-i")) h2.insertAdjacentHTML("beforeend", ` <button type="button" class="intro-i" data-act="intro-abrir" title="O que é esta aba" aria-label="O que é esta aba">ⓘ</button>`);
+  });
+  // ao sair da aba vista pela primeira vez, ela passa a ficar curta
+  Object.keys(INTRO_AGORA).forEach(t => { if (t !== state.tab) delete INTRO_AGORA[t]; });
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act=intro-abrir]"); if (!b) return;
+  const box = b.closest(".tab-intro"); box.classList.toggle("aberta"); box.classList.toggle("curta", !box.classList.contains("aberta"));
+});
+
+/* ---------- "✓ Tudo salvo": mostra no topo quando está salvando e quando terminou ---------- */
+let SALVANDO = 0;
+const salvandoAgora = () => SALVANDO > 0;
+const _attemptOriginal = attempt;
+attempt = async function (fn) {
+  SALVANDO++; mostrarSalvo();
+  try { return await _attemptOriginal(fn); }
+  finally { SALVANDO = Math.max(0, SALVANDO - 1); mostrarSalvo(); }
+};
+function mostrarSalvo() {
+  const dot = $("#syncDot"), txt = $("#syncTxt"); if (!dot || !txt || state.mode !== "cloud" || state.readOnly) return;
+  dot.className = "dot " + (SALVANDO ? "warn" : "ok");
+  txt.textContent = SALVANDO ? "Salvando…" : "✓ Tudo salvo";
+}
+
+/* ---------- Cartões de números: valor fácil de ler e explicação ao tocar no "ⓘ" ---------- */
+const EXPLICA_NUM = [
+  ["Saldo atual do caixa", "Dinheiro que o clube tem hoje: tudo que entrou menos tudo que saiu, pelo que foi lançado no Caixa."],
+  ["Saldo do clube", "Dinheiro que o clube tem hoje, pelo que foi lançado no Caixa (entradas menos saídas)."],
+  ["Compromissos a pagar", "O que o clube já deve e ainda não pagou: folhas de jogos já disputados, luvas combinadas e contas lançadas como \"a pagar\"."],
+  ["Resultado previsto da temporada", "Se tudo acontecer como no orçamento, é quanto sobra (ou falta) no fim da temporada: saldo inicial + receitas previstas − despesas previstas."],
+  ["Elenco por jogo", "Quanto o elenco custa em cada jogo, somando o valor por jogo e a gasolina de todos os atletas do plantel."],
+  ["Elenco na temporada", "Custo do elenco na temporada inteira: valor por jogo × número de jogos, mais luvas e bônus garantidos."],
+  ["Custo total do elenco na temporada", "Custo do elenco na temporada inteira: valor por jogo × número de jogos, mais luvas e bônus garantidos."],
+  ["Gasto real até agora", "Soma das folhas de pagamento dos jogos já disputados (o que os atletas ganharam)."],
+  ["A pagar aos atletas", "Folhas de jogos já disputados que ainda não foram marcadas como pagas."],
+  ["Já pago", "Pagamentos de jogos já marcados como feitos pelo financeiro."],
+  ["Gasto por jogo", "Quanto o elenco custa por jogo nesta fase, somando valor por jogo e gasolina."],
+  ["Orçamento por jogo", "O teto que a diretoria definiu para gastar com o elenco em cada jogo."],
+  ["Média por jogador", "Custo por jogo dividido pelo número de atletas do plantel."],
+  ["Luvas contratadas", "Total de luvas (valor de assinatura) combinadas com os atletas, pagas ou não."],
+  ["Bônus combinados", "Bônus garantidos combinados nos contratos. Os bônus \"só se acontecer\" ficam fora."],
+  ["Meta da temporada", "Quanto a diretoria quer arrecadar com patrocínio nesta temporada."],
+  ["Contratado", "Soma dos patrocínios fechados (o combinado), recebido ou não."],
+  ["Já recebido", "Patrocínio que já entrou no Caixa."],
+  ["Falta receber", "Patrocínio combinado que ainda não entrou no Caixa."],
+  ["Ainda para vender", "Valor das cotas de patrocínio ainda livres, pelo preço de tabela."],
+  ["Entradas", "Tudo que entrou no Caixa no período escolhido."],
+  ["Saídas", "Tudo que saiu do Caixa no período escolhido, incluindo os pagamentos dos jogos."],
+  ["A pagar", "Contas lançadas no Caixa como \"a pagar\" e ainda não pagas."],
+  ["Aptos a jogar", "Atletas com toda a documentação da Liga entregue e o cadastro no Copa Fácil feito."],
+  ["Sem contato há 7+ dias", "Jogadores do Radar com quem ninguém falou na última semana. Toque para ver quem são."],
+  ["Vagas livres no plantel", "Quantas vagas ainda faltam preencher no plantel da temporada (de Sertãozinho e de fora)."],
+  ["No radar", "Quantos jogadores a diretoria está de olho e ainda não contratou."],
+  ["Custo médio no radar", "Média do valor por jogo pedido pelos jogadores que estão no Radar."],
+];
+const explicaNum = lbl => { const t = String(lbl || "").trim().toLowerCase(); const e = EXPLICA_NUM.find(([k]) => t.startsWith(k.toLowerCase())); return e ? e[1] : ""; };
+// "R$ 55.490,00" → "R$ 55,5 mil" (só a partir de R$ 10 mil; o valor exato aparece ao tocar no ⓘ)
+function moneyCurto(v) {
+  const a = Math.abs(v), s = v < 0 ? "−" : "";
+  if (a < 10000) return money(v);
+  if (a < 1000000) { const m = a / 1000; return `${s}R$ ${(m >= 100 ? Math.round(m) : Math.round(m * 10) / 10).toLocaleString("pt-BR")} mil`; }
+  return `${s}R$ ${(Math.round(a / 100000) / 10).toLocaleString("pt-BR")} mi`;
+}
+const lerMoney = t => { const m = String(t).replace(/\s/g, " ").match(/^([−-])?\s*R\$\s*([\d.]+),(\d{2})$/); return m ? (m[1] ? -1 : 1) * Number(m[2].replace(/\./g, "") + "." + m[3]) : null; };
+function posRender() {
+  document.querySelectorAll(".kpi .val, .fin-hero .val").forEach(el => {
+    if (el.dataset.exato && el.textContent === el.dataset.curto) return;
+    const v = lerMoney(el.textContent.trim()); if (v == null || Math.abs(v) < 10000) return;
+    el.dataset.exato = el.textContent.trim(); el.dataset.curto = moneyCurto(v); el.textContent = el.dataset.curto; el.title = el.dataset.exato;
+  });
+  document.querySelectorAll(".kpi .lbl, .fin-hero .lbl").forEach(el => {
+    if (el.querySelector(".num-i") || !explicaNum(el.textContent)) return;
+    el.insertAdjacentHTML("beforeend", ` <button type="button" class="num-i" data-act="num-info" aria-label="O que é este número">ⓘ</button>`);
+  });  setTimeout(() => { if (typeof mostrarNovidades === "function") mostrarNovidades(); }, 0);
+}
+function fecharBolha() { const b = $("#num-bolha"); if (b) b.remove(); }
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act=num-info]");
+  fecharBolha();
+  if (!b) return;
+  e.stopPropagation(); e.preventDefault();
+  const box = b.closest(".kpi, .fin-hero"), lbl = b.closest(".lbl"), val = box && box.querySelector(".val");
+  const txt = explicaNum(lbl.textContent.replace("ⓘ", ""));
+  const exato = val && val.dataset.exato ? `<b>Valor exato: ${esc(val.dataset.exato)}</b><br>` : "";
+  const r = b.getBoundingClientRect();
+  document.body.insertAdjacentHTML("beforeend", `<div id="num-bolha" class="num-bolha" role="tooltip">${exato}${esc(txt)}</div>`);
+  const bo = $("#num-bolha"), w = Math.min(300, window.innerWidth - 20);
+  bo.style.width = w + "px";
+  bo.style.left = Math.max(10, Math.min(window.innerWidth - w - 10, r.left - 20)) + "px";
+  bo.style.top = (r.bottom + window.scrollY + 8) + "px";
+}, true);
+
+/* ---------- Celular: botão "＋" redondo no canto, com o que mais se adiciona em cada aba ----------
+   Uma ação só: o "＋" já faz. Mais de uma: o "＋" abre uma listinha. No computador não aparece. */
+const FAB = {
+  inicio: [["lanc-novo", "💵 Entrada no caixa", { tipo: "entrada" }], ["lanc-novo", "💸 Saída do caixa", { tipo: "saida" }], ["new-plantel", "👤 Cadastrar atleta"], ["new-radar", "🎯 Jogador para o radar"]],
+  jogos: [["novo-jogo", "⚽ Adicionar jogo"]],
+  financeiro: [["lanc-novo", "💵 Entrada no caixa", { tipo: "entrada" }], ["lanc-novo", "💸 Saída do caixa", { tipo: "saida" }], ["acao-nova", "🍕 Pizza, rifa ou evento"]],
+  patrocinios: [["pat-novo", "🤝 Novo patrocinador"]],
+  plantel: [["new-plantel", "👤 Cadastrar atleta"]],
+  radar: [["new-radar", "🎯 Adicionar ao radar"]],
+  liga: [["membro-novo", "📄 Adicionar membro"]],
+};
+const fabBtn = ([act, txt, ds = {}], cls) => `<button type="button" class="${cls}" data-act="${act}"${Object.entries(ds).map(([k, v]) => ` data-${k}="${v}"`).join("")}>${txt}</button>`;
+function syncFab() {
+  let f = $("#fab");
+  if (!f) {
+    document.body.insertAdjacentHTML("beforeend", `<div id="fab-menu" class="fab-menu hidden"></div><button type="button" id="fab" class="fab edit-only" aria-label="Adicionar">＋</button>`);
+    f = $("#fab");
+  }
+  const acts = FAB[state.tab] || [];
+  f.classList.toggle("hidden", !acts.length);
+  $("#fab-menu").classList.add("hidden");
+  if (acts.length === 1) { const [act, txt, ds = {}] = acts[0]; f.dataset.act = act; Object.keys(f.dataset).forEach(k => { if (k !== "act") delete f.dataset[k]; }); Object.entries(ds).forEach(([k, v]) => { f.dataset[k] = v; }); f.setAttribute("aria-label", txt.replace(/^\S+\s/, "")); }
+  else { Object.keys(f.dataset).forEach(k => delete f.dataset[k]); f.dataset.act = "fab-menu"; f.setAttribute("aria-label", "Adicionar"); $("#fab-menu").innerHTML = acts.map(a => fabBtn(a, "")).join(""); }
+}
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-act=fab-menu]")) { $("#fab-menu").classList.toggle("hidden"); return; }
+  const m = $("#fab-menu"); if (m) m.classList.add("hidden");
+});
+
+/* ---------- Busca rápida (🔍 no topo): acha atleta, jogo, patrocinador, lançamento do caixa, membro da Liga ---------- */
+const semAcento = s => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+function resultadosBusca(q) {
+  const t = semAcento(q).trim(); if (t.length < 2) return [];
+  const tem = (...xs) => xs.some(x => semAcento(x).includes(t));
+  const R = [];
+  state.plantel.forEach(p => { if (tem(p.nome, p.apelido, p.posicao)) R.push(["👥", p.nome, `Plantel · ${p.posicao || "sem posição"}`, "edit-plantel", p.id]); });
+  state.radar.forEach(p => { if (tem(p.nome, p.posicao)) R.push(["🎯", p.nome, `Radar · ${p.posicao || "sem posição"}`, "edit-radar", p.id]); });
+  [...state.jogos].sort(ordenarJogos).forEach(j => { if (tem(j.adversario, rotuloJogo(j), j.local)) R.push(["⚽", `${rotuloJogo(j)}${j.adversario ? " · vs " + j.adversario : ""}`, `Jogo · ${j.data ? dataFalada(j.data, true) : "data a definir"}`, "jogo-abrir", j.id]); });
+  (state.patrocinios || []).forEach(c => { if (tem(c.nome, c.contato)) R.push(["🤝", c.nome, "Patrocinador", "pat-abrir", c.id]); });
+  (state.equipe || []).forEach(m => { if (tem(m.nome, m.funcao, m.papel)) R.push(["📄", m.nome, `Liga · ${m.funcao || m.papel || "membro"}`, "membro-editar", m.id]); });
+  (state.caixa || []).forEach(l => { if (tem(l.descricao, l.categoria)) R.push([l.tipo === "entrada" ? "💵" : "💸", l.descricao || l.categoria, `Caixa · ${l.tipo === "entrada" ? "entrada" : "saída"} de ${money(l.valor)}${l.data ? " · " + dataFalada(l.data, true) : ""}`, "lanc-editar", l.id]); });
+  // quem começa com o que foi digitado vem primeiro
+  return R.sort((a, b) => (semAcento(a[1]).startsWith(t) ? 0 : 1) - (semAcento(b[1]).startsWith(t) ? 0 : 1)).slice(0, 30);
+}
+function abrirBusca() {
+  openModal(`<div class="modal busca-modal" id="busca-modal">
+    <div class="modal-head"><div><h3>🔍 Buscar</h3><p>Atleta, jogo, patrocinador, lançamento do caixa…</p></div><button type="button" class="x" data-act="close" aria-label="Fechar">✕</button></div>
+    <div class="modal-body"><input class="input" id="busca-q" placeholder="Digite um nome…" autocomplete="off" enterkeyhint="search"><div id="busca-res" class="busca-res"></div></div></div>`);
+  const q = $("#busca-q"), res = $("#busca-res");
+  const mostrar = () => {
+    const r = resultadosBusca(q.value);
+    res.innerHTML = q.value.trim().length < 2 ? `<p class="busca-dica">Digite pelo menos 2 letras.</p>`
+      : r.length ? r.map(([ic, nome, sub, act, id]) => `<button type="button" class="busca-it" data-act="${act}" data-id="${esc(id)}"><span class="ic">${ic}</span><span><b>${esc(nome)}</b><small>${esc(sub)}</small></span></button>`).join("")
+      : `<p class="busca-dica">Nada encontrado com “${esc(q.value.trim())}”.</p>`;
+  };
+  q.addEventListener("input", mostrar); mostrar();
+  setTimeout(() => q.focus(), 30);
+}
+document.addEventListener("click", e => { if (e.target.closest("[data-act=busca]")) abrirBusca(); });
+
+/* ---------- Modo escuro: botão 🌙/☀️ no topo, guardado neste aparelho ---------- */
+const temaEscuro = () => { try { return localStorage.getItem("amdc_tema") === "escuro"; } catch { return false; } };
+function aplicarTema() {
+  const esc = temaEscuro();
+  document.documentElement.classList.toggle("escuro", esc);
+  const b = $("#btn-tema"); if (b) { b.textContent = esc ? "☀️" : "🌙"; b.title = esc ? "Voltar para o modo claro" : "Modo escuro (bom à noite)"; b.setAttribute("aria-label", b.title); }
+}
+document.addEventListener("click", e => {
+  if (!e.target.closest("[data-act=tema]")) return;
+  try { localStorage.setItem("amdc_tema", temaEscuro() ? "claro" : "escuro"); } catch {}
+  aplicarTema();
+  toast(temaEscuro() ? "Modo escuro ligado neste aparelho" : "Modo claro de volta", "good");
+});
+aplicarTema();
+
+/* ---------- Celular: puxar a tela para baixo (no topo) atualiza os dados ---------- */
+(() => {
+  let y0 = null, dist = 0, ind = null;
+  const pronto = 70;
+  const indicador = () => {
+    if (!ind) { document.body.insertAdjacentHTML("beforeend", `<div id="puxar" class="puxar" aria-hidden="true"><span class="puxar-ic">↓</span><span id="puxar-tx">Puxe para atualizar</span></div>`); ind = $("#puxar"); }
+    return ind;
+  };
+  const podePuxar = e => window.scrollY <= 0 && !$("#modal-root").innerHTML && !state.sheet && !e.target.closest("input,textarea,select,.bnav,.bnav-menu,.fab-menu,.table-wrap");
+  document.addEventListener("touchstart", e => { y0 = e.touches.length === 1 && podePuxar(e) ? e.touches[0].clientY : null; dist = 0; }, { passive: true });
+  document.addEventListener("touchmove", e => {
+    if (y0 == null) return;
+    dist = Math.max(0, (e.touches[0].clientY - y0) / 2.2);
+    if (dist < 8) { if (ind) ind.classList.remove("on"); return; }
+    const i = indicador(); i.classList.add("on");
+    i.style.transform = `translate(-50%, ${Math.min(dist, 110) - 50}px)`;
+    i.classList.toggle("pronto", dist >= pronto);
+    $("#puxar-tx").textContent = dist >= pronto ? "Solte para atualizar" : "Puxe para atualizar";
+  }, { passive: true });
+  document.addEventListener("touchend", async () => {
+    if (y0 == null) return;
+    y0 = null;
+    if (!ind) return;
+    if (dist < pronto) { ind.classList.remove("on", "pronto"); return; }
+    ind.classList.add("girando"); $("#puxar-tx").textContent = "Atualizando…";
+    try {
+      if (typeof GSS !== "undefined" && GSS.senha) await gsLoad();
+      renderAll();
+      if (state.mode === "cloud" || state.mode === "local") toast("Tudo atualizado ✓", "good");
+      else toast("Não deu para atualizar agora: confira a internet", "bad");
+    }
+    catch { toast("Sem internet agora: tente de novo em instantes", "bad"); }
+    ind.classList.remove("on", "pronto", "girando");
+  });
+})();
+
+/* ---------- "O que há de novo": aparece uma vez em cada aparelho depois de uma atualização ----------
+   Texto curto e simples. Quem está usando o app pela primeira vez não vê (já recebe as boas-vindas). */
+const NOV_VERSAO = "2026-12-a";
+const NOVIDADES = [
+  ["📱", "Abas embaixo", "No celular, as abas agora ficam embaixo da tela, como no WhatsApp. O que não coube está no <b>☰ Mais</b>."],
+  ["＋", "Botão azul redondo", "No canto de baixo. Toque nele para adicionar rápido: jogo, atleta, entrada ou saída do caixa."],
+  ["🔍", "Lupa no topo", "Digite um nome e ache na hora qualquer atleta, jogo, patrocinador ou lançamento do caixa."],
+  ["ⓘ", "Não entendeu um número?", "Toque no <b>ⓘ</b> ao lado dele: aparece uma explicação curta e o valor exato."],
+  ["📲", "Atleta preenche os próprios dados", "No Plantel, o botão <b>Link: atletas preenchem os dados</b> gera um link para o grupo. Cada um coloca tamanho do uniforme, número da camisa e WhatsApp."],
+  ["💬", "Mensagens prontas", "Na ficha do atleta: extrato particular (quanto recebeu e quanto falta) e a história dele no clube. Ao cadastrar alguém, o app oferece a mensagem de boas-vindas. A convocação agora leva o link do mapa do campo."],
+  ["🎂", "Aniversariante do dia", "Aparece no Início, com mensagem pronta de parabéns."],
+  ["✅", "Pagar vários de uma vez", "Na folha do jogo, marque vários atletas e registre o pagamento de todos juntos."],
+  ["👀", "Quem mais está no jogo", "Se outro diretor estiver com o mesmo jogo aberto, o app avisa, para um não desfazer o que o outro fez."],
+  ["🌙", "Modo escuro", "O botão da lua, no topo, deixa o app escuro. Bom para usar à noite. Vale só para este aparelho."],
+  ["↓", "Puxe para atualizar", "No celular, no topo da tela, puxe para baixo para buscar o que os outros diretores mudaram."],
+  ["✓", "Tudo salvo", "No topo aparece <b>Salvando…</b> enquanto grava e <b>✓ Tudo salvo</b> quando terminou."],
+];
+function novidadesVistas() { try { return localStorage.getItem("amdc_novidades") === NOV_VERSAO; } catch { return true; } }
+function marcarNovidades() { try { localStorage.setItem("amdc_novidades", NOV_VERSAO); } catch {} }
+function mostrarNovidades() {
+  if (novidadesVistas()) return;
+  // primeira vez no app: as boas-vindas já explicam tudo
+  if (!guiaVisto() && !state.guiaFechado) { marcarNovidades(); return; }
+  if (state.mode !== "cloud" || !state.usuario || $("#modal-root").innerHTML || !$("#login").classList.contains("hidden")) return;
+  marcarNovidades();
+  openModal(`<div class="modal nov-modal" id="nov-modal">
+    <div class="modal-head"><div><h3>O que há de novo</h3><p>O app ficou mais fácil. Veja o que mudou:</p></div><button type="button" class="x" data-act="close" aria-label="Fechar">✕</button></div>
+    <div class="modal-body"><ul class="nov-lista">${NOVIDADES.map(([ic, t, d]) => `<li><span class="ic">${ic}</span><div><b>${t}</b><p>${d}</p></div></li>`).join("")}</ul></div>
+    <div class="modal-foot"><span class="spacer"></span><button class="btn primary" data-act="close">Entendi</button></div></div>`);
+}
+
+/* ---------- Partida: roda por último, depois de todos os arquivos carregados ---------- */
 state.tab = fromHash();
 ligarArraste();
 renderAll();
