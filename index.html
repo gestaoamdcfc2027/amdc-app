@@ -1233,6 +1233,188 @@ details.pend .pend-corpo .btn{margin-top:8px}
 .nov-lista .ic{flex:none;width:36px;height:36px;border-radius:10px;background:var(--royal-soft);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:800;color:var(--royal)}
 .nov-lista b{font-size:15.5px}
 .nov-lista p{margin:2px 0 0;color:var(--muted);font-size:14.5px;line-height:1.45}
+
+/* =========================================================
+   Visual 2 (08/12): app com cara de clube profissional, sem perder a facilidade
+   ========================================================= */
+
+/* (66) números sempre alinhados (dígitos da mesma largura) */
+body{font-variant-numeric:tabular-nums}
+
+/* (53) títulos mais calmos: MAIÚSCULA só no nome da aba e na marca; blocos em letra normal e firme */
+.panel h3,.section-title h2,.slot-group h3,.meter-head b,.modal-head h3,.fs legend,.insights h5,.sec-modal h4,.hello h2{
+  font-family:Barlow,system-ui,sans-serif;text-transform:none;letter-spacing:-.2px;font-weight:800}
+.panel h3{font-size:18px}
+.section-title h2{font-size:21px}
+.slot-group h3{font-size:16.5px}
+.meter-head b{font-size:17px}
+.modal-head h3{font-size:20px}
+.fs legend{font-size:15.5px}
+.insights h5{font-size:14.5px}
+.hello h2{font-size:26px;letter-spacing:-.4px}
+.kpi .lbl,.budget-head .lbl{text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:600}
+.tag,.prio{text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:700}
+.el-h,.pj-sec{text-transform:none;letter-spacing:0;font-size:13px}
+
+/* (58) números do painel: cartões da mesma altura e sem sobrar um sozinho na linha */
+.kpis{align-items:stretch}
+.kpis>.kpi{height:100%}
+@media (max-width:720px){
+  .kpis{grid-template-columns:1fr 1fr}
+  .kpis>.kpi-largo{grid-column:1/-1}
+  .kpis>.kpi.hero,.kpis>.fin-hero{grid-column:1/-1}
+}
+/* o "ⓘ" nunca fica sozinho numa linha */
+.kpi .lbl .num-i{white-space:nowrap}
+
+/* (65) celular: nenhum texto de apoio menor que 13 px */
+@media (max-width:720px){
+  .kpi .foot,.sub,.hint,.small,.meta,small,.slot small,.el-sub,.lab-mini,.pend-dica,.log time,.jogo .meta{font-size:13px}
+  .slot .num{font-size:13px}
+  th{font-size:12.5px}
+}
+
+/* (71) faixa "O AMDC agora tem app!" com ✕ */
+.banner .banner-x{margin-left:auto;flex:none;background:none;border:0;color:inherit;opacity:.6;font-size:18px;line-height:1;padding:4px 6px;min-width:36px;min-height:36px;cursor:pointer}
+.banner .banner-x:hover{opacity:1}
+
+/* avisos (toasts) no celular: no alto da tela, longe do botão ＋ e das abas */
+@media (max-width:720px){
+  .toasts,body.has-cmpbar .toasts{top:calc(10px + env(safe-area-inset-top));bottom:auto!important}
+}
+
+/* ---------- (62) cor por setor: goleiro, defesa, meio, ataque ---------- */
+:root{--st-gol:#B7791F;--st-def:#2E46B8;--st-mei:#1D8657;--st-ata:#C2410C;--st-sem:#5D6688}
+.av-gol{background:var(--st-gol)!important;color:#fff!important}
+.av-def{background:var(--st-def)!important;color:#fff!important}
+.av-mei{background:var(--st-mei)!important;color:#fff!important}
+.av-ata{background:var(--st-ata)!important;color:#fff!important}
+/* iniciais do atleta no cartão da vaga */
+.slot.filled[data-ini]::after{content:attr(data-ini);position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;font:800 13.5px/1 Barlow,sans-serif;letter-spacing:.3px;background:var(--st-sem);box-shadow:0 2px 6px rgba(19,28,71,.18)}
+.slot.st-gol::after{background:var(--st-gol)!important}
+.slot.st-def::after{background:var(--st-def)!important}
+.slot.st-mei::after{background:var(--st-mei)!important}
+.slot.st-ata::after{background:var(--st-ata)!important}
+.slot.filled[data-ini] .nm,.slot.filled[data-ini] .num{padding-right:42px}
+
+/* ---------- (55) lista de jogos: selo redondo, linhas enxutas, próximo jogo em destaque ---------- */
+.jogo{position:relative;grid-template-columns:1fr auto;grid-template-areas:"rd st" "adv st";gap:2px 12px;padding:11px 14px 11px 72px;min-height:68px}
+.jogo .rd{grid-area:rd;text-transform:none;font-family:Barlow,sans-serif;font-size:14px;font-weight:800;color:var(--royal)}
+.jogo .rd small{display:inline;margin-left:6px;font-size:13px}
+.jogo .rd::before{content:attr(data-selo);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--royal-soft);color:var(--navy);font:800 18px/1 "Barlow Condensed",sans-serif;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.jogo .adv{grid-area:adv;font-size:15px}
+.jogo .adv small{font-size:13px}
+.jogo .st{grid-area:st;align-self:center}
+/* próximo jogo: cartão grande, azul do clube */
+.jogo.prox{grid-template-columns:1fr auto;grid-template-areas:"lbl st" "poster poster" "rd rd" "adv adv";padding:16px 18px;background:linear-gradient(135deg,var(--navy) 0%,var(--navy-3) 100%);color:#fff;box-shadow:0 10px 26px rgba(19,28,71,.28);margin:4px 0 8px}
+.jogo.prox .rd::before{display:none}
+.jogo.prox .rd{color:#C9D1F2}
+.jogo.prox .rd small,.jogo.prox .adv small{color:#C9D1F2}
+.jogo.prox .adv{font:800 24px/1.15 "Barlow Condensed",sans-serif;text-transform:uppercase}
+.jogo.prox .prox-lbl{grid-area:lbl;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#C9D1F2;align-self:center}
+.jogo.prox .poster{grid-area:poster}
+.jogo.prox .tag.neutral{background:rgba(255,255,255,.14);color:#fff}
+
+/* ---------- (61) "pôster" do jogo: escudo do AMDC × adversário ---------- */
+.poster{display:flex;align-items:center;gap:14px;margin:10px 0 6px}
+.pt-time{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;flex:none;background:radial-gradient(circle at 35% 30%,#fff 0%,#E7EBF9 70%,#C9D1F2 100%);box-shadow:0 6px 16px rgba(0,0,0,.28),inset 0 -3px 6px rgba(19,28,71,.12)}
+.pt-amdc img{width:42px;height:42px;object-fit:contain}
+.pt-adv::before{content:attr(data-ini);font:800 21px/1 "Barlow Condensed",sans-serif;color:var(--navy);letter-spacing:.5px}
+.pt-x::before{content:"×";font:800 26px/1 "Barlow Condensed",sans-serif;color:#C9D1F2}
+.next-game{background:linear-gradient(135deg,var(--navy) 0%,var(--navy-3) 100%)}
+.next-game .vs{font-size:28px}
+.jogo.prox .adv small{font:500 13px/1.4 Barlow,sans-serif;text-transform:none}
+
+/* ---------- (67) telas vazias: ícone grande, frase e botão ---------- */
+.empty-state{display:flex;flex-direction:column;align-items:center;gap:6px;padding:30px 18px;line-height:1.5}
+.empty-state::before{content:"";width:76px;height:76px;border-radius:50%;margin-bottom:6px;box-shadow:0 10px 22px rgba(19,28,71,.14),inset 0 -4px 8px rgba(19,28,71,.08)}
+.empty-state b{font-size:17px}
+.empty-state .btn{margin-top:8px}
+/* bola dentro do círculo */
+.empty-state::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http:%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='15' fill='%23fff' stroke='%23131C47' stroke-width='2.5'%2F%3E%3Cpath d='M32 24l7 5-3 8h-8l-3-8z' fill='%23131C47'%2F%3E%3Cpath d='M32 17v7M39 29l7-3M36 37l4 7M28 37l-4 7M25 29l-7-3' stroke='%23131C47' stroke-width='2'%2F%3E%3C%2Fsvg%3E"),radial-gradient(circle at 35% 30%,#fff 0%,var(--royal-soft) 60%,#C9D1F2 100%);background-size:64px 64px,100% 100%;background-position:center;background-repeat:no-repeat}
+
+/* ---------- (68) carregando: blocos com brilho passando ---------- */
+.skeleton{background:linear-gradient(100deg,#E6EAF3 30%,#F6F8FC 50%,#E6EAF3 70%);background-size:300% 100%;animation:sh 1.3s ease-in-out infinite}
+html.escuro .skeleton{background:linear-gradient(100deg,#1A2136 30%,#25304E 50%,#1A2136 70%);background-size:300% 100%}
+
+/* ---------- (69) movimento suave ---------- */
+@media (prefers-reduced-motion:no-preference){
+  main>section:not(.hidden){animation:entraAba .22s ease-out}
+  @keyframes entraAba{from{opacity:0;transform:translateY(6px)}}
+  .backdrop .modal{animation:sobeJanela .24s cubic-bezier(.2,.8,.2,1)}
+  @keyframes sobeJanela{from{opacity:0;transform:translateY(24px) scale(.985)}}
+  .btn,.slot,.jogo,.kpi.click,.bnav button,.fab,.busca-it{transition:transform .1s ease,box-shadow .15s ease,background-color .15s ease}
+  .btn:active,.slot:active,.jogo:active,.kpi.click:active,.bnav button:active,.busca-it:active{transform:scale(.97)}
+  .fab:active{transform:scale(.92)}
+  .fbar i,.el-bar i,.bar i{transition:width .6s cubic-bezier(.2,.8,.2,1)}
+}
+
+/* ---------- (70) barras do Previsto × realizado mais claras ---------- */
+.fbar{height:14px;background:#E9EDF5;box-shadow:inset 0 1px 2px rgba(19,28,71,.08)}
+.fbar i{background-image:linear-gradient(180deg,rgba(255,255,255,.25),rgba(255,255,255,0))!important;background-blend-mode:normal}
+.pr-h b{font-size:15px}
+html.escuro .fbar{background:#252E4A}
+
+/* ---------- (60) ícones próprios ---------- */
+.ico{width:1em;height:1em;display:inline-block;vertical-align:-.15em;flex:none;filter:drop-shadow(0 1.5px 1.5px rgba(19,28,71,.25));overflow:visible}
+.h-ico{width:24px;height:24px;margin-right:2px}
+.bnav button .bn-ic .ico{width:26px;height:26px}
+.bnav-menu button .bn-ic .ico{width:24px;height:24px}
+.bnav button:not(.on) .bn-ic .ico{filter:grayscale(.85) opacity(.75)}
+.bnav button .bn-ic{filter:none!important;opacity:1!important}
+.btn.wa [data-ico] .ico,#btn-tema .ico{width:20px;height:20px}
+#btn-tema{min-width:44px}
+
+/* ---------- (64) tela de abertura ---------- */
+.abertura{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:radial-gradient(900px 600px at 50% 30%,#2E46B8 0%,#1F2B66 45%,#0E1638 100%);transition:opacity .4s ease,visibility .4s}
+.abertura::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 22px,transparent 22px 44px);pointer-events:none}
+.abertura.sai{opacity:0;visibility:hidden}
+.ab-centro{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff}
+.ab-escudo{width:118px;filter:drop-shadow(0 14px 28px rgba(0,0,0,.45));animation:abEscudo 1.6s ease-in-out infinite alternate}
+@keyframes abEscudo{from{transform:translateY(0) scale(1)}to{transform:translateY(-6px) scale(1.03)}}
+.ab-nome{font:800 34px/1 "Barlow Condensed",sans-serif;letter-spacing:1px;margin-top:12px}
+.ab-sub{color:#C9D1F2;font-size:14px;font-weight:600}
+.ab-barra{width:140px;height:4px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden;margin-top:16px}
+.ab-barra i{display:block;height:100%;width:40%;border-radius:99px;background:#fff;animation:abBarra 1.1s ease-in-out infinite}
+@keyframes abBarra{from{transform:translateX(-110%)}to{transform:translateX(260%)}}
+
+/* ---------- (63) tela da senha com cara de clube ---------- */
+.login{background:radial-gradient(900px 600px at 50% 0%,#2E46B8 0%,#1F2B66 45%,#0E1638 100%)}
+.login::before{background:repeating-linear-gradient(115deg,rgba(255,255,255,.035) 0 22px,transparent 22px 44px),radial-gradient(500px 260px at 15% 100%,rgba(255,255,255,.08),transparent 70%),radial-gradient(500px 260px at 85% 100%,rgba(255,255,255,.08),transparent 70%)}
+.login-card{margin-top:70px;padding:78px 26px 26px;border-radius:24px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.login-crest{position:absolute;top:-64px;left:50%;transform:translateX(-50%);height:124px;width:auto;margin:0;filter:drop-shadow(0 14px 24px rgba(0,0,0,.4))}
+.login-card h2{font-size:28px}
+.login-card .btn.primary{background:linear-gradient(180deg,#3D58D6,#2E46B8);box-shadow:0 8px 18px rgba(46,70,184,.35)}
+
+/* ---------- (57) camisa em 3D (Patrocínios) ---------- */
+.cam3d{display:flex;flex-direction:column;align-items:center;gap:10px;margin:6px 0 16px;padding:18px 10px 12px;border-radius:18px;
+  background:radial-gradient(420px 220px at 50% 35%,#FFFFFF 0%,#EEF1F8 55%,#E2E7F2 100%);box-shadow:inset 0 0 0 1px var(--line)}
+html.escuro .cam3d{background:radial-gradient(420px 220px at 50% 35%,#26304E 0%,#1A2136 60%,#141A2C 100%)}
+.cam-palco{margin-bottom:20px;width:min(300px,82vw);aspect-ratio:240/300;perspective:1100px;cursor:grab;touch-action:pan-y;user-select:none}
+.cam-palco:active{cursor:grabbing}
+.cam-flutua{width:100%;height:100%;transform-style:preserve-3d}
+@media (prefers-reduced-motion:no-preference){
+  .cam-flutua{animation:camFlutua 5s ease-in-out infinite}
+  @keyframes camFlutua{0%,100%{transform:rotateY(-9deg) translateY(0)}50%{transform:rotateY(9deg) translateY(-5px)}}
+}
+.cam-gira{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.cam-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 16px 18px rgba(14,22,56,.28))}
+.cam-face.costas{transform:rotateY(180deg)}
+.cam-svg{width:100%;height:100%;display:block}
+.cam-zonas{position:absolute;inset:0}
+.cam-lado{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);opacity:.8}
+.cz{position:absolute;display:grid;gap:3px}
+.cz-p{min-width:0;border-radius:6px;font:800 10.5px/1.1 Barlow,sans-serif;padding:2px 3px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;cursor:pointer;
+  word-break:break-word;box-shadow:0 2px 6px rgba(0,0,0,.22)}
+.cz-p.on{background:linear-gradient(180deg,#FFFFFF,#E7EBF9);color:var(--navy);border:1px solid rgba(19,28,71,.25)}
+.cz-p.on.ren{background:linear-gradient(180deg,#FFF6DF,#FCE8B8);color:#6B4508}
+.cz-p.livre{background:rgba(255,255,255,.16);color:#fff;border:1.5px dashed rgba(255,255,255,.85);box-shadow:none;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+.cz.sobre-claro .cz-p.livre{background:rgba(31,43,102,.06);color:var(--navy);border-color:rgba(31,43,102,.55);text-shadow:none}
+.cz-p.off{background:rgba(0,0,0,.18);color:rgba(255,255,255,.7);box-shadow:none;cursor:default}
+.cz.grade{gap:2px}
+.cz.grade .cz-p{font-size:8.5px;padding:1px;border-radius:4px}
+.cam-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
+.cam-dica{font-size:13px;color:var(--muted)}
 /* ===== Extras (sessão 2): cadastro rápido, pagar vários, ficha, aniversário, história, outro diretor no jogo ===== */
 /* Cadastro rápido: só o essencial até tocar em "Mais detalhes" */
 #player-form.rapido .so-detalhe{display:none!important}
@@ -1409,12 +1591,20 @@ html.escuro .banner.bad{border-color:#6B2E26}
 :where(html.escuro) .puxar{background-color:var(--sup);color:var(--txt)}
 :where(html.escuro) .intro-i{color:#A9B8F5}
 :where(html.escuro) .nov-lista .ic{color:#A9B8F5}
+:where(html.escuro) .jogo .rd{color:#A9B8F5}
+:where(html.escuro) .jogo .rd::before{color:var(--txt)}
+:where(html.escuro) .pt-adv::before{color:var(--txt)}
+:where(html.escuro) .ab-barra i{background-color:var(--sup)}
+:where(html.escuro) .cz-p.on{color:var(--txt)}
+:where(html.escuro) .cz-p.on.ren{color:#F0C77A}
+:where(html.escuro) .cz.sobre-claro .cz-p.livre{color:var(--txt)}
 :where(html.escuro) .pv-box{background-color:var(--sup)}
 :where(html.escuro) [aria-checked="true"] > .pv-box::after{border-color:var(--sup)}
 :where(html.escuro) .bv-aviso{background-color:var(--sup)}
 </style>
 </head>
 <body>
+<div id="abertura" class="abertura" aria-hidden="true"><div class="ab-centro"><img class="ab-escudo" src="data:image/png;base64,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" alt=""><div class="ab-nome">AMDC FC</div><div class="ab-sub">Gestão do clube</div><div class="ab-barra"><i></i></div></div></div>
 <header class="top">
   <div class="top-inner">
     <div class="brand">
@@ -1437,7 +1627,7 @@ html.escuro .banner.bad{border-color:#6B2E26}
       <button class="tab" role="tab" data-act="tab" data-tab="plano" id="tab-plano">Plano de jogo <span class="count" id="cnt-plano">0</span></button>
       <button class="tab" role="tab" data-act="tab" data-tab="liga" id="tab-liga">Liga <span class="count" id="cnt-liga">0/0</span></button>
       </div>
-      <div class="tools"><button class="btn wa" data-act="tema" id="btn-tema" title="Modo escuro (bom à noite)" aria-label="Modo escuro">🌙</button><button class="btn wa" data-act="busca" id="btn-busca" title="Buscar atleta, jogo, patrocinador…" aria-label="Buscar">🔍<span class="t">Buscar</span></button><button class="btn wa" data-act="help" data-topic="visao" title="Guia de uso da plataforma"><b style="font-size:15px">?</b><span class="t">Guia</span></button><button class="btn wa" data-act="summary" title="Resumo geral de todo o clube, pronto para mandar no WhatsApp">📤<span class="t sempre">Resumo</span></button><button class="btn wa hidden" id="btn-instalar" data-act="instalar" title="Instalar o app do AMDC neste celular">📲<span class="t">Instalar</span></button><button class="btn wa hidden" id="btn-sair" data-act="sair" title="Sair da plataforma neste aparelho">Sair</button></div>
+      <div class="tools"><button class="btn wa" data-act="tema" id="btn-tema" title="Modo escuro (bom à noite)" aria-label="Modo escuro">🌙</button><button class="btn wa" data-act="busca" id="btn-busca" title="Buscar atleta, jogo, patrocinador…" aria-label="Buscar"><span data-ico="busca">🔍</span><span class="t">Buscar</span></button><button class="btn wa" data-act="help" data-topic="visao" title="Guia de uso da plataforma"><b style="font-size:15px">?</b><span class="t">Guia</span></button><button class="btn wa" data-act="summary" title="Resumo geral de todo o clube, pronto para mandar no WhatsApp"><span data-ico="resumo">📤</span><span class="t sempre">Resumo</span></button><button class="btn wa hidden" id="btn-instalar" data-act="instalar" title="Instalar o app do AMDC neste celular">📲<span class="t">Instalar</span></button><button class="btn wa hidden" id="btn-sair" data-act="sair" title="Sair da plataforma neste aparelho">Sair</button></div>
     </nav>
   </div>
 </header>
@@ -2239,7 +2429,7 @@ function renderBanner() {
   else if (state.mode === "slow") b.innerHTML = `<div class="banner warn">⏳ <div>Os dados salvos estão demorando para carregar. Os números podem estar desatualizados até a conexão voltar.</div></div>`;
   else if (state.mode === "error") b.innerHTML = `<div class="banner bad">⛔ <div>${esc(state.errorMsg)} Recarregue a página para tentar de novo.</div></div>`;
   else if (ARQ.ano) b.innerHTML = `<div class="banner info" id="banner-arquivo">📁 <div><b>Temporada ${esc(ARQ.ano)} (encerrada):</b> você está vendo como ela terminou, só para consulta. Nada pode ser alterado aqui. <button class="btn sm primary" data-act="temp-voltar">Voltar para ${esc(GSS.data.config.geral && GSS.data.config.geral.temporada || "a temporada atual")}</button></div></div>`;
-  else if (PLATAFORMA === "google" && !WEB && APP_URL) b.innerHTML = `<div class="banner info" id="banner-app">📲 <div><b>O AMDC agora tem app!</b> Mais rápido e sem a faixa do Google. Abra pelo endereço novo e toque em "Adicionar à tela inicial". <a class="btn sm primary" href="${APP_URL}" target="_blank" rel="noopener" data-act="link" style="margin-left:6px">Abrir o app novo</a></div></div>`;
+  else if (PLATAFORMA === "google" && !WEB && APP_URL && !bannerAppFechado()) b.innerHTML = `<div class="banner info" id="banner-app">📲 <div><b>O AMDC agora tem app!</b> Mais rápido e sem a faixa do Google. Abra pelo endereço novo e toque em "Adicionar à tela inicial". <a class="btn sm primary" href="${APP_URL}" target="_blank" rel="noopener" data-act="link" style="margin-left:6px">Abrir o app novo</a></div><button type="button" class="banner-x" data-act="banner-app-x" title="Fechar este aviso neste aparelho" aria-label="Fechar aviso">✕</button></div>`;
   else if (state.readOnly) b.innerHTML = `<div class="banner warn">👁 <div><b>Modo de consulta:</b> você pode ver tudo, mas só o presidente e os editores alteram dados. Os CPFs dos atletas ficam ocultos.</div></div>`;
   else b.innerHTML = "";
 }
@@ -2280,7 +2470,7 @@ function renderPlantel() {
         const n = String(i + 1).padStart(2, "0");
         if (p) {
           const id = idade(p.nascimento);
-          cells.push(`<button class="slot filled ${o}" data-act="edit-plantel" data-id="${esc(p.id)}">
+          cells.push(`<button class="slot filled ${o} st-${setorPos(p.posicao)}" data-act="edit-plantel" data-id="${esc(p.id)}" data-ini="${esc(iniAtl(p.nome))}">
             <span class="num">VAGA ${n} · ${esc(POS_SIGLA[p.posicao] || "—")}${p.posicao2 ? `/${esc(POS_SIGLA[p.posicao2] || "")}` : ""}</span>
             <span class="nm">${esc(p.nome)}</span>
             <span class="meta">${esc(p.posicao || "")}${p.posicao2 ? ` / ${esc(p.posicao2)}` : ""}${id != null ? ` · ${id} anos` : ""}</span>
@@ -2367,7 +2557,7 @@ function renderRadar() {
   $("#r-filtrar-n").textContent = nFiltros || ""; $("#r-filtrar-n").classList.toggle("hidden", !nFiltros);
   const gaps = carencias();
   $("#radar-gaps").innerHTML = loading || !gaps.length ? "" :
-    `<span>Carências do plantel:</span>${gaps.map(g => `<button class="tag bad" data-act="filter-pos" data-pos="${esc(g.pos)}" title="Ver ${esc(g.pos)} no radar">Falta${g.falta > 1 ? "m" : ""} ${g.falta} ${POS_SIGLA[g.pos]}</button>`).join("")}`;
+    `<span>Carências do plantel:</span>${gaps.map(g => `<button class="tag warn" data-act="filter-pos" data-pos="${esc(g.pos)}" title="Ver ${esc(g.pos)} no radar">Falta${g.falta > 1 ? "m" : ""} ${g.falta} ${POS_SIGLA[g.pos]}</button>`).join("")}`;
 
   if (loading) { $("#radar-list").innerHTML = Array(3).fill('<div class="skeleton" style="height:280px"></div>').join(""); return; }
 
@@ -2417,7 +2607,7 @@ function renderRadar() {
     const sel = inCompare("radar", p.id);
     return `<article class="card ${status === "recusou" ? "recusou" : ""} ${p.prioridade === "principal" && status !== "recusou" ? "principal" : ""} ${sel ? "selected" : ""}">
       <div class="card-head">
-        <div class="avatar">${esc(POS_SIGLA[p.posicao] || initials(p.nome))}</div>
+        <div class="avatar av-${setorPos(p.posicao)}">${esc(POS_SIGLA[p.posicao] || initials(p.nome))}</div>
         <div style="min-width:0;flex:1">
           <h4>${esc(p.nome)}</h4>
           <div class="chips">
@@ -2517,11 +2707,11 @@ function posMapHTML() {
     const n = Math.max(id, atual, 1);
     const pips = Array.from({ length: n }, (_, i) => `<i class="${i < Math.min(atual, id) ? "on" : i < atual ? "over" : ""}"></i>`).join("");
     const tag = pos === "Ponta" ? `<span class="tag warn" title="Pontas cadastrados sem lado definido">Lado a definir</span>`
-      : falta > 0 ? `<span class="tag bad">Falta${falta > 1 ? "m" : ""} ${falta}</span>`
+      : falta > 0 ? `<span class="tag warn">Falta${falta > 1 ? "m" : ""} ${falta}</span>`
       : atual < id ? `<span class="tag good" title="Coberta por pontas sem lado definido">Coberta por pontas</span>`
       : atual > id ? `<span class="tag warn">+${atual - id} acima</span>` : `<span class="tag good">Completo</span>`;
     return `<div class="pos">
-      <div class="pos-top"><div class="sig">${POS_SIGLA[pos]}</div><div class="nm">${pos === "Ponta" ? "Ponta (lado a definir)" : pos}</div><div class="ct">${atual}<small>/${id}</small></div></div>
+      <div class="pos-top"><div class="sig av-${setorPos(pos)}">${POS_SIGLA[pos]}</div><div class="nm">${pos === "Ponta" ? "Ponta (lado a definir)" : pos}</div><div class="ct">${atual}<small>/${id}</small></div></div>
       <div class="pips">${pips}</div>
       <div class="pos-foot">${tag}${noRadar ? `<span style="display:flex;gap:10px"><button class="linkbtn" data-act="filter-pos" data-pos="${esc(pos)}">${noRadar} no radar</button>${noRadar >= 2 ? `<button class="linkbtn" data-act="cmp-pos" data-pos="${esc(pos)}" title="Comparar as opções do radar para ${esc(pos)}">⇆ Comparar</button>` : ""}</span>` : `<span style="color:var(--muted)">Ninguém no radar</span>`}</div>
     </div>`;
@@ -2729,7 +2919,7 @@ function renderCompare() {
 
   const head = items.map(p => `<th>
     <div class="ch">
-      <div class="avatar">${esc(POS_SIGLA[p.posicao] || initials(p.nome))}</div>
+      <div class="avatar av-${setorPos(p.posicao)}">${esc(POS_SIGLA[p.posicao] || initials(p.nome))}</div>
       <div style="min-width:0"><b>${esc(p.nome)}</b><span class="src">${p._col === "plantel" ? "Plantel · referência" : "Radar"}</span></div>
       <button class="x" data-act="cmp-remove" data-col="${p._col}" data-id="${esc(p.id)}" title="Tirar da comparação" aria-label="Tirar ${esc(p.nome)} da comparação">✕</button>
     </div></th>`).join("");
@@ -3578,7 +3768,7 @@ function explicarErro(err) {
   return `Não foi possível conectar. ${dica}${m ? `<small class="login-det">Detalhe técnico: ${esc(m).slice(0, 220)}</small>` : ""}`;
 }
 function mostrarLogin(msg) {
-  const el = $("#login"); el.classList.remove("hidden");
+  const el = $("#login"); el.classList.remove("hidden"); fecharAbertura(true);
   const lc = $(".login-crest"); if (lc && !lc.src) lc.src = $(".crest").src;
   $("#login-erro").innerHTML = msg || "";
   $("#login-erro").classList.toggle("hidden", !msg);
@@ -3802,8 +3992,10 @@ function renderJogos() {
       const st = !real ? `<span class="tag neutral">A jogar</span>`
         : fo.linhas.length && fo.pendente > 0.004 ? `<span class="tag bad">${money(fo.pendente)} a pagar</span>${av ? `<small class="prazo-tag">${av.atrasado ? "prazo vencido" : `até ${["dom", "seg", "ter", "qua", "qui", "sex", "sáb"][dataDe(av.pz).getDay()]} ${dataBR(av.pz).slice(0, 5)}`}</small>` : ""}`
         : fo.linhas.length ? `<span class="tag good">✓ Folha paga</span>` : `<span class="tag warn">Marcar presença</span>`;
-      return `<button class="jogo" data-act="jogo-abrir" data-id="${esc(j.id)}">
-        <div class="rd">${esc(rotuloJogo(j))}<small>${dataJogoBR(j)}</small></div>
+      const prox = r.proximo && r.proximo.id === j.id;
+      return `<button class="jogo${prox ? " prox" : ""}" data-act="jogo-abrir" data-id="${esc(j.id)}">
+        ${prox ? `<span class="prox-lbl">Próximo jogo</span>${posterJogo(j)}` : ""}
+        <div class="rd" data-selo="${esc(seloJogo(j))}">${esc(rotuloJogo(j))}<small>${dataJogoBR(j)}</small></div>
         <div class="adv">${j.mando === "fora" ? "@ " : "vs "}${esc(j.adversario || "Adversário a definir")}<small>${esc(j.local || "Local a definir")}${real ? ` · ${fo.linhas.length} presente${fo.linhas.length === 1 ? "" : "s"} · folha ${money(fo.total)}` : ""}${marcadores(j).length ? `<span class="jg-gols">⚽ ${esc(marcadores(j).map(m => nomeGol({ ...m, j })).join(", "))}</span>` : ""}</small></div>
         <div class="st">${temPlacar(j) ? `<span class="placar">${num(j.placarNos)} × ${num(j.placarEles)}</span>` : ""}${st}</div>
       </button>`;
@@ -4132,7 +4324,7 @@ const golsAtleta = id => state.jogos.reduce((s, j) => s + golsDe(j, id), 0);
 function renderArtilharia() {
   const box = $("#jogos-artilharia"); if (!box) return;
   const A = artilharia();
-  box.innerHTML = `<div class="panel artilharia" style="margin-top:14px"><h3>🏆 Artilharia ${esc(ANO())}${A.length ? ` <span class="tag neutral">${A.reduce((s, x) => s + x.gols, 0)} gols</span>` : ""}</h3>
+  box.innerHTML = `<div class="panel artilharia" style="margin-top:14px"><h3>${ico("trofeu", "h-ico")} Artilharia ${esc(ANO())}${A.length ? ` <span class="tag neutral">${A.reduce((s, x) => s + x.gols, 0)} gols</span>` : ""}</h3>
     ${A.length ? `<ol class="art-l">${A.map((x, i) => `<li><span class="art-pos">${i + 1}º</span><span class="art-nm">${lkAtl(x.id, x.p.nome)}<small>${x.p.saiu ? "saiu do elenco" : esc(POS_SIGLA[x.p.posicao] || "")} · ${x.jogos} jogo${x.jogos === 1 ? "" : "s"} com gol</small></span><b>${x.gols} gol${x.gols === 1 ? "" : "s"}</b></li>`).join("")}</ol>`
       : `<p class="hint">Ninguém marcou gol ainda. Depois de cada jogo, abra o jogo e marque em <b>⚽ Gols do AMDC</b> quem fez gol.</p>`}</div>`;
 }
@@ -4652,26 +4844,26 @@ function renderInicio() {
       <div class="home-col home-col-jogo">
         <div class="next-game" id="home-jogo">${contagem}
           <div class="lbl">Próximo jogo</div>
-          ${px ? `<div class="vs">${px.mando === "fora" ? "@ " : "vs "}${esc(px.adversario || "Adversário a definir")}</div><div class="meta">${esc(rotuloJogo(px))} · ${FASES[px.fase]} · ${px.data ? esc(Math.abs(diasDesde(px.data)) <= 6 ? dataFalada(px.data, true) : dataLonga(px.data)) + (px.hora ? ` · ${esc(px.hora)}` : "") : "Data a definir"}${px.local ? ` · ${esc(px.local)}` : ""}</div>${conf}${machucadosHTML()}<button class="btn sm" data-act="jogo-abrir" data-id="${esc(px.id)}">Ver presença e convocação</button>`
+          ${px ? `${posterJogo(px)}<div class="vs">${px.mando === "fora" ? "@ " : "vs "}${esc(px.adversario || "Adversário a definir")}</div><div class="meta">${esc(rotuloJogo(px))} · ${FASES[px.fase]} · ${px.data ? esc(Math.abs(diasDesde(px.data)) <= 6 ? dataFalada(px.data, true) : dataLonga(px.data)) + (px.hora ? ` · ${esc(px.hora)}` : "") : "Data a definir"}${px.local ? ` · ${esc(px.local)}` : ""}</div>${conf}${machucadosHTML()}<button class="btn sm" data-act="jogo-abrir" data-id="${esc(px.id)}">Ver presença e convocação</button>`
             : `<div class="vs">Sem jogo marcado</div><div class="meta">Crie o calendário na aba Jogos</div>${machucadosHTML()}<button class="btn sm" data-act="tab" data-tab="jogos">Criar o calendário em Jogos</button>`}
           ${semanaHTML()}
         </div>
-        <div class="panel" id="home-pend"><h3>${pend.length ? `📋 Pendências <span class="tag ${pend.some(x => x.nivel === "bad") ? "bad" : "warn"}">${pend.length}</span>` : "✅ Tudo em dia"}</h3>
+        <div class="panel" id="home-pend"><h3>${pend.length ? `${ico("pendencias", "h-ico")} Pendências <span class="tag ${pend.some(x => x.nivel === "bad") ? "bad" : "warn"}">${pend.length}</span>` : `${ico("ok", "h-ico")} Tudo em dia`}</h3>
           ${pend.length ? `<p class="hint pend-dica">Toque numa linha para ver os detalhes.</p>` + pend.map(x => `<details class="pend"${state.pendAberta === x.t ? " open" : ""}><summary><span class="ic ${x.nivel}">${x.ic}</span><b>${esc(x.t)}</b><span class="pend-seta" aria-hidden="true">›</span></summary><div class="pend-corpo"><small>${esc(x.s)}</small>${listaPend(x.lista)}<button class="btn sm" data-act="${x.act}"${x.tab ? ` data-tab="${x.tab}"` : ""}${x.id ? ` data-id="${esc(x.id)}"` : ""}${x.sec ? ` data-sec="${x.sec}"` : ""}>${x.btn}</button></div></details>`).join("") : `<p class="hint">Nenhuma pendência no momento. Bom trabalho!</p>`}
         </div>
-        <div class="panel" id="home-elenco"><h3>⚽ Montagem do elenco <span class="tag ${faltam <= 0 ? "good" : "neutral"}">${m.n}/${TOTAL_VAGAS}</span></h3>
+      </div>
+      <div class="home-col">
+        <div class="panel" id="home-elenco"><h3>${ico("jogos", "h-ico")} Montagem do elenco <span class="tag ${faltam <= 0 ? "good" : "neutral"}">${m.n}/${TOTAL_VAGAS}</span></h3>
           <div class="el-bar"><i style="width:${Math.min(100, Math.round(m.n / TOTAL_VAGAS * 100))}%"></i></div>
           <p class="el-sub">${faltam <= 0 ? "Elenco completo! 🎉" : `Faltam <b>${faltam}</b> atleta${faltam === 1 ? "" : "s"} para fechar as ${TOTAL_VAGAS} vagas`} · Sertãozinho <b>${m.sz}/${VAGAS.sertaozinho}</b> · De fora <b>${m.fo}/${VAGAS.fora}</b></p>
           ${m.falta.length ? `<div class="el-h">Posições que faltam (pelo elenco ideal)</div>
-          <div class="el-list">${m.falta.map(f => `<div class="el-row"><div class="sig">${POS_SIGLA[f.pos]}</div><div class="el-tx"><b>${esc(f.pos)}</b><small>falta${f.falta === 1 ? "" : "m"} ${f.falta}</small></div>
-            ${f.radar ? `<button class="btn sm" data-act="filter-pos" data-pos="${esc(f.pos)}" title="Ver no Radar quem joga de ${esc(f.pos)}">${f.radar} no radar${f.alvo ? ` · ${f.alvo} alvo${f.alvo === 1 ? "" : "s"}` : ""}</button>` : `<span class="tag bad">Ninguém no radar</span>`}</div>`).join("")}</div>`
+          <div class="el-list">${m.falta.map(f => `<div class="el-row"><div class="sig av-${setorPos(f.pos)}">${POS_SIGLA[f.pos]}</div><div class="el-tx"><b>${esc(f.pos)}</b><small>falta${f.falta === 1 ? "" : "m"} ${f.falta}</small></div>
+            ${f.radar ? `<button class="btn sm" data-act="filter-pos" data-pos="${esc(f.pos)}" title="Ver no Radar quem joga de ${esc(f.pos)}">${f.radar} no radar${f.alvo ? ` · ${f.alvo} alvo${f.alvo === 1 ? "" : "s"}` : ""}</button>` : `<span class="tag neutral">Ninguém no radar</span>`}</div>`).join("")}</div>`
           : `<p class="hint">✅ Todas as posições do elenco ideal estão cobertas.</p>`}
           ${m.completas.length && m.falta.length ? `<p class="el-ok">✓ Completas: ${m.completas.map(esc).join(", ")}</p>` : ""}
           <div class="el-foot"><button class="linkbtn" data-act="tab" data-tab="plantel">Ver as vagas no Plantel →</button><button class="linkbtn edit-only" data-act="config">Ajustar elenco ideal</button></div>
         </div>
-      </div>
-      <div class="home-col">
-        <div class="panel" id="home-ativ"><h3>🕑 Últimas atividades</h3>
+        <div class="panel" id="home-ativ"><h3>${ico("relogio", "h-ico")} Últimas atividades</h3>
           ${log.length ? `<ul class="log">${log.map(l => `<li><time>${quandoBR(l.quando)}</time><span><b>${esc(l.quem)}</b> ${linkarTexto(l.acao)}</span></li>`).join("")}</ul>
             ${state.log.length > 5 ? `<button class="linkbtn" data-act="log-mais" style="margin-top:10px">${state.logMais ? "Mostrar menos" : "Ver mais atividades"}</button>` : ""}` : `<p class="hint">As alterações feitas na plataforma aparecem aqui, com o nome de quem fez.</p>`}
         </div>
@@ -5027,6 +5219,7 @@ function blocoPeca(a) {
       ${logos}${TAM_PECAS[a.v] ? `<button class="btn sm" data-act="pat-tamanhos" data-area="${a.v}">📋 Lista de tamanhos</button>` : ""}
       ${F ? `<span class="pat-fech-tx">fechada em ${dataBR(diaLocal(F.em))}${F.por ? ` por ${esc(F.por)}` : ""}</span><button class="btn sm ghost edit-only" data-act="pat-reabrir" data-area="${a.v}">Reabrir</button>`
         : `<button class="btn sm edit-only" data-act="pat-espacos" data-area="${a.v}">Ajustar espaços e preços</button><button class="btn sm edit-only" data-act="pat-fechar" data-area="${a.v}">🔒 Fechar peça</button>`}</div>
+    ${typeof camisa3D === "function" ? camisa3D(a) : ""}
     ${simples.length ? `<div class="slots">${simples.join("")}</div>` : ""}${grades.join("")}</div>`;
 }
 function renderPatrocinios() {
@@ -6227,7 +6420,7 @@ function renderFinGeral() {
     <div class="fin-grid">
       <div class="panel"><h3>Previsto × realizado</h3>
         <div class="pr"><div class="pr-h"><b>Receitas</b><span>${money(o.R.realizado)} de ${money(o.R.previsto)} · ${pct(o.R.realizado, o.R.previsto)}</span></div>${barra(o.R.realizado, o.R.previsto, "var(--good)")}</div>
-        <div class="pr"><div class="pr-h"><b>Despesas</b><span>${money(o.D.realizado)} de ${money(o.D.previsto)} · ${pct(o.D.realizado, o.D.previsto)}</span></div>${barra(o.D.realizado, o.D.previsto, "var(--bad)")}</div>
+        <div class="pr"><div class="pr-h"><b>Despesas</b><span>${money(o.D.realizado)} de ${money(o.D.previsto)} · ${pct(o.D.realizado, o.D.previsto)}</span></div>${barra(o.D.realizado, o.D.previsto, o.D.realizado > o.D.previsto + 0.004 ? "var(--bad)" : o.D.realizado > o.D.previsto * 0.85 ? "var(--warn)" : "var(--good)")}</div>
         <p class="hint" style="margin:10px 0 0">Previsto = o que a diretoria planejou. Realizado = o que já passou pelo Caixa (inclui os pagamentos dos jogos).</p>
       </div>
       <div class="panel"><h3>Andamento da temporada</h3>
@@ -7746,12 +7939,12 @@ function montarBnav() {
   if ($("#bnav")) return;
   const nav = document.createElement("nav");
   nav.id = "bnav"; nav.className = "bnav"; nav.setAttribute("aria-label", "Abas");
-  nav.innerHTML = BNAV.map(([t, ic, l]) => `<button type="button" data-act="tab" data-tab="${t}" id="bnav-${t}"><span class="bn-ic">${ic}</span><span class="bn-l">${l}</span><span class="bn-dot hidden" id="bnav-dot-${t}"></span></button>`).join("")
-    + `<button type="button" data-act="bnav-mais" id="bnav-mais"><span class="bn-ic">☰</span><span class="bn-l" id="bnav-mais-l">Mais</span></button>`;
+  nav.innerHTML = BNAV.map(([t, ic, l]) => `<button type="button" data-act="tab" data-tab="${t}" id="bnav-${t}"><span class="bn-ic">${ico(t) || ic}</span><span class="bn-l">${l}</span><span class="bn-dot hidden" id="bnav-dot-${t}"></span></button>`).join("")
+    + `<button type="button" data-act="bnav-mais" id="bnav-mais"><span class="bn-ic">${ico("mais") || "☰"}</span><span class="bn-l" id="bnav-mais-l">Mais</span></button>`;
   document.body.appendChild(nav);
   const m = document.createElement("div");
   m.id = "bnav-menu"; m.className = "bnav-menu hidden";
-  m.innerHTML = BNAV_MAIS.map(([t, ic, l]) => `<button type="button" data-act="tab" data-tab="${t}" id="bmenu-${t}"><span class="bn-ic">${ic}</span>${l}<span class="count" id="bmenu-cnt-${t}"></span></button>`).join("");
+  m.innerHTML = BNAV_MAIS.map(([t, ic, l]) => `<button type="button" data-act="tab" data-tab="${t}" id="bmenu-${t}"><span class="bn-ic">${ico(t) || ic}</span>${l}<span class="count" id="bmenu-cnt-${t}"></span></button>`).join("");
   document.body.appendChild(m);
   document.body.classList.add("com-bnav");
 }
@@ -7810,6 +8003,14 @@ function mostrarSalvo() {
   txt.textContent = SALVANDO ? "Salvando…" : "✓ Tudo salvo";
 }
 
+/* ---------- (71) Faixa "O AMDC agora tem app!": dá para fechar neste aparelho ---------- */
+const bannerAppFechado = () => { try { return localStorage.getItem("amdc_banner_app_x") === "1"; } catch { return false; } };
+document.addEventListener("click", e => {
+  if (!e.target.closest("[data-act=banner-app-x]")) return;
+  try { localStorage.setItem("amdc_banner_app_x", "1"); } catch {}
+  const b = $("#banner-app"); if (b) b.remove();
+});
+
 /* ---------- Cartões de números: valor fácil de ler e explicação ao tocar no "ⓘ" ---------- */
 const EXPLICA_NUM = [
   ["Saldo atual do caixa", "Dinheiro que o clube tem hoje: tudo que entrou menos tudo que saiu, pelo que foi lançado no Caixa."],
@@ -7858,8 +8059,20 @@ function posRender() {
   });
   document.querySelectorAll(".kpi .lbl, .fin-hero .lbl").forEach(el => {
     if (el.querySelector(".num-i") || !explicaNum(el.textContent)) return;
-    el.insertAdjacentHTML("beforeend", ` <button type="button" class="num-i" data-act="num-info" aria-label="O que é este número">ⓘ</button>`);
-  });  setTimeout(() => { if (typeof mostrarNovidades === "function") mostrarNovidades(); }, 0);
+    el.insertAdjacentHTML("beforeend", `&nbsp;<button type="button" class="num-i" data-act="num-info" aria-label="O que é este número">ⓘ</button>`);
+  });  // (58) cartão que sobraria sozinho na última linha ocupa a linha inteira
+  document.querySelectorAll(".kpis").forEach(g => {
+    const filhos = [...g.children].filter(c => c.offsetParent !== null);
+    filhos.forEach(c => c.classList.remove("kpi-largo"));
+    const cols = getComputedStyle(g).gridTemplateColumns.split(" ").length;
+    if (cols !== 2) return;
+    let n = 0;
+    filhos.forEach(c => { const cheio = getComputedStyle(c).gridColumnStart === "1" && getComputedStyle(c).gridColumnEnd === "-1"; n = cheio ? 0 : n + 1; });
+    const ult = filhos[filhos.length - 1];
+    if (ult && n % 2 === 1) ult.classList.add("kpi-largo");
+  });
+  fecharAbertura();
+  setTimeout(() => { if (typeof mostrarNovidades === "function") mostrarNovidades(); }, 0);
 }
 function fecharBolha() { const b = $("#num-bolha"); if (b) b.remove(); }
 document.addEventListener("click", e => {
@@ -7943,7 +8156,8 @@ const temaEscuro = () => { try { return localStorage.getItem("amdc_tema") === "e
 function aplicarTema() {
   const esc = temaEscuro();
   document.documentElement.classList.toggle("escuro", esc);
-  const b = $("#btn-tema"); if (b) { b.textContent = esc ? "☀️" : "🌙"; b.title = esc ? "Voltar para o modo claro" : "Modo escuro (bom à noite)"; b.setAttribute("aria-label", b.title); }
+  const b = $("#btn-tema"); if (b) { let ic = ""; try { ic = ico(esc ? "sol" : "lua"); } catch {}   /* os ícones (40-icones.js) carregam depois */
+    b.innerHTML = ic || (esc ? "☀️" : "🌙"); b.title = esc ? "Voltar para o modo claro" : "Modo escuro (bom à noite)"; b.setAttribute("aria-label", b.title); }
 }
 document.addEventListener("click", e => {
   if (!e.target.closest("[data-act=tema]")) return;
@@ -7991,8 +8205,10 @@ aplicarTema();
 
 /* ---------- "O que há de novo": aparece uma vez em cada aparelho depois de uma atualização ----------
    Texto curto e simples. Quem está usando o app pela primeira vez não vê (já recebe as boas-vindas). */
-const NOV_VERSAO = "2026-12-a";
+const NOV_VERSAO = "2026-12-b";
 const NOVIDADES = [
+  ["👕", "Camisas em 3D", "Em <b>Patrocínios</b>, cada uniforme aparece em 3D, igual ao de verdade. Gire com o dedo para ver as costas e toque numa cota <b>+ Livre</b> para cadastrar o patrocinador."],
+  ["⚽", "Visual novo", "Ícones novos, cores por setor no Plantel (goleiro, defesa, meio e ataque) e o próximo jogo em destaque no Início e em Jogos."],
   ["📱", "Abas embaixo", "No celular, as abas agora ficam embaixo da tela, como no WhatsApp. O que não coube está no <b>☰ Mais</b>."],
   ["＋", "Botão azul redondo", "No canto de baixo. Toque nele para adicionar rápido: jogo, atleta, entrada ou saída do caixa."],
   ["🔍", "Lupa no topo", "Digite um nome e ache na hora qualquer atleta, jogo, patrocinador ou lançamento do caixa."],
@@ -8019,6 +8235,266 @@ function mostrarNovidades() {
     <div class="modal-body"><ul class="nov-lista">${NOVIDADES.map(([ic, t, d]) => `<li><span class="ic">${ic}</span><div><b>${t}</b><p>${d}</p></div></li>`).join("")}</ul></div>
     <div class="modal-foot"><span class="spacer"></span><button class="btn primary" data-act="close">Entendi</button></div></div>`);
 }
+
+/* ---------- Visual de clube: cores por setor, iniciais do atleta e "pôster" do jogo ----------
+   As iniciais e os selos entram pelo CSS (data-*), então o texto das telas não muda. */
+const SETOR_POS = { "Goleiro": "gol", "Zagueiro": "def", "Lateral direito": "def", "Lateral esquerdo": "def", "Volante": "mei", "Meia": "mei", "Meia-atacante": "mei", "Ponta direita": "ata", "Ponta esquerda": "ata", "Ponta": "ata", "Centroavante": "ata" };
+const setorPos = pos => SETOR_POS[pos] || "sem";
+const iniAtl = nome => initials(firstLast(nome));
+// "Grêmio Sertãozinho" → "GS"; sem adversário → "?"
+const iniAdv = nome => { const w = String(nome || "").trim().split(/\s+/).filter(x => x.length > 2); return w.length ? w.slice(0, 2).map(x => x[0]).join("").toUpperCase() : "?"; };
+const escudoSrc = () => { const c = document.querySelector("img.crest"); return c ? c.src : ""; };
+// selo redondo da lista de jogos: número da rodada; mata-mata: QF / SF / F
+const seloJogo = j => j.fase === "1fase" ? String(num(j.rodada) || "?") : ({ quartas: "QF", semi: "SF", final: "F" }[j.fase] || "?") + (j.perna ? (String(j.perna).startsWith("v") ? "2" : "1") : "");
+function posterJogo(j) {
+  return `<div class="poster" aria-hidden="true"><span class="pt-time pt-amdc"><img src="${escudoSrc()}" alt=""></span><span class="pt-x"></span><span class="pt-time pt-adv" data-ini="${esc(iniAdv(j && j.adversario))}"></span></div>`;
+}
+
+/* ---------- (64) Tela de abertura com o escudo: some quando os dados chegam (ou a senha é pedida) ---------- */
+function fecharAbertura(forcar) {
+  const a = document.getElementById("abertura"); if (!a || a.classList.contains("sai")) return;
+  const login = document.getElementById("login");
+  if (!forcar && state.mode === "loading" && !(login && !login.classList.contains("hidden"))) return;
+  a.classList.add("sai"); setTimeout(() => a.remove(), 450);
+}
+setTimeout(() => fecharAbertura(true), 6000);   // nunca prende a tela
+
+/* ---------- (60) Ícones próprios do AMDC, com cara de 3D (degradê + brilho + sombra) ----------
+   Iguais em qualquer celular (os emojis mudam de desenho no iPhone e no Android).
+   Use: ico("jogos"). As cores vêm dos degradês definidos uma vez só em #ico-defs. */
+const ICO_GRAD = {
+  azul: ["#6E86F0", "#2E46B8", "#1A2A7A"], ouro: ["#FFE08A", "#F2B530", "#B9770B"], verde: ["#7EE0AE", "#23A56A", "#146B44"],
+  verm: ["#FF9A85", "#E2543B", "#9E2A18"], cinza: ["#C7CEE2", "#7D88AD", "#4A5478"], branco: ["#FFFFFF", "#E9EDF7", "#C3CBE0"],
+  marinho: ["#4B5C9E", "#1F2B66", "#0E1638"],
+};
+function icoDefs() {
+  if (document.getElementById("ico-defs")) return;
+  const g = Object.entries(ICO_GRAD).map(([k, [a, b, c]]) => `<linearGradient id="ig-${k}" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="${a}"/><stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/></linearGradient>`).join("");
+  document.body.insertAdjacentHTML("afterbegin", `<svg id="ico-defs" width="0" height="0" style="position:absolute" aria-hidden="true"><defs>${g}<radialGradient id="ig-brilho" cx=".3" cy=".25" r=".6"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs></svg>`);
+}
+const F = c => `url(#ig-${c})`;
+const BRILHO = `<ellipse cx="9" cy="7.5" rx="6" ry="4" fill="url(#ig-brilho)"/>`;
+const ICONES = {
+  inicio: `<path d="M12 2.6 1.8 11.2h2.7v9.6a.9.9 0 0 0 .9.9h4.4v-6.3h4.4v6.3h4.4a.9.9 0 0 0 .9-.9v-9.6h2.7z" fill="${F("azul")}"/><path d="M12 2.6 1.8 11.2h2.7L12 5z" fill="#fff" opacity=".35"/>`,
+  jogos: `<circle cx="12" cy="12" r="9.6" fill="${F("branco")}" stroke="#1F2B66" stroke-width="1.1"/><path d="m12 7.6 4 2.9-1.5 4.7h-5l-1.5-4.7z" fill="${F("marinho")}"/><path d="M12 7.6V3.2M16 10.5l4.1-1.4M14.5 15.2l2.6 3.7M9.5 15.2l-2.6 3.7M8 10.5 3.9 9.1" stroke="#1F2B66" stroke-width="1.2" fill="none"/>${BRILHO}`,
+  financeiro: `<circle cx="12" cy="12" r="9.6" fill="${F("ouro")}"/><circle cx="12" cy="12" r="7.2" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.1"/><path d="M14.6 9.4c-.6-.9-1.6-1.3-2.6-1.3-1.5 0-2.6.8-2.6 1.9 0 2.7 5.4 1.4 5.4 4.1 0 1.2-1.2 2-2.8 2-1.2 0-2.3-.5-2.9-1.4M12 6.6v1.5M12 15.9v1.6" stroke="#7A4E00" stroke-width="1.7" stroke-linecap="round" fill="none"/>${BRILHO}`,
+  plantel: `<circle cx="16.3" cy="7.6" r="3.1" fill="${F("azul")}" opacity=".75"/><path d="M10.6 19.4c.4-3.5 2.8-5.6 5.7-5.6s5.3 2.1 5.7 5.6z" fill="${F("azul")}" opacity=".75"/><circle cx="8.8" cy="8.3" r="3.6" fill="${F("azul")}"/><path d="M2 20.6c.4-4 3.3-6.4 6.8-6.4s6.4 2.4 6.8 6.4z" fill="${F("azul")}"/><circle cx="7.6" cy="7" r="1.4" fill="#fff" opacity=".45"/>`,
+  mais: `<rect x="3" y="4.6" width="18" height="3.4" rx="1.7" fill="${F("cinza")}"/><rect x="3" y="10.3" width="18" height="3.4" rx="1.7" fill="${F("cinza")}"/><rect x="3" y="16" width="18" height="3.4" rx="1.7" fill="${F("cinza")}"/>`,
+  patrocinios: `<path d="m7.4 13.6-2.3 7.6 3.2-1.4 2.2 2.6 1.3-6.6zM16.6 13.6l2.3 7.6-3.2-1.4-2.2 2.6-1.3-6.6z" fill="${F("verm")}"/><circle cx="12" cy="9.4" r="6.6" fill="${F("ouro")}"/><path d="m12 5.9 1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.2-2.3 1.2.5-2.5-1.8-1.7 2.5-.3z" fill="#fff" opacity=".9"/>`,
+  radar: `<circle cx="12" cy="12" r="9.6" fill="${F("verm")}"/><circle cx="12" cy="12" r="6.6" fill="#fff"/><circle cx="12" cy="12" r="3.8" fill="${F("verm")}"/><circle cx="12" cy="12" r="1.3" fill="#fff"/>${BRILHO}`,
+  plano: `<rect x="4.2" y="3.6" width="15.6" height="18" rx="2.2" fill="${F("verde")}"/><rect x="6.6" y="6.4" width="10.8" height="12.8" rx="1" fill="#fff"/><rect x="8.6" y="2.2" width="6.8" height="3.6" rx="1.2" fill="${F("marinho")}"/><circle cx="9.6" cy="10.5" r="1.3" fill="#2E46B8"/><circle cx="14.4" cy="13.2" r="1.3" fill="#E2543B"/><path d="M9.6 10.5c2 .2 3.3 1 4.8 2.7" stroke="#7D88AD" stroke-width="1" stroke-dasharray="1.4 1.2" fill="none"/>`,
+  liga: `<path d="M6 2.4h8.6l4.6 4.6v13.6a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3.4a1 1 0 0 1 1-1z" fill="${F("azul")}"/><path d="M14.6 2.4V7h4.6z" fill="#fff" opacity=".5"/><path d="M8 11h8M8 14.2h8M8 17.4h5" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>`,
+  busca: `<circle cx="10.2" cy="10.2" r="6.6" fill="${F("branco")}" stroke="${F("azul")}" stroke-width="2.6"/><path d="m15.2 15.2 5.4 5.4" stroke="${F("marinho")}" stroke-width="3.2" stroke-linecap="round"/><ellipse cx="8.4" cy="8.2" rx="2.6" ry="1.8" fill="#fff" opacity=".8"/>`,
+  lua: `<path d="M20.4 14.6A8.6 8.6 0 1 1 9.4 3.6a7 7 0 0 0 11 11z" fill="${F("ouro")}"/>${BRILHO}`,
+  sol: `<circle cx="12" cy="12" r="5.2" fill="${F("ouro")}"/><path d="M12 2.2v2.6M12 19.2v2.6M2.2 12h2.6M19.2 12h2.6M5 5l1.8 1.8M17.2 17.2 19 19M5 19l1.8-1.8M17.2 6.8 19 5" stroke="#F2B530" stroke-width="2" stroke-linecap="round"/>`,
+  resumo: `<path d="M21.4 2.6 2.6 10.2l7 2.8 2.8 7z" fill="${F("verde")}"/><path d="M21.4 2.6 9.6 13l2.8 7z" fill="#146B44" opacity=".55"/>`,
+  relogio: `<circle cx="12" cy="12" r="9.6" fill="${F("azul")}"/><circle cx="12" cy="12" r="7" fill="#fff"/><path d="M12 7.6V12l3 2" stroke="#1F2B66" stroke-width="1.8" stroke-linecap="round" fill="none"/>`,
+  trofeu: `<path d="M6.5 3.5h11v4.2a5.5 5.5 0 0 1-11 0z" fill="${F("ouro")}"/><path d="M6.6 5H3.6c0 3 1.4 4.8 3.6 5.2M17.4 5h3c0 3-1.4 4.8-3.6 5.2" stroke="#F2B530" stroke-width="1.6" fill="none"/><path d="M10.6 12.8h2.8v3.6h-2.8z" fill="#B9770B"/><rect x="7.4" y="16.4" width="9.2" height="4.4" rx="1" fill="${F("marinho")}"/><ellipse cx="9.6" cy="5.6" rx="2" ry="1.4" fill="#fff" opacity=".55"/>`,
+  pendencias: `<rect x="4.2" y="3.6" width="15.6" height="18" rx="2.2" fill="${F("ouro")}"/><rect x="6.6" y="6.4" width="10.8" height="12.8" rx="1" fill="#fff"/><rect x="8.6" y="2.2" width="6.8" height="3.6" rx="1.2" fill="${F("marinho")}"/><path d="m8.4 10.6 1.3 1.3 2.2-2.4M8.4 15.2l1.3 1.3 2.2-2.4M13.4 10.8h2.6M13.4 15.4h2.6" stroke="#1F2B66" stroke-width="1.3" stroke-linecap="round" fill="none"/>`,
+  ok: `<circle cx="12" cy="12" r="9.6" fill="${F("verde")}"/><path d="m7.6 12.4 3 3 5.8-6.4" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>${BRILHO}`,
+};
+// ícone pronto para pôr no HTML (sem texto: não aparece na leitura da tela)
+function ico(nome, cls = "") {
+  const d = ICONES[nome]; if (!d) return "";
+  return `<svg class="ico ${cls}" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${d}</svg>`;
+}
+icoDefs();
+// botões fixos do topo: troca o emoji pelo ícone
+document.querySelectorAll("[data-ico]").forEach(el => { const s = ico(el.dataset.ico); if (s) el.innerHTML = s; });
+aplicarTema();
+
+/* ---------- (57) Roupas e mochila em 3D na aba Patrocínios ----------
+   Cada peça aparece desenhada igual à arte do clube (frente e costas) e gira: botão "Ver as costas" ou arrastar com o dedo.
+   Cada espaço de patrocínio fica no lugar dele: vendido mostra o nome da empresa; livre mostra "＋ Livre".
+   Tocar no espaço faz o mesmo que tocar no cartão (abre o patrocinador ou cadastra um novo).
+   Modelos copiados das artes "Sua marca no nosso time" (08/12/2026). Comissão técnica: cores provisórias (falta a arte). */
+const AZ = "#1E46C8", MAR = "#16215A", OURO = "#D9A93A", BR = "#FFFFFF";
+const CAM_MODELO = {
+  // listras verticais azul e branco, mangas azuis, gola V marinho com filete dourado, calção azul com faixa branca e dourada
+  uniforme1: { tipo: "camisa", base: BR, listras: AZ, manga: AZ, punho: BR, gola: MAR, filete: OURO, escudo: [146, 38], calcao: AZ, calcaoFaixa: BR, escudoCalcao: [150, 246], numero: MAR, painelNumero: BR, bandeira: true },
+  // branca, mangas raglan e laterais azuis com filete dourado, número 10 no peito, calção branco com faixa azul
+  uniforme2: { tipo: "camisa", base: BR, raglan: AZ, laterais: AZ, filete: OURO, gola: AZ, numeroPeito: [80, 60], escudo: [150, 40], calcao: BR, calcaoFaixa: AZ, escudoCalcao: [64, 246], numero: AZ, bandeira: true },
+  comissao: { tipo: "camisa", base: "#2E46B8", manga: "#2E46B8", punho: BR, gola: BR, escudo: [146, 38], calcao: MAR, calcaoFaixa: BR, provisorio: true },
+  // polo creme, gola e ombros marinho com filete dourado, "DIRETORIA" nas costas, bermuda marinho
+  diretoria: { tipo: "polo", base: "#F2ECDF", ombro: MAR, filete: OURO, punho: MAR, gola: MAR, escudo: [146, 40], textoCostas: "DIRETORIA", calcao: MAR, bermuda: true },
+  // polo marinho com botões e escudo dourados, grade nas costas, bermuda marinho com cordão
+  chegada: { tipo: "polo", base: "#1A2458", punho: "#1A2458", gola: "#1A2458", filete: OURO, botoes: OURO, escudo: [146, 40], calcao: "#1A2458", bermuda: true, cordao: true },
+  // mochila marinho com filetes dourados, escudo e espaço na frente
+  mochila: { tipo: "mochila", base: "#18224F", filete: OURO },
+};
+// onde cada espaço fica (caixa de 240 × 300: camisa em cima, calção embaixo); [x, y, largura, altura]
+const CAM_ZONAS = {
+  "peito": ["frente", [[74, 66, 92, 30]]],
+  "mangas": ["frente", [[4, 60, 40, 22], [196, 60, 40, 22]]],
+  "calcao": ["frente", [[60, 234, 46, 30]]],
+  "bermuda": ["frente", [[60, 234, 46, 30]]],
+  "costas-cima": ["costas", [[70, 40, 100, 22]]],
+  "costas-baixo": ["costas", [[72, 150, 96, 22]]],
+  "calcao-tras": ["costas", [[76, 218, 88, 22]]],
+  "bermuda-tras": ["costas", [[76, 218, 88, 22]]],
+  "costas": ["costas", [[60, 34, 120, 146]]],
+};
+const CAM_ZONAS_AREA = {
+  uniforme2: { "peito": ["frente", [[74, 74, 92, 60]]], "calcao": ["frente", [[134, 234, 46, 30]]] },
+  chegada: { "peito": ["frente", [[72, 78, 96, 60]]] },
+  diretoria: { "peito": ["frente", [[70, 88, 100, 28]]] },
+  mochila: { "frente": ["frente", [[76, 186, 88, 30]]] },
+};
+const zonaDe = (area, espId) => (CAM_ZONAS_AREA[area] || {})[espId] || CAM_ZONAS[espId];
+const temCamisa = area => !!CAM_MODELO[area];
+const CAM_ROT = {};   // lado que cada peça está mostrando (0 = frente, 180 = costas), guardado entre as atualizações da tela
+
+/* --- desenho --- */
+const CORPO = lado => `M84 14 L58 20 L22 44 L2 92 L34 108 L48 84 L48 196 Q120 206 192 196 L192 84 L206 108 L238 92 L218 44 L182 20 L156 14 Q120 ${lado === "frente" ? 40 : 24} 84 14 Z`;
+const MANGA_E = "M60 19 L22 44 L2 92 L34 108 L48 84 L50 40 Z", MANGA_D = "M180 19 L218 44 L238 92 L206 108 L192 84 L190 40 Z";
+const RAGLAN_E = "M84 14 L58 20 L22 44 L2 92 L34 108 L48 84 L52 52 Z", RAGLAN_D = "M156 14 L182 20 L218 44 L238 92 L206 108 L192 84 L188 52 Z";
+const CALCAO = "M56 208 L184 208 L194 290 L128 294 L120 256 L112 294 L46 290 Z";
+const sombra3D = id => `<linearGradient id="${id}-sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".2" stop-color="#000" stop-opacity=".08"/><stop offset=".45" stop-color="#fff" stop-opacity=".16"/><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset=".82" stop-color="#000" stop-opacity=".1"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>
+  <radialGradient id="${id}-luz" cx=".36" cy=".2" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>`;
+const bandeiraBR = (x, y) => `<g transform="translate(${x} ${y})"><rect width="18" height="12" rx="1.5" fill="#1E9E4A"/><path d="M9 1.6 16.4 6 9 10.4 1.6 6z" fill="#F7D417"/><circle cx="9" cy="6" r="2.7" fill="#1E3FA8"/></g>`;
+// o escudo entra uma vez só na página (símbolo) e cada roupa só aponta para ele
+function escudoImg(x, y, w) {
+  if (!document.getElementById("escudo-sym")) {
+    const s = escudoSrc(), d = document.querySelector("#ico-defs defs"); if (!s || !d) return "";
+    d.insertAdjacentHTML("beforeend", `<symbol id="escudo-sym" viewBox="0 0 100 115"><image href="${s}" width="100" height="115" preserveAspectRatio="xMidYMid meet"/></symbol>`);
+  }
+  return `<use href="#escudo-sym" x="${x}" y="${y}" width="${w}" height="${w * 1.15}"/>`;
+}
+const numeroSVG = (x, y, tam, cor, contorno) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Barlow Condensed,Barlow,sans-serif" font-weight="800" font-size="${tam}" fill="${cor}"${contorno ? ` stroke="${contorno}" stroke-width="1.2"` : ""}>10</text>`;
+
+function calcaoSVG(m, id, lado) {
+  if (!m.calcao) return "";
+  const faixa = m.calcaoFaixa ? `<path d="M56 208 L50 290 L60 290 L64 208 Z M184 208 L190 290 L180 290 L176 208 Z" fill="${m.calcaoFaixa}"/>${m.filete ? `<path d="M64 208 L60 290 M176 208 L180 290" stroke="${m.filete}" stroke-width="1.4"/>` : ""}` : "";
+  const bolsos = m.bermuda ? `<path d="M64 218 Q74 230 70 246 M176 218 Q166 230 170 246" stroke="#000" stroke-opacity=".25" stroke-width="1.6" fill="none"/>` : "";
+  const cordao = m.cordao && lado === "frente" ? `<path d="M116 212 Q112 228 106 236 M124 212 Q128 228 134 236" stroke="#C9D1F2" stroke-width="1.6" fill="none"/>` : "";
+  const escC = m.escudoCalcao && lado === "frente" ? escudoImg(m.escudoCalcao[0] - 11, m.escudoCalcao[1], 22) : "";
+  return `<path d="${CALCAO}" fill="${m.calcao}"/>${faixa}<rect x="56" y="206" width="128" height="9" rx="3" fill="#000" opacity=".18"/>${bolsos}${cordao}${escC}<path d="${CALCAO}" fill="url(#${id}-sh)"/>`;
+}
+function camisaSVG(area, lado) {
+  const m = CAM_MODELO[area], id = `cg-${area}-${lado}`;
+  if (m.tipo === "mochila") return mochilaSVG(m, id, lado);
+  const corpo = CORPO(lado), frente = lado === "frente";
+  const partes = [];
+  partes.push(`<path d="${corpo}" fill="${m.base}"/>`);
+  if (m.listras) partes.push(`<g clip-path="url(#${id}-clip)">${[0, 1, 2, 3, 4].map(i => `<rect x="${60 + i * 26}" y="0" width="13" height="210" fill="${m.listras}"/>`).join("")}</g>`);
+  if (m.manga) partes.push(`<path d="${MANGA_E}" fill="${m.manga}"/><path d="${MANGA_D}" fill="${m.manga}"/>`);
+  if (m.raglan) partes.push(`<path d="${RAGLAN_E}" fill="${m.raglan}"/><path d="${RAGLAN_D}" fill="${m.raglan}"/>`);
+  if (m.laterais) partes.push(`<path d="M48 84 L60 84 L60 197 L48 196 Z M192 84 L180 84 L180 197 L192 196 Z" fill="${m.laterais}"/>${m.filete ? `<path d="M60 84 L60 197 M180 84 L180 197 M52 52 L60 84 M188 52 L180 84" stroke="${m.filete}" stroke-width="1.6"/>` : ""}`);
+  if (m.ombro) partes.push(`<path d="M58 20 L34 36 L206 36 L182 20 L156 14 Q120 30 84 14 Z" fill="${m.ombro}"/>${m.filete ? `<path d="M34 37 L206 37" stroke="${m.filete}" stroke-width="2"/>` : ""}`);
+  // punhos das mangas
+  partes.push(`<path d="M4 88 L34 103 M236 88 L206 103" stroke="${m.punho || m.gola}" stroke-width="6"/>${m.filete ? `<path d="M6 84 L36 99 M234 84 L204 99" stroke="${m.filete}" stroke-width="1.4"/>` : ""}`);
+  // gola
+  if (m.tipo === "polo") {
+    partes.push(frente
+      ? `<path d="M84 14 L120 42 L106 48 L78 22 Z M156 14 L120 42 L134 48 L162 22 Z" fill="${m.gola}"/>${m.filete ? `<path d="M78 22 L106 48 M162 22 L134 48" stroke="${m.filete}" stroke-width="1.4"/>` : ""}<rect x="114" y="40" width="12" height="28" rx="2" fill="#000" opacity=".12"/>${[46, 56, 66].map(y => `<circle cx="120" cy="${y}" r="2.3" fill="${m.botoes || m.gola}"/>`).join("")}`
+      : `<path d="M84 14 Q120 26 156 14 L156 22 Q120 34 84 22 Z" fill="${m.gola}"/>${m.filete ? `<path d="M84 22 Q120 34 156 22" stroke="${m.filete}" stroke-width="1.4" fill="none"/>` : ""}`);
+  } else {
+    partes.push(frente
+      ? `<path d="M84 14 Q120 42 156 14 L150 12 Q120 34 90 12 Z" fill="${m.gola}"/>${m.filete ? `<path d="M90 13 Q120 36 150 13" stroke="${m.filete}" stroke-width="1.3" fill="none"/>` : ""}`
+      : `<path d="M84 14 Q120 24 156 14 L152 11 Q120 19 88 11 Z" fill="${m.gola}"/>`);
+  }
+  // escudo, número, bandeira e texto
+  if (frente && m.escudo) partes.push(escudoImg(m.escudo[0] - 12, m.escudo[1] - 2, 24));
+  if (frente && m.numeroPeito) partes.push(numeroSVG(m.numeroPeito[0], m.numeroPeito[1], 24, m.numero));
+  if (!frente && m.bandeira) partes.push(bandeiraBR(111, 24));
+  if (!frente && m.numero && !m.textoCostas) partes.push(numeroSVG(120, 140, 78, m.numero, m.painelNumero ? m.painelNumero : null));
+  if (!frente && m.textoCostas) partes.push(`<text x="120" y="76" text-anchor="middle" font-family="Barlow Condensed,Barlow,sans-serif" font-weight="800" font-size="22" letter-spacing="1" fill="${m.ombro || MAR}">${m.textoCostas}</text>`);
+  return `<svg viewBox="0 0 240 300" class="cam-svg" aria-hidden="true" focusable="false"><defs>${sombra3D(id)}<clipPath id="${id}-clip"><path d="${corpo}"/></clipPath></defs>
+    <ellipse cx="120" cy="296" rx="92" ry="5" fill="#0E1638" opacity=".2"/>
+    ${calcaoSVG(m, id, lado)}
+    ${partes.join("")}
+    <path d="M70 120 Q90 140 78 176 M170 118 Q152 142 164 178 M112 110 Q118 150 108 190" stroke="#000" stroke-opacity=".07" stroke-width="3" fill="none"/>
+    <path d="${corpo}" fill="url(#${id}-sh)"/><path d="${corpo}" fill="url(#${id}-luz)"/>
+    <path d="${corpo}" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1"/>
+  </svg>`;
+}
+function mochilaSVG(m, id, lado) {
+  const corpo = "M62 52 Q62 34 80 32 L160 32 Q178 34 178 52 L186 268 Q186 284 168 286 L72 286 Q54 284 54 268 Z";
+  const frente = lado === "frente";
+  return `<svg viewBox="0 0 240 300" class="cam-svg" aria-hidden="true" focusable="false"><defs>${sombra3D(id)}</defs>
+    <ellipse cx="120" cy="294" rx="80" ry="5" fill="#0E1638" opacity=".22"/>
+    <path d="M96 34 Q96 8 120 8 Q144 8 144 34" stroke="${m.base}" stroke-width="9" fill="none"/>
+    ${frente ? "" : `<path d="M84 40 Q70 150 80 270 M156 40 Q170 150 160 270" stroke="#0E1430" stroke-width="16" stroke-linecap="round" fill="none"/>`}
+    <path d="${corpo}" fill="${m.base}"/>
+    ${frente ? `<path d="M70 48 Q70 150 84 262 M170 48 Q170 150 156 262" stroke="${m.filete}" stroke-width="2.2" fill="none"/>
+      <path d="M62 160 L178 160" stroke="#000" stroke-opacity=".35" stroke-width="2"/><path d="M60 162 Q120 156 180 162 L184 250 Q120 256 56 250 Z" fill="#000" opacity=".12"/>
+      <path d="M58 252 L182 252" stroke="#000" stroke-opacity=".35" stroke-width="2"/>
+      <rect x="70" y="157" width="6" height="12" rx="2" fill="${m.filete}"/><rect x="112" y="249" width="6" height="12" rx="2" fill="${m.filete}"/><rect x="122" y="249" width="6" height="12" rx="2" fill="${m.filete}"/>
+      ${escudoImg(96, 62, 48)}` : `<rect x="70" y="50" width="100" height="200" rx="14" fill="#000" opacity=".18"/>`}
+    <path d="${corpo}" fill="url(#${id}-sh)"/><path d="${corpo}" fill="url(#${id}-luz)"/>
+  </svg>`;
+}
+// conteúdo de um espaço: uma "plaquinha" por cota (vendida = nome; livre = "＋ Livre"; peça fechada = "—")
+const corClara = hex => { const n = parseInt(String(hex || "#000").slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 150; };
+function camZonaHTML(area, e, caixa, extra) {
+  const [x, y, w, h] = caixa, F = !!fechadaPat(area);
+  const m = CAM_MODELO[area], id = ALIAS_ESP[e.id] || e.id, noCalcao = /calcao|bermuda/.test(id);
+  if (corClara(noCalcao ? m.calcao : (/mangas/.test(id) && (m.manga || m.raglan)) || m.base)) extra = (extra ? extra + " " : "") + "sobre-claro";
+  const lista = patsDoEspaco(area, e.id);
+  const pl = [];
+  lista.forEach(c => { for (let i = 0; i < nCotas(c); i++) pl.push(`<button type="button" class="cz-p on${c.renovar ? " ren" : ""}" data-act="pat-abrir" data-id="${esc(c.id)}" title="${esc(c.nome)} · ${esc(e.nome)}">${esc(c.nome)}</button>`); });
+  const sobra = Math.max(0, qtdEsp(e) - cotasOcupadas(area, e.id)), livres = livresVenda(area, e);
+  if (F) for (let i = 0; i < sobra; i++) pl.push(`<span class="cz-p off" title="Não vendida (peça fechada)">—</span>`);
+  else for (let i = 0; i < livres; i++) pl.push(`<button type="button" class="cz-p livre" data-act="pat-novo" data-area="${area}" data-espaco="${esc(e.id)}" title="${esc(e.nome)} · livre · tabela ${esc(money(num(e.preco)))}">＋ Livre</button>`);
+  if (!pl.length) return "";
+  // várias cotas no peito: uma embaixo da outra (como na arte); grade das costas: colunas da arte
+  const grade = num(e.colunas) > 0, empilha = !grade && id === "peito" && pl.length > 1;
+  const cols = grade ? Math.round(num(e.colunas)) : empilha ? 1 : pl.length;
+  return `<div class="cz${extra ? " " + extra : ""}${grade ? " grade" : ""}" style="left:${x / 2.4}%;top:${y / 3}%;width:${w / 2.4}%;height:${h / 3}%;grid-template-columns:repeat(${cols},minmax(0,1fr))" title="${esc(e.nome)}">${pl.join("")}</div>`;
+}
+function camisa3D(a) {
+  if (!temCamisa(a.v)) return "";
+  const faces = { frente: [], costas: [] };
+  espacosDe(a.v).forEach(e => {
+    const z = zonaDe(a.v, ALIAS_ESP[e.id] || e.id); if (!z) return;
+    const [lado, caixas] = z;
+    caixas.forEach((cx, i) => faces[lado].push(camZonaHTML(a.v, e, cx, i ? "espelho" : "")));
+  });
+  const rot = CAM_ROT[a.v] || 0, m = CAM_MODELO[a.v];
+  const face = lado => `<div class="cam-face ${lado}">${camisaSVG(a.v, lado)}<div class="cam-zonas">${faces[lado].join("")}</div><span class="cam-lado">${lado === "frente" ? "Frente" : "Costas"}</span></div>`;
+  return `<div class="cam3d" data-area="${a.v}">
+    <div class="cam-palco" data-area="${a.v}"><div class="cam-flutua"><div class="cam-gira" style="transform:rotateY(${rot}deg)">${face("frente")}${face("costas")}</div></div></div>
+    <div class="cam-ctrl"><button type="button" class="btn sm" data-act="cam-girar" data-area="${a.v}">↻ ${rot % 360 ? "Ver a frente" : "Ver as costas"}</button><span class="cam-dica">ou arraste para girar${m.provisorio ? " · cores provisórias" : ""}</span></div>
+  </div>`;
+}
+function girarCamisa(area, para) {
+  const atual = CAM_ROT[area] || 0;
+  CAM_ROT[area] = para == null ? (atual % 360 ? 0 : 180) : para;
+  const g = document.querySelector(`.cam3d[data-area="${area}"] .cam-gira`);
+  if (g) { g.style.transition = ""; g.style.transform = `rotateY(${CAM_ROT[area]}deg)`; }
+  const b = document.querySelector(`.cam3d[data-area="${area}"] [data-act=cam-girar]`);
+  if (b) b.textContent = "↻ " + (CAM_ROT[area] % 360 ? "Ver a frente" : "Ver as costas");
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-act=cam-girar]"); if (b) girarCamisa(b.dataset.area); });
+// arrastar para girar (dedo ou mouse); um toque sem arrastar continua sendo um toque no espaço
+(() => {
+  let ar = null;
+  document.addEventListener("pointerdown", e => {
+    const p = e.target.closest(".cam-palco"); if (!p) return;
+    ar = { area: p.dataset.area, x0: e.clientX, base: CAM_ROT[p.dataset.area] || 0, mexeu: false, g: p.querySelector(".cam-gira") };
+  });
+  document.addEventListener("pointermove", e => {
+    if (!ar) return;
+    const dx = e.clientX - ar.x0;
+    if (!ar.mexeu && Math.abs(dx) < 8) return;
+    ar.mexeu = true;
+    ar.g.style.transition = "none";
+    ar.g.style.transform = `rotateY(${ar.base + dx * 0.8}deg)`;
+  });
+  document.addEventListener("pointerup", e => {
+    if (!ar) return;
+    const s = ar; ar = null;
+    if (!s.mexeu) return;
+    const rot = s.base + (e.clientX - s.x0) * 0.8;
+    s.g.style.transition = "";
+    girarCamisa(s.area, Math.round(rot / 180) * 180);
+    // engole o clique que vem logo depois de arrastar
+    const engole = ev => { ev.stopPropagation(); ev.preventDefault(); };
+    document.addEventListener("click", engole, { capture: true, once: true });
+    setTimeout(() => document.removeEventListener("click", engole, { capture: true }), 50);
+  });
+  document.addEventListener("pointercancel", () => { if (ar) { ar.g.style.transition = ""; girarCamisa(ar.area, ar.base); ar = null; } });
+})();
 
 /* ---------- Partida: roda por último, depois de todos os arquivos carregados ---------- */
 state.tab = fromHash();
