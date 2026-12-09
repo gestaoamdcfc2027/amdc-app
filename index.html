@@ -1463,6 +1463,48 @@ html.escuro .cam3d{background:radial-gradient(420px 220px at 50% 35%,#26304E 0%,
 @media (max-width:720px){.pr-grid{grid-template-columns:1fr}}
 html.escuro .prio-lista label.on{background:#3A2F12;border-color:#B98A24}
 @media (max-width:720px){.tab-intro.curta{flex-wrap:wrap}.tab-intro.curta .intro-acts{flex:1 1 auto;min-width:0}}
+/* selo quando a barra chega a 100% */
+.pr-completo{align-self:flex-start;padding:6px 14px;border-radius:999px;background:linear-gradient(135deg,#1D8657,#33B074);color:#fff;font-weight:800;font-size:14px;letter-spacing:.3px;box-shadow:0 4px 14px #1D865740}
+.pr-card:has(.pr-completo){border-color:#33B074;box-shadow:0 0 0 2px #33B07433}
+@media (prefers-reduced-motion:no-preference){.pr-completo{animation:prPop .5s cubic-bezier(.2,1.6,.4,1) both}@keyframes prPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}}
+/* banco de reservas do plano de jogo no Início */
+.pr-banco{border-radius:12px;background:var(--ice);padding:10px}
+.pr-banco-h{font-weight:700;font-size:14px;margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.pr-banco-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:6px}
+.pr-res{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:var(--white);border:1px solid var(--line);min-width:0}
+.pr-res i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.pr-res.radar i{background:#E0A92E;color:#1B1606}
+.pr-res.mach{border-color:var(--bad)}
+.pr-res b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pr-res small{display:block;font-size:11.5px;color:var(--muted)}
+.pr-res>span{min-width:0}
+/* banco de reservas da aba Plano de jogo: por setor, cartões e arrastar */
+#plano-banco.alvo{outline:3px dashed var(--good);outline-offset:-3px;background:var(--good-soft)}
+.pj-falta{margin:4px 0 10px;font-size:13.5px;color:var(--warn)}
+.pj-falta.ok{color:var(--good)}
+.pj-setores{display:grid;gap:10px}
+.pj-setor{border-radius:12px;background:var(--ice);padding:8px 10px;border-left:4px solid var(--line)}
+.pj-setor.st-gol{border-left-color:var(--st-gol,#C8901C)}
+.pj-setor.st-def{border-left-color:var(--st-def,#2E4BC6)}
+.pj-setor.st-mei{border-left-color:var(--st-mei,#1D8657)}
+.pj-setor.st-ata{border-left-color:var(--st-ata,#C2452F)}
+.pj-setor-h{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:13.5px}
+.pj-res-l{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:6px;margin-top:8px}
+.pj-res{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 4px;border-radius:10px;background:var(--white);border:1px solid var(--line);min-width:0;cursor:grab;user-select:none}
+.pj-res i{font-style:normal;width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.pj-res.radar{border-color:#E0A92E;background:#FFF7E3}
+.pj-res.radar i{background:#E0A92E;color:#1B1606}
+.pj-res.mach{border-color:var(--bad)}
+.pj-res>span:not(.pj-pega){flex:1;min-width:0}
+.pj-res b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pj-res small{display:block;font-size:11.5px;color:var(--muted)}
+.pj-pega{color:var(--muted);font-size:16px;padding:6px 2px;touch-action:none;cursor:grab;flex:none}
+.pj-res-x{border:0;background:#EEF0F5;border-radius:50%;width:26px;height:26px;cursor:pointer;color:var(--muted);flex:none}
+.pj-res.arrastando{opacity:.35}
+.pj-fantasma{position:fixed;z-index:9999;pointer-events:none;transform:translate(-50%,-50%) rotate(-3deg);box-shadow:0 10px 24px #0004;width:180px}
+#plano-campo .jog.alvo .bola{outline:3px solid #33B074;outline-offset:2px;transform:scale(1.15)}
+.pj-solta{margin-top:10px}
+html.escuro .pj-res.radar{background:#3A2F12}
 /* ===== Extras (sessão 2): cadastro rápido, pagar vários, ficha, aniversário, história, outro diretor no jogo ===== */
 /* Cadastro rápido: só o essencial até tocar em "Mais detalhes" */
 #player-form.rapido .so-detalhe{display:none!important}
@@ -1648,6 +1690,8 @@ html.escuro .banner.bad{border-color:#6B2E26}
 :where(html.escuro) .cz.sobre-claro .cz-p.livre{color:var(--txt)}
 :where(html.escuro) .prio-lista label{background-color:var(--sup)}
 :where(html.escuro) .pr-card{background-color:var(--sup)}
+:where(html.escuro) .pr-res{background-color:var(--sup)}
+:where(html.escuro) .pj-res{background-color:var(--sup)}
 :where(html.escuro) .pv-box{background-color:var(--sup)}
 :where(html.escuro) [aria-checked="true"] > .pv-box::after{border-color:var(--sup)}
 :where(html.escuro) .bv-aviso{background-color:var(--sup)}
@@ -1799,7 +1843,7 @@ html.escuro .banner.bad{border-color:#6B2E26}
     <div class="panel pj-barra" id="plano-barra" style="margin-top:14px"></div>
     <div class="plano-wrap">
       <div><div class="campo" id="plano-campo"></div></div>
-      <div class="pj-lado"><div class="panel" id="plano-analise"></div><div class="panel" id="plano-banco" style="margin-top:14px"></div></div>
+      <div class="pj-lado"><div class="panel" id="plano-banco"></div><div class="panel" id="plano-analise" style="margin-top:14px"></div></div>
     </div>
   </section>
 
@@ -6061,8 +6105,7 @@ function renderPlano() {
       <span class="nome">${j ? esc(firstLast(j.p.nome)) : `+ ${esc(POS_SIGLA[t.pos] || "")}`}</span></button>`;
   }).join("");
   $("#plano-campo").innerHTML = `<div class="l-borda"></div><div class="l-meio"></div><div class="l-circ"></div><div class="l-area t"></div><div class="l-area b"></div><div class="l-peq t"></div><div class="l-peq b"></div>${el}`;
-  $("#plano-banco").innerHTML = `<div class="pj-h"><h3>🪑 Banco de reservas <span class="tag neutral">${pl.banco.length}/${MAX_BANCO}</span></h3>${pl.banco.length < MAX_BANCO ? `<button class="btn sm" data-act="plano-banco-add">＋ Reserva</button>` : ""}</div>
-    ${pl.banco.length ? `<div class="pj-banco">${pl.banco.map((r, i) => { const j = jogadorRef(r); return `<span class="pj-chip ${j ? j.col : ""}"><span>${j ? esc(firstLast(j.p.nome)) : "jogador não encontrado"}<small>${j ? esc(POS_SIGLA[j.p.posicao] || "") + (j.col === "radar" ? " · radar" : "") + (j.col === "plantel" && machucado(j.p) ? " · 🩹 machucado" : "") + (respNoJogo(a.jg, j) ? " · " + CF_TEXTO[respNoJogo(a.jg, j)] : "") : ""}</small></span><button data-act="plano-banco-rem" data-i="${i}" aria-label="Tirar do banco">✕</button></span>`; }).join("")}</div>` : `<p class="hint">Nenhum reserva ainda.</p>`}`;
+  $("#plano-banco").innerHTML = bancoHTML(pl, a);
   const vagasSz = a.sz > VAGAS.sertaozinho, vagasFo = a.fo > VAGAS.fora;
   $("#plano-analise").innerHTML = `
     <div class="pj-h"><h3>📊 Análise</h3></div>
@@ -6079,6 +6122,67 @@ function renderPlano() {
     ${a.jg ? `<div class="pj-linha ${a.conf.nao.length ? "ruim" : a.conf.sem.length ? "" : "boa"}" id="pj-presenca"><b>Presença · ${esc(nomeJogo(a.jg))}</b> (titulares e banco do plantel): ${a.conf.vou.length} vão · ${a.conf.sem.length} sem resposta · ${a.conf.nao.length} não vão${a.conf.nao.length ? `<br>⚠️ Escalado, mas disse que não vai: ${a.conf.nao.map(p => esc(firstLast(p.nome))).join(", ")}` : ""}${a.jg.convite ? "" : `<br><span class="hint">O convite de presença deste jogo ainda não foi enviado (aba Jogos).</span>`}</div>` : ""}
     <p class="hint" style="margin-top:8px"><span class="pj-leg plantel"></span> Plantel &nbsp; <span class="pj-leg radar"></span> Radar (ainda não contratado) &nbsp; <b style="color:var(--bad)">!</b> fora de posição. Arraste um jogador para mudar o lugar dele no campo; solte em cima de outro para trocar os dois.</p>`;
   $("#cnt-plano").textContent = state.planos.length;
+}
+// Banco de reservas: separado por setor (goleiro, defesa, meio, ataque), com cartão de cada reserva.
+// Arraste um titular do campo para o banco, ou um reserva do banco para cima de um titular (troca os dois).
+const SETORES_BANCO = [["gol", "🧤 Goleiros"], ["def", "🛡 Defesa"], ["mei", "⚙️ Meio-campo"], ["ata", "⚡ Ataque"]];
+function bancoHTML(pl, a) {
+  const itens = pl.banco.map((r, i) => ({ r, i, j: jogadorRef(r) }));
+  const grupo = {}; itens.forEach(x => { const st = x.j ? setorPos(x.j.p.posicao) : "?"; (grupo[st] = grupo[st] || []).push(x); });
+  const cartao = ({ i, j }) => {
+    if (!j) return `<div class="pj-res perdido" data-i="${i}"><i>?</i><span><b>jogador não encontrado</b></span><button type="button" class="pj-res-x" data-act="plano-banco-rem" data-i="${i}" aria-label="Tirar do banco">✕</button></div>`;
+    const mh = j.col === "plantel" && machucado(j.p), cf = respNoJogo(a.jg, j);
+    return `<div class="pj-res ${j.col}${mh ? " mach" : ""}" data-i="${i}" title="Arraste para cima de um titular para trocar"><span class="pj-pega" aria-hidden="true">⠿</span><i>${esc(initials(j.p.nome))}</i>
+      <span><b>${esc(firstLast(j.p.nome))}</b><small>${esc(POS_SIGLA[j.p.posicao] || "?")}${j.col === "radar" ? " · radar" : ""}${mh ? " · 🩹 machucado" : ""}${cf ? " · " + CF_TEXTO[cf] : ""}</small></span>
+      <button type="button" class="pj-res-x" data-act="plano-banco-rem" data-i="${i}" aria-label="Tirar do banco">✕</button></div>`;
+  };
+  const secoes = SETORES_BANCO.map(([st, nome]) => {
+    const L = grupo[st] || [];
+    return `<div class="pj-setor st-${st}"><div class="pj-setor-h"><span>${nome}</span>${L.length ? `<span class="tag good">${L.length}</span>` : `<span class="tag warn">sem reserva</span>`}</div>${L.length ? `<div class="pj-res-l">${L.map(cartao).join("")}</div>` : ""}</div>`;
+  }).join("");
+  const semPos = grupo["?"] || [];
+  const faltam = SETORES_BANCO.filter(([st]) => !(grupo[st] || []).length).map(([, n]) => n.replace(/^\S+\s/, "").toLowerCase());
+  return `<div class="pj-h"><h3>🪑 Banco de reservas <span class="tag neutral">${pl.banco.length}/${MAX_BANCO}</span></h3>${pl.banco.length < MAX_BANCO ? `<button class="btn sm" data-act="plano-banco-add">＋ Reserva</button>` : ""}</div>
+    ${pl.banco.length && faltam.length ? `<p class="pj-falta">⚠️ Sem reserva para: <b>${faltam.join(", ")}</b></p>` : pl.banco.length ? `<p class="pj-falta ok">✓ Tem reserva para todos os setores</p>` : ""}
+    <div class="pj-setores">${secoes}${semPos.length ? `<div class="pj-setor"><div class="pj-setor-h"><span>Sem posição</span></div><div class="pj-res-l">${semPos.map(cartao).join("")}</div></div>` : ""}</div>
+    <p class="hint pj-solta">Arraste um titular do campo e solte aqui para mandar ao banco. Para trocar, arraste um reserva (pelo ⠿) para cima de um titular.</p>`;
+}
+function ligarArrasteBanco() {
+  const banco = $("#plano-banco"); if (!banco) return;
+  let ar = null;
+  banco.addEventListener("pointerdown", e => {
+    if (e.target.closest("button")) return;
+    const c = e.target.closest(".pj-res[data-i]"); if (!c || c.classList.contains("perdido")) return;
+    // no celular só arrasta pelo ⠿ (para a página continuar rolando ao tocar no cartão)
+    if (e.pointerType === "touch" && !e.target.closest(".pj-pega")) return;
+    ar = { c, i: +c.dataset.i, x0: e.clientX, y0: e.clientY, moveu: false, fant: null };
+    c.setPointerCapture(e.pointerId);
+  });
+  banco.addEventListener("pointermove", e => {
+    if (!ar) return;
+    if (!ar.moveu && Math.hypot(e.clientX - ar.x0, e.clientY - ar.y0) < 8) return;
+    if (!ar.moveu) { ar.moveu = true; ar.fant = ar.c.cloneNode(true); ar.fant.classList.add("pj-fantasma"); document.body.appendChild(ar.fant); ar.c.classList.add("arrastando"); }
+    ar.fant.style.left = e.clientX + "px"; ar.fant.style.top = e.clientY + "px";
+    document.querySelectorAll("#plano-campo .jog.alvo").forEach(x => x.classList.remove("alvo"));
+    const sob = document.elementFromPoint(e.clientX, e.clientY), jg = sob && sob.closest("#plano-campo .jog");
+    if (jg) jg.classList.add("alvo");
+  });
+  const fim = e => {
+    if (!ar) return;
+    const s = ar; ar = null;
+    if (s.fant) s.fant.remove(); s.c.classList.remove("arrastando");
+    document.querySelectorAll("#plano-campo .jog.alvo").forEach(x => x.classList.remove("alvo"));
+    if (!s.moveu || !e) return;
+    const sob = document.elementFromPoint(e.clientX, e.clientY), jg = sob && sob.closest("#plano-campo .jog");
+    if (!jg) return;
+    const pl = planoAtual(), k = +jg.dataset.slot, ref = pl.banco[s.i], ant = pl.titulares[k].ref;
+    pl.titulares[k].ref = ref;
+    if (ant) pl.banco[s.i] = ant; else pl.banco.splice(s.i, 1);
+    const jn = jogadorRef(ref); toast(`${jn ? firstLast(jn.p.nome) : "Reserva"} entrou${ant && jogadorRef(ant) ? ` · ${firstLast(jogadorRef(ant).p.nome)} foi para o banco` : ""}`, "good");
+    marcarSujo();
+  };
+  banco.addEventListener("pointerup", fim);
+  banco.addEventListener("pointercancel", () => fim(null));
 }
 // Escolher o jogador de uma posição (ou do banco)
 function openEscolha(alvo) {
@@ -6173,12 +6277,24 @@ function ligarArraste() {
     ar.x = Math.max(4, Math.min(96, (e.clientX - r.left) / r.width * 100));
     ar.y = Math.max(4, Math.min(96, (e.clientY - r.top) / r.height * 100));
     ar.b.style.left = ar.x + "%"; ar.b.style.top = ar.y + "%";
+    const bc = $("#plano-banco").getBoundingClientRect();
+    ar.noBanco = e.clientX >= bc.left && e.clientX <= bc.right && e.clientY >= bc.top && e.clientY <= bc.bottom;
+    $("#plano-banco").classList.toggle("alvo", ar.noBanco);
   });
   const fim = e => {
     if (!ar) return;
-    const { i, moveu, x, y } = ar; ar.b.classList.remove("arrastando"); ar = null;
+    const { i, moveu, x, y, noBanco } = ar; ar.b.classList.remove("arrastando"); ar = null;
+    $("#plano-banco").classList.remove("alvo");
     if (!moveu) { openEscolha({ slot: i }); return; }
     const pl = planoAtual();
+    if (noBanco) {
+      const ref = pl.titulares[i].ref;
+      if (!ref) { renderPlano(); return; }
+      if (pl.banco.length >= MAX_BANCO) { toast(`O banco já tem ${MAX_BANCO} reservas`, "bad"); renderPlano(); return; }
+      pl.titulares[i].ref = ""; pl.banco.push(ref);
+      const jn = jogadorRef(ref); toast(`${jn ? firstLast(jn.p.nome) : "Jogador"} foi para o banco`, "good");
+      return marcarSujo();
+    }
     const alvo = pl.titulares.findIndex((t, k) => k !== i && Math.hypot(t.x - x, (t.y - y) * 1.47) < 7);
     if (alvo >= 0) { const tmp = pl.titulares[alvo].ref; pl.titulares[alvo].ref = pl.titulares[i].ref; pl.titulares[i].ref = tmp; }
     else { pl.titulares[i].x = x; pl.titulares[i].y = y; }
@@ -8259,8 +8375,10 @@ aplicarTema();
 
 /* ---------- "O que há de novo": aparece uma vez em cada aparelho depois de uma atualização ----------
    Texto curto e simples. Quem está usando o app pela primeira vez não vê (já recebe as boas-vindas). */
-const NOV_VERSAO = "2026-12-c";
+const NOV_VERSAO = "2026-12-d";
 const NOVIDADES = [
+  ["🪑", "Banco de reservas novo", "No <b>Plano de jogo</b>, o banco fica separado por setor (goleiros, defesa, meio e ataque) e avisa onde falta reserva. Arraste um titular para o banco, ou um reserva (pelo <b>⠿</b>) para cima de um titular para trocar os dois."],
+  ["✅", "Completo!", "Nas prioridades do Início, quando uma barra chega a 100%, o cartão ganha o selo <b>Completo!</b>"],
   ["⭐", "Prioridades da diretoria", "Em cada aba, toque em <b>⭐ Prioridades</b> e escolha o que acompanhar: uma peça de patrocínio (em 3D, com a barra verde do quanto já foi fechado), os alvos do Radar, as vagas do elenco, as contas e mais. Aparece no topo do <b>Início</b> para toda a diretoria."],
   ["👕", "Camisas em 3D", "Em <b>Patrocínios</b>, cada uniforme aparece em 3D, igual ao de verdade. Gire com o dedo para ver as costas e toque numa cota <b>+ Livre</b> para cadastrar o patrocinador."],
   ["⚽", "Visual novo", "Ícones novos, cores por setor no Plantel (goleiro, defesa, meio e ataque) e o próximo jogo em destaque no Início e em Jogos."],
@@ -8621,7 +8739,8 @@ document.addEventListener("change", async e => {
 /* --- bloco no Início --- */
 const prioBarra = (feito, total, txt) => {
   const pct = total > 0 ? Math.max(0, Math.min(100, Math.round(feito / total * 100))) : 0;
-  return `<div class="pr-meta"><span>${txt}</span><b>${pct}%</b></div><div class="pr-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>`;
+  const ok = total > 0 && feito >= total - 0.004;
+  return `<div class="pr-meta"><span>${txt}</span><b>${pct}%</b></div><div class="pr-bar${ok ? " cheia" : ""}" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>${ok ? `<div class="pr-completo">✅ Completo!</div>` : ""}`;
 };
 const prioLista = (L, M = 6) => L.length ? `<ul class="pr-l">${L.slice(0, M).join("")}${L.length > M ? `<li class="mais">e mais ${L.length - M}</li>` : ""}</ul>` : "";
 function prioCartao(k) {
@@ -8682,8 +8801,11 @@ function prioCartao(k) {
   if (tipo === "plano") {
     const pl = state.planos.find(s => s.id === v); if (!pl) return "";
     const tit = (pl.titulares || []).map(t => { const j = jogadorRef(t.ref); return `<span class="pr-jog ${j ? j.col : "vazio"}" style="left:${num(t.x)}%;top:${num(t.y)}%"><i>${j ? esc(initials(j.p.nome)) : esc(POS_SIGLA[t.pos] || "?")}</i><small>${j ? esc(firstLast(j.p.nome).split(" ")[0]) : ""}</small></span>`; }).join("");
-    const banco = (pl.banco || []).map(jogadorRef).filter(Boolean).map(j => esc(firstLast(j.p.nome)));
-    return card(`📋 ${esc(pl.nome)} <span class="tag neutral">${esc(pl.formacao || "")}</span>`, `<div class="pr-campo">${tit}</div>${banco.length ? `<p class="pr-num">Banco: ${banco.join(", ")}</p>` : ""}`, "plano");
+    const banco = (pl.banco || []).map(jogadorRef).filter(Boolean);
+    const bancoHTML = `<div class="pr-banco"><div class="pr-banco-h">🪑 Banco de reservas <span class="tag neutral">${banco.length}/${MAX_BANCO}</span></div>${banco.length
+      ? `<div class="pr-banco-l">${banco.map(j => { const mh = j.col === "plantel" && machucado(j.p); return `<span class="pr-res ${j.col}${mh ? " mach" : ""}"><i>${esc(initials(j.p.nome))}</i><span><b>${esc(firstLast(j.p.nome))}</b><small>${esc(POS_SIGLA[j.p.posicao] || "?")}${j.col === "radar" ? " · radar" : ""}${mh ? " · 🩹 machucado" : ""}</small></span></span>`; }).join("")}</div>`
+      : `<p class="hint">Nenhum reserva ainda. Escolha no Plano de jogo.</p>`}</div>`;
+    return card(`📋 ${esc(pl.nome)} <span class="tag neutral">${esc(pl.formacao || "")}</span>`, `<div class="pr-campo">${tit}</div>${bancoHTML}`, "plano");
   }
   return "";
 }
@@ -8697,6 +8819,7 @@ function prioridadesHTML() {
 /* ---------- Partida: roda por último, depois de todos os arquivos carregados ---------- */
 state.tab = fromHash();
 ligarArraste();
+ligarArrasteBanco();
 renderAll();
 connect();
 </script>
