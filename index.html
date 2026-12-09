@@ -1415,6 +1415,54 @@ html.escuro .cam3d{background:radial-gradient(420px 220px at 50% 35%,#26304E 0%,
 .cz.grade .cz-p{font-size:8.5px;padding:1px;border-radius:4px}
 .cam-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
 .cam-dica{font-size:13px;color:var(--muted)}
+/* ---------- Prioridades da diretoria (42-prioridades.js) ---------- */
+.prio-btn{font-weight:700}
+.prio-btn b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 6px;margin-left:4px;border-radius:999px;background:#E0A92E;color:#1B1606;font-size:12px}
+.prio-btn.on{color:#8A5E08}
+.prio-lista{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.prio-lista label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;background:var(--white)}
+.prio-lista label.on{border-color:#E0A92E;background:#FFF8E6}
+.prio-lista input{width:20px;height:20px;margin-top:2px;accent-color:#C8901C;flex:none}
+.prio-lista b{display:block;font-size:15px}
+.prio-lista small{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+
+.prio-vazio{display:flex;gap:12px;align-items:center;padding:12px 16px;margin:0 0 16px;border:1.5px dashed var(--line);border-radius:14px;color:var(--muted);font-size:14px}
+.prio-vazio span{font-size:22px}
+.prio-vazio p{margin:0}
+.prio-painel{margin-bottom:16px;border-top:3px solid #E0A92E}
+.pr-grid{display:grid;align-items:start;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:10px}
+.pr-card{display:flex;flex-direction:column;gap:8px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--white);min-width:0}
+.pr-h{display:flex;align-items:flex-start;gap:8px}
+.pr-h b{flex:1;font-size:15.5px;line-height:1.3}
+.pr-x{border:0;background:transparent;color:var(--muted);font-size:15px;width:32px;height:32px;border-radius:8px;cursor:pointer;flex:none}
+.pr-x:hover{background:var(--ice);color:var(--ink)}
+.pr-num{margin:0;font-size:14px;color:var(--muted)}
+.pr-num b{color:var(--ink)}
+.pr-grande{font-size:26px;font-weight:800;font-family:"Barlow Condensed",Barlow,sans-serif}
+.pr-cotas{display:flex;flex-wrap:wrap;gap:6px}
+.pr-meta{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:13.5px;color:var(--muted)}
+.pr-meta b{color:var(--good);font-size:15px}
+.pr-meta span b{color:var(--ink);font-size:inherit}
+.pr-bar{height:12px;border-radius:999px;background:var(--good-soft);overflow:hidden}
+.pr-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#1D8657,#33B074);transition:width .6s ease}
+.pr-l{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:14px}
+.pr-l li{line-height:1.45;min-width:0;overflow-wrap:anywhere}
+.pr-l li span{color:var(--muted)}
+.pr-l li.mais{color:var(--muted);font-size:13px}
+.pr-l .sig{width:30px;height:22px;margin-right:4px;vertical-align:middle;border-radius:7px;background:var(--navy);color:#fff;display:inline-grid;place-items:center;font-size:11px;font-weight:800;flex:none}
+.pr-ir{align-self:flex-start;margin-top:auto}
+.pr-pat .cam3d{margin:0;padding:12px 6px 8px}
+.pr-pat .cam-palco{width:min(260px,74vw)}
+.pr-card .poster{margin:0}
+.pr-campo{position:relative;aspect-ratio:3/4;max-height:300px;border-radius:12px;background:repeating-linear-gradient(0deg,#2E8A4E 0 10%,#2A8048 10% 20%);border:2px solid #fff3;overflow:hidden}
+.pr-jog{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:1px}
+.pr-jog i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:10.5px;font-weight:800;border:2px solid #fff}
+.pr-jog.radar i{background:#E0A92E;color:#1B1606}
+.pr-jog.vazio i{background:#ffffff55;border-style:dashed}
+.pr-jog small{font-size:10px;color:#fff;font-weight:700;text-shadow:0 1px 2px #0008;white-space:nowrap}
+@media (max-width:720px){.pr-grid{grid-template-columns:1fr}}
+html.escuro .prio-lista label.on{background:#3A2F12;border-color:#B98A24}
+@media (max-width:720px){.tab-intro.curta{flex-wrap:wrap}.tab-intro.curta .intro-acts{flex:1 1 auto;min-width:0}}
 /* ===== Extras (sessão 2): cadastro rápido, pagar vários, ficha, aniversário, história, outro diretor no jogo ===== */
 /* Cadastro rápido: só o essencial até tocar em "Mais detalhes" */
 #player-form.rapido .so-detalhe{display:none!important}
@@ -1598,6 +1646,8 @@ html.escuro .banner.bad{border-color:#6B2E26}
 :where(html.escuro) .cz-p.on{color:var(--txt)}
 :where(html.escuro) .cz-p.on.ren{color:#F0C77A}
 :where(html.escuro) .cz.sobre-claro .cz-p.livre{color:var(--txt)}
+:where(html.escuro) .prio-lista label{background-color:var(--sup)}
+:where(html.escuro) .pr-card{background-color:var(--sup)}
 :where(html.escuro) .pv-box{background-color:var(--sup)}
 :where(html.escuro) [aria-checked="true"] > .pv-box::after{border-color:var(--sup)}
 :where(html.escuro) .bv-aviso{background-color:var(--sup)}
@@ -1947,7 +1997,7 @@ const state = {
   tab: "inicio",
   radar: [], plantel: [], jogos: [], caixa: [], acoes: [], equipe: [], log: [], patrocinios: [], planos: [], prospeccao: [],
   plano: null, planoSujo: false,   // escalação em montagem no Plano de jogo (só vai para o banco ao tocar em Salvar)
-  ligaCfg: {}, finCfg: {}, patCfg: {}, finSec: "geral", sim: { add: [] }, fSort: { key: "custo", dir: -1 },
+  ligaCfg: {}, finCfg: {}, patCfg: {}, prioCfg: {}, finSec: "geral", sim: { add: [] }, fSort: { key: "custo", dir: -1 },
   usuario: (() => { try { return localStorage.getItem("amdc_usuario") || ""; } catch { return ""; } })(),
   config: { ...CONFIG_PADRAO, ideal: { ...IDEAL_PADRAO } },
   compare: [],               // [{ col: "radar" | "plantel", id }]
@@ -2177,7 +2227,7 @@ async function opsDoc(col, id, ops, base) {
   delete novo.id;
   if (col === "config") {
     if (db) return attempt(() => db.doc(`config/${id}`).set(novo));
-    const chave = { financeiro: "finCfg", liga: "ligaCfg", patrocinio: "patCfg" }[id]; if (chave) state[chave] = novo;
+    const chave = { financeiro: "finCfg", liga: "ligaCfg", patrocinio: "patCfg", prioridades: "prioCfg" }[id]; if (chave) state[chave] = novo;
     renderAll(); return true;
   }
   const patch = {}; new Set(ops.map(o => o.c[0])).forEach(k => { patch[k] = novo[k] === undefined ? null : novo[k]; });
@@ -2271,6 +2321,7 @@ async function connect() {
   db.doc("config/liga").onSnapshot(s => { state.ligaCfg = s.exists ? s.data() : {}; renderAll(); }, () => {});
   db.doc("config/financeiro").onSnapshot(s => { state.finCfg = s.exists ? s.data() : {}; renderAll(); }, () => {});
   db.doc("config/patrocinio").onSnapshot(s => { state.patCfg = s.exists ? s.data() : {}; renderAll(); }, () => {});
+  db.doc("config/prioridades").onSnapshot(s => { state.prioCfg = s.exists ? s.data() : {}; renderAll(); }, () => {});
   COLECOES_EXTRA.forEach(col => db.collection(col).onSnapshot(snap => {
     state[col] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     state.loaded[col] = true; renderAll();
@@ -2347,6 +2398,7 @@ function renderAll() {
   renderCmpBar();
   pedirNome();
   posRender();
+  if (typeof prioBotoes === "function") prioBotoes();
 }
 function pedirNome() {
   if (state.usuario || state.whoAsked || !state.loaded.equipe || state.mode === "error" || state.mode === "loading") return;
@@ -3852,6 +3904,7 @@ async function connectGoogle() {
   db.doc("config/liga").onSnapshot(s => { state.ligaCfg = s.exists ? s.data() : {}; renderAll(); });
   db.doc("config/financeiro").onSnapshot(s => { state.finCfg = s.exists ? s.data() : {}; renderAll(); });
   db.doc("config/patrocinio").onSnapshot(s => { state.patCfg = s.exists ? s.data() : {}; renderAll(); });
+  db.doc("config/prioridades").onSnapshot(s => { state.prioCfg = s.exists ? s.data() : {}; renderAll(); });
   ["radar", "plantel", ...COLECOES_EXTRA].forEach(col => db.collection(col).onSnapshot(snap => {
     state[col] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     renderAll();
@@ -4840,6 +4893,7 @@ function renderInicio() {
     <div class="hello"><div><h2>${saud}${state.usuario ? `, ${esc(state.usuario)}` : ""}!</h2><p>${new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" })} · o que precisa da sua atenção hoje</p></div>
       <div class="intro-acts"><button class="help-link sum" data-act="summary-tab" data-tab="inicio" title="Resumo do painel do dia, pronto para o WhatsApp"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Z"/></svg> Resumo desta aba</button><button class="help-link" data-act="help" data-topic="inicio">? Como funciona</button></div></div>
     ${typeof aniversariosHTML === "function" ? aniversariosHTML() : ""}
+    ${typeof prioridadesHTML === "function" ? prioridadesHTML() : ""}
     <div class="home-grid">
       <div class="home-col home-col-jogo">
         <div class="next-game" id="home-jogo">${contagem}
@@ -6456,7 +6510,7 @@ async function abrirTemporada(ano) {
   ["radar", "plantel", ...COLECOES_EXTRA].forEach(col => { const o = d[col] || {}; state[col] = Object.keys(o).sort().map(id => ({ id, ...o[id] })); });
   const cfg = d.config || {};
   state.config = normConfig(Object.assign({}, cfg.geral, { temporada: String(ano) }));
-  state.ligaCfg = cfg.liga || {}; state.finCfg = cfg.financeiro || {}; state.patCfg = cfg.patrocinio || {}; state.sigilo = {};
+  state.ligaCfg = cfg.liga || {}; state.finCfg = cfg.financeiro || {}; state.patCfg = cfg.patrocinio || {}; state.prioCfg = cfg.prioridades || {}; state.sigilo = {};
   state.jogoOpen = null; state.acaoOpen = null; state.compare = []; state.cmpOpen = false;
   closeModal(); renderAll(); window.scrollTo(0, 0);
   toast("Temporada " + ano + " aberta só para consulta", "good");
@@ -8205,8 +8259,9 @@ aplicarTema();
 
 /* ---------- "O que há de novo": aparece uma vez em cada aparelho depois de uma atualização ----------
    Texto curto e simples. Quem está usando o app pela primeira vez não vê (já recebe as boas-vindas). */
-const NOV_VERSAO = "2026-12-b";
+const NOV_VERSAO = "2026-12-c";
 const NOVIDADES = [
+  ["⭐", "Prioridades da diretoria", "Em cada aba, toque em <b>⭐ Prioridades</b> e escolha o que acompanhar: uma peça de patrocínio (em 3D, com a barra verde do quanto já foi fechado), os alvos do Radar, as vagas do elenco, as contas e mais. Aparece no topo do <b>Início</b> para toda a diretoria."],
   ["👕", "Camisas em 3D", "Em <b>Patrocínios</b>, cada uniforme aparece em 3D, igual ao de verdade. Gire com o dedo para ver as costas e toque numa cota <b>+ Livre</b> para cadastrar o patrocinador."],
   ["⚽", "Visual novo", "Ícones novos, cores por setor no Plantel (goleiro, defesa, meio e ataque) e o próximo jogo em destaque no Início e em Jogos."],
   ["📱", "Abas embaixo", "No celular, as abas agora ficam embaixo da tela, como no WhatsApp. O que não coube está no <b>☰ Mais</b>."],
@@ -8462,10 +8517,8 @@ function camisa3D(a) {
 function girarCamisa(area, para) {
   const atual = CAM_ROT[area] || 0;
   CAM_ROT[area] = para == null ? (atual % 360 ? 0 : 180) : para;
-  const g = document.querySelector(`.cam3d[data-area="${area}"] .cam-gira`);
-  if (g) { g.style.transition = ""; g.style.transform = `rotateY(${CAM_ROT[area]}deg)`; }
-  const b = document.querySelector(`.cam3d[data-area="${area}"] [data-act=cam-girar]`);
-  if (b) b.textContent = "↻ " + (CAM_ROT[area] % 360 ? "Ver a frente" : "Ver as costas");
+  document.querySelectorAll(`.cam3d[data-area="${area}"] .cam-gira`).forEach(g => { g.style.transition = ""; g.style.transform = `rotateY(${CAM_ROT[area]}deg)`; });
+  document.querySelectorAll(`.cam3d[data-area="${area}"] [data-act=cam-girar]`).forEach(b => { b.textContent = "↻ " + (CAM_ROT[area] % 360 ? "Ver a frente" : "Ver as costas"); });
 }
 document.addEventListener("click", e => { const b = e.target.closest("[data-act=cam-girar]"); if (b) girarCamisa(b.dataset.area); });
 // arrastar para girar (dedo ou mouse); um toque sem arrastar continua sendo um toque no espaço
@@ -8497,6 +8550,149 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-act=
   });
   document.addEventListener("pointercancel", () => { if (ar) { ar.g.style.transition = ""; girarCamisa(ar.area, ar.base); ar = null; } });
 })();
+
+/* ---------- Prioridades da diretoria ----------
+   Em cada aba, o botão "⭐ Prioridades" escolhe o que acompanhar de perto. O que for marcado aparece no topo do Início.
+   Vale para a diretoria toda: fica em config/prioridades.itens = { chave: { em, por } }.
+   Chaves: pat:<peça> · pat:meta · plantel:vagas · radar:<prioridade do Radar> · jogos:proximo · fin:pagar · fin:receber · fin:saldo · liga:docs · plano:<id> */
+function prioOpcoes(tab) {
+  if (tab === "patrocinios") return [...PECAS_PAT.map(a => ({ k: "pat:" + a.v, l: `${a.ic} ${a.l}`, d: `${temCamisa(a.v) ? "a peça em 3D, as cotas vendidas e livres" : "as cotas vendidas e livres"} e a barra verde do quanto já foi fechado (R$)` })),
+    { k: "pat:meta", l: "🎯 Meta geral de patrocínio", d: "a barra de tudo o que já foi fechado, somando as peças" }];
+  if (tab === "plantel") return [{ k: "plantel:vagas", l: "🧩 Vagas que faltam", d: "quantos atletas já temos e as posições que ainda faltam" }];
+  if (tab === "radar") return PRIORIDADES.map(p => ({ k: "radar:" + p.v, l: p.l, d: `os atletas do Radar marcados como "${p.l.replace("★ ", "")}"` }));
+  if (tab === "jogos") return [{ k: "jogos:proximo", l: "📅 Próximo jogo", d: "quem confirmou presença e a folha que falta pagar" }];
+  if (tab === "financeiro") return [{ k: "fin:pagar", l: "💸 Contas a pagar", d: "folhas de jogo, luvas e contas em aberto" },
+    { k: "fin:receber", l: "🤝 Falta receber dos patrocinadores", d: "quanto já entrou e quem ainda deve" },
+    { k: "fin:saldo", l: "🏦 Saldo do caixa", d: "o saldo de hoje e o previsto até o fim da temporada" }];
+  if (tab === "liga") return [{ k: "liga:docs", l: "📄 Documentação dos atletas", d: "quantos estão aptos a jogar e o que falta entregar" }];
+  if (tab === "plano") return [...state.planos].sort((x, y) => String(x.nome).localeCompare(y.nome, "pt-BR")).map(s => ({ k: "plano:" + s.id, l: `📋 ${s.nome}`, d: `escalação ${s.formacao || ""} no Início` }));
+  return [];
+}
+const prioItens = () => ((state.prioCfg || {}).itens) || {};
+const prioMarcada = k => !!prioItens()[k];
+const prioDaAba = tab => prioOpcoes(tab).filter(o => prioMarcada(o.k)).length;
+const PRIO_ABA = { pat: "patrocinios", plantel: "plantel", radar: "radar", jogos: "jogos", fin: "financeiro", liga: "liga", plano: "plano" };
+
+/* --- botão em cada aba e janela de escolha --- */
+function prioBotoes() {
+  document.querySelectorAll(".intro-acts").forEach(box => {
+    const tab = (box.querySelector("[data-act=summary-tab]") || {}).dataset?.tab;
+    if (!tab || tab === "inicio") return;
+    let b = box.querySelector("[data-act=prio-abrir]");
+    if (!b) { box.insertAdjacentHTML("afterbegin", `<button type="button" class="help-link prio-btn" data-act="prio-abrir" data-tab="${tab}" title="Escolher o que desta aba aparece no Início"></button>`); b = box.querySelector("[data-act=prio-abrir]"); }
+    const n = prioDaAba(tab);
+    b.classList.toggle("on", n > 0);
+    b.innerHTML = `⭐ Prioridades${n ? ` <b>${n}</b>` : ""}`;
+  });
+}
+function abrirPrioridades(tab) {
+  const ops = prioOpcoes(tab), nomeAba = (document.querySelector(`#tab-${tab}`) || {}).firstChild?.textContent?.trim() || "";
+  const ro = state.readOnly;
+  openModal(`<div class="modal prio-modal" id="prio-modal">
+    <div class="modal-head"><div><h3>⭐ Prioridades · ${esc(nomeAba)}</h3><p>O que você marcar aparece no topo do <b>Início</b>, para toda a diretoria.</p></div><button type="button" class="x" data-act="close" aria-label="Fechar">✕</button></div>
+    <div class="modal-body">${ops.length ? `<ul class="prio-lista">${ops.map(o => `<li><label class="${prioMarcada(o.k) ? "on" : ""}"><input type="checkbox" data-act="prio-tog" data-k="${esc(o.k)}" ${prioMarcada(o.k) ? "checked" : ""} ${ro ? "disabled" : ""}><span><b>${esc(o.l)}</b><small>${esc(o.d)}</small></span></label></li>`).join("")}</ul>`
+      : `<p class="hint">${tab === "plano" ? "Salve um plano de jogo primeiro. Depois ele aparece aqui para ir para o Início." : "Nada para escolher nesta aba ainda."}</p>`}
+      ${ro ? `<p class="hint">Só quem pode editar muda as prioridades.</p>` : ""}</div>
+    <div class="modal-foot"><button class="btn" data-act="prio-inicio">Ver no Início</button><span class="spacer"></span><button class="btn primary" data-act="close">Pronto</button></div></div>`);
+}
+async function marcarPrioridade(k, on) {
+  if (state.readOnly) { toast("Só quem pode editar muda as prioridades.", "bad"); return false; }
+  const op = on ? { c: ["itens", k], v: { em: new Date().toISOString(), por: state.usuario || "" } } : { c: ["itens", k], del: true };
+  const ok = await opsDoc("config", "prioridades", [op], state.prioCfg);
+  if (ok) {
+    const o = Object.values(PRIO_ABA).flatMap(prioOpcoes).find(x => x.k === k);
+    const nome = o ? o.l.replace(/^\S+\s/, "") : k;
+    toast(on ? `${nome} vai aparecer no Início` : `${nome} saiu do Início`, "good");
+    registrar(`${on ? "marcou" : "tirou"} "${nome}" ${on ? "como prioridade" : "das prioridades"}`);
+  }
+  return ok;
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act=prio-abrir]"); if (b) { abrirPrioridades(b.dataset.tab); return; }
+  const x = e.target.closest("[data-act=prio-tirar]"); if (x) { marcarPrioridade(x.dataset.k, false); return; }
+  if (e.target.closest("[data-act=prio-inicio]")) { closeModal(); const t = document.querySelector("#tab-inicio"); if (t) t.click(); }
+});
+document.addEventListener("change", async e => {
+  const c = e.target.closest("[data-act=prio-tog]"); if (!c) return;
+  const lb = c.closest("label"); if (lb) lb.classList.toggle("on", c.checked);
+  if (!await marcarPrioridade(c.dataset.k, c.checked)) { c.checked = !c.checked; if (lb) lb.classList.toggle("on", c.checked); }
+});
+
+/* --- bloco no Início --- */
+const prioBarra = (feito, total, txt) => {
+  const pct = total > 0 ? Math.max(0, Math.min(100, Math.round(feito / total * 100))) : 0;
+  return `<div class="pr-meta"><span>${txt}</span><b>${pct}%</b></div><div class="pr-bar" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>`;
+};
+const prioLista = (L, M = 6) => L.length ? `<ul class="pr-l">${L.slice(0, M).join("")}${L.length > M ? `<li class="mais">e mais ${L.length - M}</li>` : ""}</ul>` : "";
+function prioCartao(k) {
+  const [tipo, ...resto] = k.split(":"), v = resto.join(":");
+  const card = (tit, corpo, aba, cls = "") => `<div class="pr-card${cls ? " " + cls : ""}" data-k="${esc(k)}"><div class="pr-h"><b>${tit}</b><button type="button" class="pr-x edit-only" data-act="prio-tirar" data-k="${esc(k)}" title="Tirar do Início" aria-label="Tirar das prioridades">✕</button></div>${corpo}<button class="linkbtn pr-ir" data-act="tab" data-tab="${aba}">Abrir ${esc(((document.querySelector(`#tab-${aba}`) || {}).firstChild?.textContent || "").trim())} →</button></div>`;
+  if (tipo === "pat" && v === "meta") {
+    const r = resumoPatrocinios();
+    return card("🎯 Meta de patrocínio", `<p class="pr-num"><b>${money(r.combinado)}</b> fechados de ${money(r.meta)}</p>${prioBarra(r.combinado, r.meta, `${r.vendidas} de ${r.total} cotas vendidas · ${r.livres} livre${r.livres === 1 ? "" : "s"}`)}`, "patrocinios");
+  }
+  if (tipo === "pat") {
+    const a = PECAS_PAT.find(x => x.v === v); if (!a) return "";
+    const s = statsPeca(v), total = s.contr + s.pot;
+    // ids próprios para os desenhos do Início (a aba Patrocínios tem os mesmos desenhos, escondidos)
+    const cam = typeof camisa3D === "function" ? camisa3D(a).replace(/cg-/g, "cgi-") : "";
+    const semDesenho = !temCamisa(v) ? prioLista(state.patrocinios.filter(c => c.area === v && !c.renovar).map(c => `<li>✓ ${esc(c.nome)} <span>· ${money(num(c.valor))}</span></li>`), 8) : "";
+    return card(`${a.ic} ${esc(a.l)}`, `${cam}<div class="pr-cotas"><span class="tag good">✓ ${s.vend} vendida${s.vend === 1 ? "" : "s"}</span><span class="tag ${s.livres ? "warn" : "neutral"}">${s.livres} livre${s.livres === 1 ? "" : "s"}</span>${s.fechada ? `<span class="tag neutral">peça fechada</span>` : ""}</div>${semDesenho}
+      ${prioBarra(s.contr, total, `<b>${money(s.contr)}</b> de ${money(total)} fechados`)}`, "patrocinios", "pr-pat");
+  }
+  if (tipo === "plantel") {
+    const m = montagemElenco(), faltam = TOTAL_VAGAS - m.n;
+    return card("🧩 Vagas do elenco", `<p class="pr-num"><b>${m.n}</b> de ${TOTAL_VAGAS} atletas${faltam > 0 ? ` · faltam ${faltam}` : " · completo 🎉"}</p>${prioBarra(m.n, TOTAL_VAGAS, `Sertãozinho ${m.sz}/${VAGAS.sertaozinho} · De fora ${m.fo}/${VAGAS.fora}`)}
+      ${prioLista(m.falta.map(f => `<li><span class="sig av-${setorPos(f.pos)}">${POS_SIGLA[f.pos]}</span> ${esc(f.pos)} <span>· falta${f.falta === 1 ? "" : "m"} ${f.falta}${f.radar ? ` · ${f.radar} no radar` : ""}</span></li>`))}`, "plantel");
+  }
+  if (tipo === "radar") {
+    if (!PRIO_LABEL[v]) return "";
+    const L = state.radar.filter(p => p.prioridade === v && p.status !== "recusou").sort((a, b) => String(a.nome).localeCompare(b.nome, "pt-BR"));
+    return card(`🎯 Radar · ${esc(PRIO_LABEL[v])} <span class="tag neutral">${L.length}</span>`, L.length
+      ? prioLista(L.map(p => `<li><span class="sig av-${setorPos(p.posicao)}">${esc(POS_SIGLA[p.posicao] || "?")}</span> ${esc(firstLast(p.nome))} <span>· ${esc(STATUS_LABEL[p.status] || "Observando")}${semContato(p) != null ? ` · sem contato há ${semContato(p)} dias` : ""}</span></li>`), 8)
+      : `<p class="hint">Nenhum atleta do Radar marcado como ${esc(PRIO_LABEL[v])}.</p>`, "radar");
+  }
+  if (tipo === "jogos") {
+    const rj = resumoJogos(), px = rj.proximo;
+    let corpo = px ? `${posterJogo(px)}<p class="pr-num">${esc(rotuloJogo(px))} · ${px.data ? esc(dataFalada(px.data, true)) : "data a definir"}${px.hora ? ` · ${esc(px.hora)}` : ""}</p>` : `<p class="hint">Sem jogo marcado.</p>`;
+    if (px && state.plantel.length) { const c = confJogo(px); corpo += `<div class="pr-cotas"><span class="tag good">✅ ${c.vao.length} vão</span><span class="tag bad">❌ ${c.nao.length} não vão</span><span class="tag neutral">⏳ ${c.sem.length} sem resposta</span></div>`; }
+    corpo += `<p class="pr-num">${rj.pendente > 0.004 ? `Folha a pagar: <b>${money(rj.pendente)}</b>` : "✓ Nenhuma folha a pagar"}</p>`;
+    return card("📅 Próximo jogo", corpo, "jogos");
+  }
+  if (tipo === "fin" && v === "pagar") {
+    const rc = resumoCaixa();
+    const L = [...rc.folhas.map(x => `<li>${esc(nomeJogoCurto(x.j))} <span>· folha ${money(x.f.pendente)}</span></li>`), ...rc.luvasFalta.map(x => `<li>${esc(firstLast(x.p.nome))} <span>· luvas ${money(x.falta)}</span></li>`), ...rc.contas.map(l => `<li>${esc(l.descricao || l.categoria || "Conta")} <span>· ${money(num(l.valor))}${l.data ? ` · ${esc(dataBR(l.data).slice(0, 5))}` : ""}</span></li>`)];
+    return card("💸 Contas a pagar", `<p class="pr-num"><b>${money(rc.aPagar)}</b> a pagar</p>${L.length ? prioLista(L) : `<p class="hint">✓ Nada a pagar agora.</p>`}`, "financeiro");
+  }
+  if (tipo === "fin" && v === "receber") {
+    const r = resumoPatrocinios();
+    const dev = state.patrocinios.filter(c => contaNaMeta(c) && num(c.valor) - recebidoPat(c.id) > 0.004).sort((a, b) => (num(b.valor) - recebidoPat(b.id)) - (num(a.valor) - recebidoPat(a.id)));
+    return card("🤝 Falta receber", `<p class="pr-num"><b>${money(r.recebido)}</b> recebidos de ${money(r.combinado)} combinados</p>${prioBarra(r.recebido, r.combinado, `falta receber ${money(r.falta)}`)}
+      ${prioLista(dev.map(c => `<li>${esc(c.nome)} <span>· falta ${money(num(c.valor) - recebidoPat(c.id))}</span></li>`))}`, "financeiro");
+  }
+  if (tipo === "fin" && v === "saldo") {
+    const rc = resumoCaixa(); let prev = null; try { prev = saldoPrevisto(); } catch {}
+    return card("🏦 Saldo do caixa", `<p class="pr-num pr-grande" style="color:${rc.saldo >= 0 ? "var(--good)" : "var(--bad)"}">${money(rc.saldo)}</p><p class="pr-num">${money(rc.entradas)} entraram · ${money(rc.saidas)} saíram</p>${prev ? `<p class="pr-num">Previsto até o fim: <b style="color:${prev.saldo >= 0 ? "var(--good)" : "var(--bad)"}">${money(prev.saldo)}</b></p>` : ""}`, "financeiro");
+  }
+  if (tipo === "liga") {
+    const rl = resumoLiga(), n = state.plantel.length;
+    return card("📄 Documentação da Liga", `<p class="pr-num"><b>${rl.aptos.length}</b> de ${n} atletas aptos a jogar</p>${prioBarra(rl.aptos.length, n, `${rl.naoAptos.length} não apto${rl.naoAptos.length === 1 ? "" : "s"}${rl.fichaComissao ? "" : " · ficha da comissão não entregue"}`)}
+      ${prioLista(rl.naoAptos.map(p => `<li>${esc(firstLast(p.nome))} <span>· falta ${esc(juntarE(faltaLiga(p)))}</span></li>`))}`, "liga");
+  }
+  if (tipo === "plano") {
+    const pl = state.planos.find(s => s.id === v); if (!pl) return "";
+    const tit = (pl.titulares || []).map(t => { const j = jogadorRef(t.ref); return `<span class="pr-jog ${j ? j.col : "vazio"}" style="left:${num(t.x)}%;top:${num(t.y)}%"><i>${j ? esc(initials(j.p.nome)) : esc(POS_SIGLA[t.pos] || "?")}</i><small>${j ? esc(firstLast(j.p.nome).split(" ")[0]) : ""}</small></span>`; }).join("");
+    const banco = (pl.banco || []).map(jogadorRef).filter(Boolean).map(j => esc(firstLast(j.p.nome)));
+    return card(`📋 ${esc(pl.nome)} <span class="tag neutral">${esc(pl.formacao || "")}</span>`, `<div class="pr-campo">${tit}</div>${banco.length ? `<p class="pr-num">Banco: ${banco.join(", ")}</p>` : ""}`, "plano");
+  }
+  return "";
+}
+function prioridadesHTML() {
+  const ks = Object.entries(prioItens()).sort((a, b) => String(a[1] && a[1].em).localeCompare(String(b[1] && b[1].em))).map(([k]) => k);
+  const cards = ks.map(prioCartao).filter(Boolean);
+  if (!cards.length) return `<div class="prio-vazio" id="home-prio"><span>⭐</span><p><b>Prioridades da diretoria</b><br>Em cada aba, toque em <b>⭐ Prioridades</b> e escolha o que acompanhar. Aparece aqui no Início.</p></div>`;
+  return `<div class="panel prio-painel" id="home-prio"><h3>⭐ Prioridades da diretoria <span class="tag neutral">${cards.length}</span></h3><div class="pr-grid">${cards.join("")}</div></div>`;
+}
 
 /* ---------- Partida: roda por último, depois de todos os arquivos carregados ---------- */
 state.tab = fromHash();
