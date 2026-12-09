@@ -8307,14 +8307,15 @@ aplicarTema();
    Cada peça aparece desenhada igual à arte do clube (frente e costas) e gira: botão "Ver as costas" ou arrastar com o dedo.
    Cada espaço de patrocínio fica no lugar dele: vendido mostra o nome da empresa; livre mostra "＋ Livre".
    Tocar no espaço faz o mesmo que tocar no cartão (abre o patrocinador ou cadastra um novo).
-   Modelos copiados das artes "Sua marca no nosso time" (08/12/2026). Comissão técnica: cores provisórias (falta a arte). */
+   Modelos copiados das artes "Sua marca no nosso time" (08/12/2026). */
 const AZ = "#1E46C8", MAR = "#16215A", OURO = "#D9A93A", BR = "#FFFFFF";
 const CAM_MODELO = {
   // listras verticais azul e branco, mangas azuis, gola V marinho com filete dourado, calção azul com faixa branca e dourada
   uniforme1: { tipo: "camisa", base: BR, listras: AZ, manga: AZ, punho: BR, gola: MAR, filete: OURO, escudo: [146, 38], calcao: AZ, calcaoFaixa: BR, escudoCalcao: [150, 246], numero: MAR, painelNumero: BR, bandeira: true },
   // branca, mangas raglan e laterais azuis com filete dourado, número 10 no peito, calção branco com faixa azul
   uniforme2: { tipo: "camisa", base: BR, raglan: AZ, laterais: AZ, filete: OURO, gola: AZ, numeroPeito: [80, 60], escudo: [150, 40], calcao: BR, calcaoFaixa: AZ, escudoCalcao: [64, 246], numero: AZ, bandeira: true },
-  comissao: { tipo: "camisa", base: "#2E46B8", manga: "#2E46B8", punho: BR, gola: BR, escudo: [146, 38], calcao: MAR, calcaoFaixa: BR, provisorio: true },
+  // preta, mangas raglan e laterais azuis com filete branco, "COMISSÃO TÉCNICA" nas costas com 20 cotas, calção preto com faixa azul
+  comissao: { tipo: "camisa", base: "#15161C", raglan: AZ, laterais: AZ, filete: BR, punho: AZ, gola: "#15161C", escudo: [150, 40], calcao: "#15161C", calcaoFaixa: AZ, escudoCalcao: [64, 246], textoCostas: "COMISSÃO TÉCNICA", textoY: 50, textoTam: 15, textoCor: BR },
   // polo creme, gola e ombros marinho com filete dourado, "DIRETORIA" nas costas, bermuda marinho
   diretoria: { tipo: "polo", base: "#F2ECDF", ombro: MAR, filete: OURO, punho: MAR, gola: MAR, escudo: [146, 40], textoCostas: "DIRETORIA", calcao: MAR, bermuda: true },
   // polo marinho com botões e escudo dourados, grade nas costas, bermuda marinho com cordão
@@ -8338,6 +8339,7 @@ const CAM_ZONAS_AREA = {
   uniforme2: { "peito": ["frente", [[74, 74, 92, 60]]], "calcao": ["frente", [[134, 234, 46, 30]]] },
   chegada: { "peito": ["frente", [[72, 78, 96, 60]]] },
   diretoria: { "peito": ["frente", [[70, 88, 100, 28]]] },
+  comissao: { "peito": ["frente", [[70, 72, 100, 64]]], "calcao": ["frente", [[134, 234, 46, 30]]], "costas": ["costas", [[62, 60, 116, 128]]] },
   mochila: { "frente": ["frente", [[76, 186, 88, 30]]] },
 };
 const zonaDe = (area, espId) => (CAM_ZONAS_AREA[area] || {})[espId] || CAM_ZONAS[espId];
@@ -8398,7 +8400,7 @@ function camisaSVG(area, lado) {
   if (frente && m.numeroPeito) partes.push(numeroSVG(m.numeroPeito[0], m.numeroPeito[1], 24, m.numero));
   if (!frente && m.bandeira) partes.push(bandeiraBR(111, 24));
   if (!frente && m.numero && !m.textoCostas) partes.push(numeroSVG(120, 140, 78, m.numero, m.painelNumero ? m.painelNumero : null));
-  if (!frente && m.textoCostas) partes.push(`<text x="120" y="76" text-anchor="middle" font-family="Barlow Condensed,Barlow,sans-serif" font-weight="800" font-size="22" letter-spacing="1" fill="${m.ombro || MAR}">${m.textoCostas}</text>`);
+  if (!frente && m.textoCostas) partes.push(`<text x="120" y="${m.textoY || 76}" text-anchor="middle" font-family="Barlow Condensed,Barlow,sans-serif" font-weight="800" font-size="${m.textoTam || 22}" letter-spacing="1" fill="${m.textoCor || m.ombro || MAR}">${m.textoCostas}</text>`);
   return `<svg viewBox="0 0 240 300" class="cam-svg" aria-hidden="true" focusable="false"><defs>${sombra3D(id)}<clipPath id="${id}-clip"><path d="${corpo}"/></clipPath></defs>
     <ellipse cx="120" cy="296" rx="92" ry="5" fill="#0E1638" opacity=".2"/>
     ${calcaoSVG(m, id, lado)}
