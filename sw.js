@@ -1,6 +1,6 @@
 // App do AMDC: guarda a tela no celular para abrir rápido e mesmo com sinal ruim.
 // Os DADOS não ficam aqui: vêm sempre do Google (com a senha). Só arquivos deste site são guardados.
-const CACHE = "amdc-b9b25dcc05";
+const CACHE = "amdc-adb97bff81";
 const ARQUIVOS = ["./", "./index.html", "./confirmar.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {

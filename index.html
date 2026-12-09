@@ -1404,15 +1404,18 @@ html.escuro .cam3d{background:radial-gradient(420px 220px at 50% 35%,#26304E 0%,
 .cam-zonas{position:absolute;inset:0}
 .cam-lado{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);opacity:.8}
 .cz{position:absolute;display:grid;gap:3px}
-.cz-p{min-width:0;border-radius:6px;font:800 10.5px/1.1 Barlow,sans-serif;padding:2px 3px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;cursor:pointer;
-  word-break:break-word;box-shadow:0 2px 6px rgba(0,0,0,.22)}
+.cz-p{min-width:0;border-radius:6px;font:700 12.5px/1.02 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.2px;padding:2px 4px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;cursor:pointer;
+  word-break:normal;overflow-wrap:normal;hyphens:none;box-shadow:0 2px 6px rgba(0,0,0,.22)}
+.cz-p>span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;text-wrap:balance}
+.cz-p.apertada>span{overflow-wrap:anywhere}
+
 .cz-p.on{background:linear-gradient(180deg,#FFFFFF,#E7EBF9);color:var(--navy);border:1px solid rgba(19,28,71,.25)}
 .cz-p.on.ren{background:linear-gradient(180deg,#FFF6DF,#FCE8B8);color:#6B4508}
 .cz-p.livre{background:rgba(255,255,255,.16);color:#fff;border:1.5px dashed rgba(255,255,255,.85);box-shadow:none;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .cz.sobre-claro .cz-p.livre{background:rgba(31,43,102,.06);color:var(--navy);border-color:rgba(31,43,102,.55);text-shadow:none}
 .cz-p.off{background:rgba(0,0,0,.18);color:rgba(255,255,255,.7);box-shadow:none;cursor:default}
 .cz.grade{gap:2px}
-.cz.grade .cz-p{font-size:8.5px;padding:1px;border-radius:4px}
+.cz.grade .cz-p{font-size:9.5px;padding:1px 2px;border-radius:4px}
 .cam-ctrl{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center}
 .cam-dica{font-size:13px;color:var(--muted)}
 /* ---------- Prioridades da diretoria (42-prioridades.js) ---------- */
@@ -1685,9 +1688,6 @@ html.escuro .banner.bad{border-color:#6B2E26}
 :where(html.escuro) .jogo .rd::before{color:var(--txt)}
 :where(html.escuro) .pt-adv::before{color:var(--txt)}
 :where(html.escuro) .ab-barra i{background-color:var(--sup)}
-:where(html.escuro) .cz-p.on{color:var(--txt)}
-:where(html.escuro) .cz-p.on.ren{color:#F0C77A}
-:where(html.escuro) .cz.sobre-claro .cz-p.livre{color:var(--txt)}
 :where(html.escuro) .prio-lista label{background-color:var(--sup)}
 :where(html.escuro) .pr-card{background-color:var(--sup)}
 :where(html.escuro) .pr-res{background-color:var(--sup)}
@@ -2443,6 +2443,7 @@ function renderAll() {
   pedirNome();
   posRender();
   if (typeof prioBotoes === "function") prioBotoes();
+  if (typeof ajustarPlacas === "function") requestAnimationFrame(ajustarPlacas);
 }
 function pedirNome() {
   if (state.usuario || state.whoAsked || !state.loaded.equipe || state.mode === "error" || state.mode === "loading") return;
@@ -8607,16 +8608,30 @@ function camZonaHTML(area, e, caixa, extra) {
   if (corClara(noCalcao ? m.calcao : (/mangas/.test(id) && (m.manga || m.raglan)) || m.base)) extra = (extra ? extra + " " : "") + "sobre-claro";
   const lista = patsDoEspaco(area, e.id);
   const pl = [];
-  lista.forEach(c => { for (let i = 0; i < nCotas(c); i++) pl.push(`<button type="button" class="cz-p on${c.renovar ? " ren" : ""}" data-act="pat-abrir" data-id="${esc(c.id)}" title="${esc(c.nome)} · ${esc(e.nome)}">${esc(c.nome)}</button>`); });
+  lista.forEach(c => { for (let i = 0; i < nCotas(c); i++) pl.push(`<button type="button" class="cz-p on${c.renovar ? " ren" : ""}" data-act="pat-abrir" data-id="${esc(c.id)}" title="${esc(c.nome)} · ${esc(e.nome)}"><span>${esc(c.nome)}</span></button>`); });
   const sobra = Math.max(0, qtdEsp(e) - cotasOcupadas(area, e.id)), livres = livresVenda(area, e);
   if (F) for (let i = 0; i < sobra; i++) pl.push(`<span class="cz-p off" title="Não vendida (peça fechada)">—</span>`);
-  else for (let i = 0; i < livres; i++) pl.push(`<button type="button" class="cz-p livre" data-act="pat-novo" data-area="${area}" data-espaco="${esc(e.id)}" title="${esc(e.nome)} · livre · tabela ${esc(money(num(e.preco)))}">＋ Livre</button>`);
+  else for (let i = 0; i < livres; i++) pl.push(`<button type="button" class="cz-p livre" data-act="pat-novo" data-area="${area}" data-espaco="${esc(e.id)}" title="${esc(e.nome)} · livre · tabela ${esc(money(num(e.preco)))}"><span>＋&nbsp;Livre</span></button>`);
   if (!pl.length) return "";
   // várias cotas no peito: uma embaixo da outra (como na arte); grade das costas: colunas da arte
   const grade = num(e.colunas) > 0, empilha = !grade && id === "peito" && pl.length > 1;
   const cols = grade ? Math.round(num(e.colunas)) : empilha ? 1 : pl.length;
   return `<div class="cz${extra ? " " + extra : ""}${grade ? " grade" : ""}" style="left:${x / 2.4}%;top:${y / 3}%;width:${w / 2.4}%;height:${h / 3}%;grid-template-columns:repeat(${cols},minmax(0,1fr))" title="${esc(e.nome)}">${pl.join("")}</div>`;
 }
+// Nome do patrocinador sempre inteiro na plaquinha: diminui a letra até caber (sem cortar palavra no meio)
+function ajustarPlacas() {
+  document.querySelectorAll(".cz-p.on, .cz-p.livre").forEach(b => {
+    if (!b.clientWidth) return;
+    const t = b.firstElementChild; if (!t) return;
+    b.style.fontSize = "";
+    let f = parseFloat(getComputedStyle(b).fontSize);
+    const min = b.closest(".grade") ? 5.5 : 6.5;
+    const estoura = () => t.scrollWidth > b.clientWidth - 2 || t.scrollHeight > t.clientHeight + 1 || b.scrollHeight > b.clientHeight + 1;
+    while (f > min && estoura()) { f -= 0.5; b.style.fontSize = f + "px"; }
+    b.classList.toggle("apertada", estoura());
+  });
+}
+window.addEventListener("resize", () => { clearTimeout(window._tPlacas); window._tPlacas = setTimeout(ajustarPlacas, 150); });
 function camisa3D(a) {
   if (!temCamisa(a.v)) return "";
   const faces = { frente: [], costas: [] };
