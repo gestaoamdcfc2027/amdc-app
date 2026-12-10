@@ -1508,6 +1508,42 @@ html.escuro .prio-lista label.on{background:#3A2F12;border-color:#B98A24}
 #plano-campo .jog.alvo .bola{outline:3px solid #33B074;outline-offset:2px;transform:scale(1.15)}
 .pj-solta{margin-top:10px}
 html.escuro .pj-res.radar{background:#3A2F12}
+/* ===== Studio 3D (43-studio3d.js) ===== */
+.st-entrar { margin-left: auto; }
+body.st-aberto { overflow: hidden; }
+#studio-root { position: fixed; inset: 0; z-index: 9000; background: #F4F6FB; color: #16215A; display: flex; flex-direction: column; }
+#studio-root[hidden] { display: none; }
+.st-topo { display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #131C47; color: #fff; flex-wrap: wrap; }
+.st-topo .meta { color: #C9D1F2; }
+.st-topo .st-peca { display: flex; align-items: center; gap: 6px; margin-left: auto; font-size: 14px; }
+.st-topo select { padding: 6px 8px; border-radius: 8px; border: 0; font: inherit; color: #16215A; background: #fff; }
+.st-topo .btn { color: #16215A; background: #fff; }
+.st-corpo { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) 340px; min-height: 0; }
+.st-palco { position: relative; min-height: 0; display: flex; flex-direction: column; }
+#st-3d { flex: 1; min-height: 260px; position: relative; }
+#st-3d canvas { width: 100% !important; height: 100% !important; display: block; cursor: grab; }
+#st-3d canvas:active { cursor: grabbing; }
+.st-vistas { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 8px; }
+.st-vistas .btn.on { background: #1E46C8; color: #fff; }
+.st-status { text-align: center; margin: 0 0 8px; }
+.st-painel { overflow-y: auto; background: #fff; border-left: 1px solid #DDE3F3; padding: 12px 14px 40px; }
+.st-painel section { padding: 10px 0; border-bottom: 1px solid #EEF1F8; }
+.st-painel h4 { margin: 0 0 6px; font-size: 15px; }
+.st-painel label { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0; font-size: 14px; }
+.st-painel select { padding: 6px 8px; border-radius: 8px; border: 1px solid #C9D1F2; font: inherit; max-width: 100%; }
+.st-cores { display: grid; gap: 4px; }
+.st-cores input[type=color] { width: 54px; height: 32px; border: 1px solid #C9D1F2; border-radius: 8px; padding: 2px; background: #fff; }
+.st-cota { border: 1px solid #E2E7F5; border-radius: 10px; padding: 8px 10px; margin: 8px 0; font-size: 14px; }
+.st-cota-nome { font-weight: 600; margin-bottom: 2px; }
+.st-cota-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.st-aj label { font-size: 13px; }
+.st-aj input[type=range] { width: 55%; }
+@media (max-width: 720px) {
+  .st-corpo { grid-template-columns: 1fr; grid-template-rows: 52vh minmax(0, 1fr); }
+  .st-painel { border-left: 0; border-top: 1px solid #DDE3F3; }
+  .st-topo { padding: 8px 10px; gap: 8px; }
+  .st-topo .st-peca { margin-left: 0; }
+}
 /* ===== Extras (sessão 2): cadastro rápido, pagar vários, ficha, aniversário, história, outro diretor no jogo ===== */
 /* Cadastro rápido: só o essencial até tocar em "Mais detalhes" */
 #player-form.rapido .so-detalhe{display:none!important}
@@ -1692,6 +1728,10 @@ html.escuro .banner.bad{border-color:#6B2E26}
 :where(html.escuro) .pr-card{background-color:var(--sup)}
 :where(html.escuro) .pr-res{background-color:var(--sup)}
 :where(html.escuro) .pj-res{background-color:var(--sup)}
+:where(html.escuro) .st-topo select{background-color:var(--sup)}
+:where(html.escuro) .st-topo .btn{background-color:var(--sup)}
+:where(html.escuro) .st-painel{background-color:var(--sup)}
+:where(html.escuro) .st-cores input[type=color]{background-color:var(--sup)}
 :where(html.escuro) .pv-box{background-color:var(--sup)}
 :where(html.escuro) [aria-checked="true"] > .pv-box::after{border-color:var(--sup)}
 :where(html.escuro) .bv-aviso{background-color:var(--sup)}
@@ -8376,8 +8416,9 @@ aplicarTema();
 
 /* ---------- "O que há de novo": aparece uma vez em cada aparelho depois de uma atualização ----------
    Texto curto e simples. Quem está usando o app pela primeira vez não vê (já recebe as boas-vindas). */
-const NOV_VERSAO = "2026-12-d";
+const NOV_VERSAO = "2026-12-e";
 const NOVIDADES = [
+  ["🧊", "Studio 3D", "Em <b>Patrocínios</b>, toque em <b>🧊 Studio 3D</b> embaixo de uma peça. Gire, aproxime, troque as cores, aplique a logo do patrocinador ou simule a logo de uma empresa numa cota livre (a simulação não grava nada). Depois baixe a imagem pronta para post ou proposta."],
   ["🪑", "Banco de reservas novo", "No <b>Plano de jogo</b>, o banco fica separado por setor (goleiros, defesa, meio e ataque) e avisa onde falta reserva. Arraste um titular para o banco, ou um reserva (pelo <b>⠿</b>) para cima de um titular para trocar os dois."],
   ["✅", "Completo!", "Nas prioridades do Início, quando uma barra chega a 100%, o cartão ganha o selo <b>Completo!</b>"],
   ["⭐", "Prioridades da diretoria", "Em cada aba, toque em <b>⭐ Prioridades</b> e escolha o que acompanhar: uma peça de patrocínio (em 3D, com a barra verde do quanto já foi fechado), os alvos do Radar, as vagas do elenco, as contas e mais. Aparece no topo do <b>Início</b> para toda a diretoria."],
@@ -8644,7 +8685,7 @@ function camisa3D(a) {
   const face = lado => `<div class="cam-face ${lado}">${camisaSVG(a.v, lado)}<div class="cam-zonas">${faces[lado].join("")}</div><span class="cam-lado">${lado === "frente" ? "Frente" : "Costas"}</span></div>`;
   return `<div class="cam3d" data-area="${a.v}">
     <div class="cam-palco" data-area="${a.v}"><div class="cam-flutua"><div class="cam-gira" style="transform:rotateY(${rot}deg)">${face("frente")}${face("costas")}</div></div></div>
-    <div class="cam-ctrl"><button type="button" class="btn sm" data-act="cam-girar" data-area="${a.v}">↻ ${rot % 360 ? "Ver a frente" : "Ver as costas"}</button><span class="cam-dica">ou arraste para girar${m.provisorio ? " · cores provisórias" : ""}</span></div>
+    <div class="cam-ctrl"><button type="button" class="btn sm" data-act="cam-girar" data-area="${a.v}">↻ ${rot % 360 ? "Ver a frente" : "Ver as costas"}</button><span class="cam-dica">ou arraste para girar${m.provisorio ? " · cores provisórias" : ""}</span>${PLATAFORMA === "google" ? `<button type="button" class="btn sm st-entrar" data-act="st-abrir" data-area="${a.v}">🧊 Studio 3D</button>` : ""}</div>
   </div>`;
 }
 function girarCamisa(area, para) {
@@ -8830,6 +8871,477 @@ function prioridadesHTML() {
   if (!cards.length) return `<div class="prio-vazio" id="home-prio"><span>⭐</span><p><b>Prioridades da diretoria</b><br>Em cada aba, toque em <b>⭐ Prioridades</b> e escolha o que acompanhar. Aparece aqui no Início.</p></div>`;
   return `<div class="panel prio-painel" id="home-prio"><h3>⭐ Prioridades da diretoria <span class="tag neutral">${cards.length}</span></h3><div class="pr-grid">${cards.join("")}</div></div>`;
 }
+/* ==========================================================================
+   (Studio 3D · Fase 1) Estúdio 3D das peças, direto no navegador (sem Blender)
+   Pedido do Chico em 10/12/2026 (plano técnico do CTO Daniel, CT AMDC).
+   - Abre por cima da tela ("🧊 Studio 3D" embaixo de cada peça na aba Patrocínios).
+   - A peça é a MESMA arte do app (41-camisa.js) virada em volume com Three.js (licença MIT),
+     servido como arquivo do próprio app (three.module.min.js), nunca de outro site.
+   - Gira (arrastar), aproxima (roda do mouse ou dois dedos), troca cores, mostra as cotas
+     e aplica as logos. Logo de patrocinador vem só do Google com a senha (api_logo).
+   - Logo de simulação (empresa que ainda não fechou) fica só neste aparelho, em memória:
+     não cadastra patrocinador e não marca cota como vendida.
+   - Exporta PNG do que está na tela (feed, vertical, stories, horizontal).
+   - Escudo oficial: usado como está (imagem do app), nunca redesenhado.
+   ========================================================================== */
+const ST_VENDOR = "three.module.min.js";
+const ST_LADO = 240, ST_ALTO = 300, ST_ESC = 4;     // arte em 240 × 300 (como 41-camisa.js), textura 4× maior
+const ST_MAX_LOGO = 5 * 1024 * 1024;
+const ST_FORMATOS = { feed: [1080, 1080, "Feed (1080 × 1080)"], vertical: [1080, 1350, "Feed vertical (1080 × 1350)"], stories: [1080, 1920, "Stories (1080 × 1920)"], horizontal: [1920, 1080, "Apresentação (1920 × 1080)"] };
+const ST_FUNDOS = { branco: ["Estúdio branco", "#F4F6FB"], escuro: ["Estúdio escuro", "#0E1638"], transparente: ["Fundo transparente", null] };
+const ST_MODOS = { diretoria: "Diretoria (nomes e livres)", publico: "Público (fechado sem nome)", limpo: "Limpo (só as logos)" };
+const ST = { aberto: false, area: "", T: null, cena: null, cor: {}, modo: "diretoria", fundo: "branco", sim: [], logos: {}, ajuste: {}, girando: false, versao: 0 };
+
+/* ---------- conferência de arquivos (PNG e SVG, até 5 MB, pelo conteúdo) ---------- */
+// devolve "" se pode usar, ou o motivo (texto simples) se não pode
+function stConfereSVG(txt) {
+  const t = String(txt || "");
+  if (!/<svg[\s>]/i.test(t)) return "Não parece um arquivo SVG.";
+  if (/<script/i.test(t)) return "O SVG tem um programa (script) dentro. Por segurança, não usamos.";
+  if (/<foreignObject/i.test(t)) return "O SVG tem conteúdo de página dentro. Por segurança, não usamos.";
+  if (/\son[a-z]+\s*=/i.test(t)) return "O SVG tem comandos automáticos (on...). Por segurança, não usamos.";
+  if (/(href|src)\s*=\s*["']?\s*(https?:|javascript:|data:text)/i.test(t)) return "O SVG busca coisas fora dele (link ou imagem de outro site). Por segurança, não usamos.";
+  if (/url\(\s*["']?\s*(https?:|javascript:)/i.test(t)) return "O SVG busca coisas fora dele. Por segurança, não usamos.";
+  if (/<!ENTITY/i.test(t)) return "O SVG tem definições escondidas. Por segurança, não usamos.";
+  return "";
+}
+const ST_PNG_ASSINATURA = [137, 80, 78, 71, 13, 10, 26, 10];
+// bytes: Uint8Array do arquivo inteiro. Devolve { ok, tipo, motivo }
+function stConfereArquivo(bytes, nome) {
+  if (!bytes || !bytes.length) return { ok: false, motivo: "Arquivo vazio." };
+  if (bytes.length > ST_MAX_LOGO) return { ok: false, motivo: "O arquivo passa de 5 MB. Use uma versão menor da logo." };
+  if (ST_PNG_ASSINATURA.every((v, i) => bytes[i] === v)) return { ok: true, tipo: "image/png" };
+  let txt = "";
+  try { txt = new TextDecoder("utf-8", { fatal: false }).decode(bytes.slice(0, Math.min(bytes.length, ST_MAX_LOGO))); } catch (e) { txt = ""; }
+  const ini = txt.replace(/^﻿/, "").trimStart().slice(0, 400).toLowerCase();
+  if (ini.startsWith("<svg") || ini.startsWith("<?xml") || ini.startsWith("<!--")) {
+    const m = stConfereSVG(txt);
+    return m ? { ok: false, motivo: m } : { ok: true, tipo: "image/svg+xml", texto: txt };
+  }
+  return { ok: false, motivo: "Só aceitamos PNG ou SVG" + (/\.(jpe?g|webp|gif|pdf)$/i.test(nome || "") ? " (este arquivo é de outro tipo, mesmo que o nome pareça certo)" : "") + "." };
+}
+const stB64paraBytes = b64 => { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; };
+const stDataURL = (bytes, tipo) => new Promise(ok => { const r = new FileReader(); r.onload = () => ok(r.result); r.readAsDataURL(new Blob([bytes], { type: tipo })); });
+const stImagem = src => new Promise((ok, erro) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => erro(new Error("IMAGEM")); i.src = src; });
+
+/* ---------- cores da peça (oficiais = CAM_MODELO; mudanças ficam só na tela) ---------- */
+const stChaveSec = m => ["raglan", "listras", "manga", "ombro"].find(k => m[k]) || "";
+function stModelo(area) {
+  const m = { ...CAM_MODELO[area] }, c = ST.cor[area] || {};
+  const sec = stChaveSec(m);
+  if (c.base) m.base = c.base;
+  if (c.sec && sec) { m[sec] = c.sec; if (m.laterais) m.laterais = c.sec; if (m.manga && sec !== "manga") m.manga = c.sec; }
+  if (c.calcao && m.calcao) m.calcao = c.calcao;
+  return m;
+}
+
+/* ---------- arte da peça como imagem (a mesma do app) ---------- */
+const ST_SVGNS = "http:" + "/" + "/www.w3.org/2000/svg";
+function stSVGdaPeca(area, lado) {
+  const orig = CAM_MODELO[area];
+  CAM_MODELO[area] = stModelo(area);           // desenha com as cores da tela e devolve as oficiais logo depois
+  let svg;
+  try { svg = camisaSVG(area, lado); } finally { CAM_MODELO[area] = orig; }
+  const esc = escudoSrc();
+  // o escudo está na página como símbolo; dentro da imagem ele precisa ir inteiro
+  svg = svg.replace(/<use href="#escudo-sym" x="([^"]+)" y="([^"]+)" width="([^"]+)" height="([^"]+)"\/>/g,
+    (t, x, y, w, h) => esc ? `<image href="${esc}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>` : "");
+  return svg.replace("<svg ", `<svg xmlns="${ST_SVGNS}" width="${ST_LADO * ST_ESC}" height="${ST_ALTO * ST_ESC}" `)
+    .replace(/<ellipse cx="120" cy="29\d"[^>]*\/>/, "");   // sem a sombra do chão (o 3D tem a dele)
+}
+async function stArte(area, lado) {
+  const svg = stSVGdaPeca(area, lado);
+  return stImagem("data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg));
+}
+
+/* ---------- cotas: onde ficam e o que mostrar em cada uma ---------- */
+// lista de "casas" (uma por cota) com caixa [x,y,w,h] na arte, lado e quem ocupa
+function stCasas(area) {
+  const out = [];
+  espacosDe(area).forEach(e => {
+    const z = zonaDe(area, ALIAS_ESP[e.id] || e.id); if (!z) return;
+    const [lado, caixas] = z;
+    const ocup = [];
+    patsDoEspaco(area, e.id).filter(c => !c.renovar).forEach(c => { for (let i = 0; i < nCotas(c); i++) ocup.push(c); });
+    const n = qtdEsp(e), grade = num(e.colunas) > 0, id = ALIAS_ESP[e.id] || e.id;
+    const empilha = !grade && id === "peito" && n > 1;
+    const cols = grade ? Math.round(num(e.colunas)) : empilha ? 1 : n, linhas = Math.ceil(n / cols);
+    caixas.forEach((cx, k) => {
+      const [x, y, w, h] = cx, cw = w / cols, ch = h / linhas;
+      for (let i = 0; i < n; i++) {
+        const col = i % cols, lin = Math.floor(i / cols);
+        out.push({ chave: `${e.id}#${i}#${k}`, espaco: e, lado, cx: [x + col * cw, y + lin * ch, cw, ch], pat: ocup[i] || null, espelho: k > 0, i });
+      }
+    });
+  });
+  return out;
+}
+const stNomeCasa = c => `${c.espaco.nome}${qtdEsp(c.espaco) > 1 ? " · cota " + (c.i + 1) : ""}`;
+
+function stTextoCaixa(g, txt, x, y, w, h, cor) {
+  let f = Math.min(h * 0.62, 26 * ST_ESC);
+  g.font = `800 ${f}px "Barlow Condensed", Barlow, sans-serif`;
+  while (f > 6 && g.measureText(txt).width > w * 0.92) { f -= 1; g.font = `800 ${f}px "Barlow Condensed", Barlow, sans-serif`; }
+  g.fillStyle = cor; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillText(txt, x + w / 2, y + h / 2 + f * 0.04);
+}
+function stDesenhaImagem(g, img, x, y, w, h, aj) {
+  const a = aj || {}, esc = (num(a.escala) || 100) / 100;
+  const r = Math.min(w / img.width, h / img.height) * 0.9 * esc;
+  const iw = img.width * r, ih = img.height * r;
+  const dx = (num(a.dx) || 0) / 100 * w, dy = (num(a.dy) || 0) / 100 * h;
+  g.save(); g.globalAlpha = a.transp != null ? Math.max(0.1, Math.min(1, 1 - num(a.transp) / 100)) : 1;
+  g.drawImage(img, x + (w - iw) / 2 + dx, y + (h - ih) / 2 + dy, iw, ih); g.restore();
+}
+// desenha as cotas de um lado por cima da arte
+function stDesenhaCotas(g, area, lado) {
+  const m = stModelo(area), S = ST_ESC;
+  g.save(); g.globalCompositeOperation = "source-atop";
+  stCasas(area).filter(c => c.lado === lado).forEach(c => {
+    const [x, y, w, h] = c.cx.map(v => v * S);
+    const sim = ST.sim.find(s => s.area === area && s.casa === c.chave.replace(/#\d+$/, ""));
+    const id = ALIAS_ESP[c.espaco.id] || c.espaco.id, noCalcao = /calcao|bermuda/.test(id);
+    const fundo = noCalcao ? m.calcao : (/mangas/.test(id) && (m.manga || m.raglan)) || m.base;
+    const tinta = corClara(fundo) ? "#16215A" : "#FFFFFF";
+    if (sim && sim.img) { stDesenhaImagem(g, sim.img, x, y, w, h, sim.aj); return; }
+    if (c.pat) {
+      const L = ST.logos[c.pat.id];
+      if (L && L.img) { stDesenhaImagem(g, L.img, x, y, w, h, ST.ajuste[c.chave.replace(/#\d+$/, "")]); return; }
+      if (ST.modo === "limpo") return;
+      if (ST.modo === "publico" && !c.pat.publico) { stTextoCaixa(g, "FECHADO", x, y, w, h, tinta); return; }
+      stTextoCaixa(g, String(c.pat.nome || "").toUpperCase(), x, y, w, h, tinta); return;
+    }
+    if (ST.modo !== "diretoria") return;
+    g.save(); g.setLineDash([3 * S, 2 * S]); g.strokeStyle = tinta; g.globalAlpha = 0.7; g.lineWidth = 0.8 * S;
+    g.strokeRect(x + 1.5 * S, y + 1.5 * S, w - 3 * S, h - 3 * S); g.restore();
+    stTextoCaixa(g, "LIVRE", x, y, w, h, tinta);
+  });
+  g.restore();
+}
+// textura: frente na metade esquerda, costas na direita
+async function stTextura(area) {
+  const W = ST_LADO * ST_ESC, H = ST_ALTO * ST_ESC;
+  const cv = document.createElement("canvas"); cv.width = W * 2; cv.height = H;
+  const g = cv.getContext("2d");
+  const [fr, co] = await Promise.all([stArte(area, "frente"), stArte(area, "costas")]);
+  g.drawImage(fr, 0, 0, W, H);
+  g.save(); g.translate(W, 0); g.drawImage(co, 0, 0, W, H); stDesenhaCotas(g, area, "costas"); g.restore();
+  stDesenhaCotas(g, area, "frente");
+  return cv;
+}
+
+/* ---------- volume: silhueta da arte com espessura e curva de tronco ---------- */
+// lê um caminho SVG simples (M, L, Q, Z) e devolve um Shape do Three (y para cima)
+function stShape(T, d) {
+  const s = new T.Shape(), n = String(d).match(/[MLQZ]|-?\d+(?:\.\d+)?/g) || [];
+  const P = (x, y) => [x - ST_LADO / 2, ST_ALTO / 2 - y];
+  let i = 0, cmd = "";
+  while (i < n.length) {
+    if (/[MLQZ]/.test(n[i])) { cmd = n[i++]; if (cmd === "Z") { s.closePath(); continue; } }
+    if (cmd === "M") { s.moveTo(...P(+n[i], +n[i + 1])); i += 2; cmd = "L"; }
+    else if (cmd === "L") { s.lineTo(...P(+n[i], +n[i + 1])); i += 2; }
+    else if (cmd === "Q") { const c = P(+n[i], +n[i + 1]), p = P(+n[i + 2], +n[i + 3]); s.quadraticCurveTo(c[0], c[1], p[0], p[1]); i += 4; }
+    else i++;
+  }
+  return s;
+}
+const ST_FORMAS = {
+  camisa: [CORPO("frente")],
+  polo: [CORPO("frente")],
+  mochila: ["M62 52 Q62 34 80 32 L160 32 Q178 34 178 52 L186 268 Q186 284 168 286 L72 286 Q54 284 54 268 Z"],
+};
+// curva do tronco: a frente e as costas se aproximam nas bordas (mangas mais finas que o peito)
+const stRecuo = (x, prof) => Math.min(prof / 2 - 0.4, 26 / (ST_LADO / 2) ** 2 * x * x);
+// laterais (a espessura da roupa) a partir do contorno da arte
+function stLaterais(T, d, prof) {
+  const geo = new T.ExtrudeGeometry(stShape(T, d), { depth: prof, bevelEnabled: false, curveSegments: 16 });
+  geo.translate(0, 0, -prof / 2);
+  const pos = geo.attributes.position;
+  for (let k = 0; k < pos.count; k++) {
+    const x = pos.getX(k), z = pos.getZ(k), r = stRecuo(x, prof);
+    pos.setZ(k, z >= 0 ? z - r : z + r);
+    geo.attributes.uv.setXY(k, Math.min(0.499, Math.max(0.001, (x + ST_LADO / 2) / ST_LADO * 0.5)), (pos.getY(k) + ST_ALTO / 2) / ST_ALTO);
+  }
+  geo.attributes.uv.needsUpdate = true;
+  geo.clearGroups(); geo.addGroup(0, geo.index ? geo.index.count : pos.count, 0);
+  pos.needsUpdate = true; geo.computeVertexNormals();
+  return geo;
+}
+// frente ou costas: malha fina (sem vincos) do tamanho da arte; o recorte vem da transparência da arte
+function stFace(T, frente, prof) {
+  const nx = 120, ny = 150, pos = [], uv = [], idx = [];
+  for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) {
+    const u = i / nx, v = j / ny, x = (u - 0.5) * ST_LADO, y = (v - 0.5) * ST_ALTO, r = stRecuo(x, prof);
+    pos.push(x, y, frente ? prof / 2 - r : -prof / 2 + r);
+    uv.push(frente ? u * 0.5 : 0.5 + (1 - u) * 0.5, v);
+  }
+  for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+    const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1;
+    if (frente) idx.push(a, b, d, a, d, c); else idx.push(a, d, b, a, c, d);
+  }
+  const geo = new T.BufferGeometry();
+  geo.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
+  geo.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+  geo.setIndex(idx); geo.computeVertexNormals();
+  return geo;
+}
+async function stCarregaThree() {
+  if (ST.T) return ST.T;
+  // no app próprio o arquivo está ao lado; dentro do Google (googleusercontent) vem do site do app, que é nosso (nunca CDN)
+  const base = !WEB && APP_URL && location.hostname.endsWith(".googleusercontent.com") ? APP_URL : "./";
+  ST.T = await import(base + ST_VENDOR);
+  return ST.T;
+}
+
+/* ---------- cena ---------- */
+function stCriaCena(T, el) {
+  const r = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  r.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  r.outputColorSpace = T.SRGBColorSpace;
+  el.appendChild(r.domElement);
+  const cena = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 1, 5000);
+  cam.position.set(0, 0, 640);
+  cena.add(new T.HemisphereLight(0xffffff, 0x8890b0, 1.6));
+  const sol = new T.DirectionalLight(0xffffff, 1.5); sol.position.set(220, 300, 520); cena.add(sol);
+  const contra = new T.DirectionalLight(0xffffff, 0.8); contra.position.set(-300, 120, -420); cena.add(contra);
+  const peca = new T.Group(); cena.add(peca);
+  const chao = new T.Mesh(new T.CircleGeometry(150, 48), new T.MeshBasicMaterial({ color: 0x0e1638, transparent: true, opacity: 0.12 }));
+  chao.rotation.x = -Math.PI / 2; chao.position.y = -ST_ALTO / 2 - 6; cena.add(chao);
+  const C = { r, cena, cam, peca, chao, rotY: 0, rotX: 0, alvoY: 0, zoom: 640, el, anima: 0 };
+  const laco = () => {
+    C.anima = requestAnimationFrame(laco);
+    if (ST.girando) C.alvoY += 0.012;
+    C.rotY += (C.alvoY - C.rotY) * 0.15;
+    peca.rotation.set(C.rotX, C.rotY, 0);
+    cam.position.z += (C.zoom - cam.position.z) * 0.2;
+    r.render(cena, cam);
+  };
+  laco();
+  stTamanho(C);
+  return C;
+}
+function stTamanho(C) {
+  const w = C.el.clientWidth || 300, h = C.el.clientHeight || 300;
+  C.r.setSize(w, h, false); C.cam.aspect = w / h; C.cam.updateProjectionMatrix();
+}
+function stFundo(C) {
+  const f = ST_FUNDOS[ST.fundo];
+  C.cena.background = f[1] ? new ST.T.Color(f[1]) : null;
+  C.chao.visible = !!f[1];
+  C.chao.material.color = new ST.T.Color(ST.fundo === "escuro" ? "#000000" : "#0E1638");
+  C.chao.material.opacity = ST.fundo === "escuro" ? 0.35 : 0.12;
+}
+async function stMontaPeca() {
+  const T = ST.T, C = ST.cena, area = ST.area, m = CAM_MODELO[area], ver = ++ST.versao;
+  const cv = await stTextura(area);
+  if (ver !== ST.versao || !ST.aberto) return;
+  const tex = new T.CanvasTexture(cv); tex.colorSpace = T.SRGBColorSpace; tex.anisotropy = 8;
+  const arte = new T.MeshStandardMaterial({ map: tex, roughness: 0.78, metalness: 0, alphaTest: 0.5 });
+  const borda = new T.MeshStandardMaterial({ map: tex, roughness: 0.85 });
+  C.peca.children.slice().forEach(o => { C.peca.remove(o); o.geometry.dispose(); [].concat(o.material).forEach(x => { if (x.map) x.map.dispose(); x.dispose(); }); });
+  const tipo = m.tipo === "mochila" ? "mochila" : m.tipo === "polo" ? "polo" : "camisa", prof = tipo === "mochila" ? 70 : 46;
+  C.peca.add(new T.Mesh(stFace(T, true, prof), arte), new T.Mesh(stFace(T, false, prof), arte));
+  ST_FORMAS[tipo].forEach(d => C.peca.add(new T.Mesh(stLaterais(T, d, prof), borda)));
+  if (m.calcao) C.peca.add(new T.Mesh(stLaterais(T, CALCAO, prof), borda));
+  stFundo(C);
+  const sel = document.querySelector("#st-status"); if (sel) sel.textContent = "Pronto. Arraste para girar.";
+  document.querySelector("#studio-root")?.setAttribute("data-pronto", "1");
+}
+
+/* ---------- tela do estúdio ---------- */
+const stOpcoes = (obj, atual) => Object.keys(obj).map(k => `<option value="${k}"${k === atual ? " selected" : ""}>${esc(Array.isArray(obj[k]) ? obj[k][obj[k].length === 2 ? 0 : 2] : obj[k])}</option>`).join("");
+function stPainelCotas() {
+  const area = ST.area, casas = stCasas(area), vistas = {};
+  const linhas = casas.filter(c => { const k = c.chave.replace(/#\d+$/, ""); if (vistas[k]) return false; vistas[k] = 1; return true; }).map(c => {
+    const k = c.chave.replace(/#\d+$/, ""), sim = ST.sim.find(s => s.area === area && s.casa === k);
+    const L = c.pat && ST.logos[c.pat.id];
+    let quem;
+    if (sim) quem = `<span class="tag warn">Simulação</span> ${esc(sim.nome)}`;
+    else if (c.pat) quem = `<b>${esc(c.pat.nome)}</b> ${L && L.img ? '<span class="tag ok">logo aplicada</span>' : temLogo(c.pat) ? '<span class="meta">logo no Google</span>' : '<span class="meta">sem logo</span>'}`;
+    else quem = `<span class="meta">Livre${ST.modo === "diretoria" ? " · tabela " + esc(money(num(c.espaco.preco))) : ""}</span>`;
+    const ajustavel = sim || (L && L.img);
+    return `<div class="st-cota" data-casa="${esc(k)}"><div class="st-cota-nome">${esc(stNomeCasa(c))} <span class="meta">(${c.lado})</span></div><div>${quem}</div>
+      ${ajustavel ? `<div class="st-aj">${["escala:Tamanho:40:160:100", "dx:Para os lados:-40:40:0", "dy:Para cima/baixo:-40:40:0", "transp:Transparência:0:80:0"].map(x => { const [p, nome, mi, ma, pd] = x.split(":"); const a = (sim ? sim.aj : ST.ajuste[k]) || {}; return `<label>${nome}<input type="range" min="${mi}" max="${ma}" value="${a[p] != null ? a[p] : pd}" data-st-aj="${p}" data-casa="${esc(k)}"></label>`; }).join("")}</div>` : ""}
+      <div class="st-cota-acts">${!c.pat && !sim ? `<button type="button" class="btn sm" data-act="st-sim" data-casa="${esc(k)}">＋ Simular logo aqui</button>` : ""}${sim ? `<button type="button" class="btn sm" data-act="st-sim" data-casa="${esc(k)}">Trocar arquivo</button><button type="button" class="btn sm ghost" data-act="st-sim-tirar" data-casa="${esc(k)}">Tirar simulação</button>` : ""}${c.pat && temLogo(c.pat) && !(L && L.img) && LOGO_APP() ? `<button type="button" class="btn sm" data-act="st-logo" data-id="${esc(c.pat.id)}">🖼 Aplicar a logo</button>` : ""}</div></div>`;
+  });
+  return linhas.join("") || `<p class="meta">Esta peça não tem espaços de patrocínio.</p>`;
+}
+function stHTML() {
+  const area = ST.area, m = CAM_MODELO[area], sec = stChaveSec(m), mm = stModelo(area);
+  const pecas = PECAS_PAT.filter(p => temCamisa(p.v));
+  return `<div class="st-topo"><div><b>🧊 Studio 3D</b> <span class="meta">· AMDC FC · Temporada ${ANO()}</span></div>
+      <label class="st-peca">Peça <select id="st-peca">${pecas.map(p => `<option value="${p.v}"${p.v === area ? " selected" : ""}>${esc(p.l)}</option>`).join("")}</select></label>
+      <button type="button" class="btn sm" data-act="st-fechar" aria-label="Fechar o Studio 3D">✕ Fechar</button></div>
+    <div class="st-corpo">
+      <div class="st-palco"><div id="st-3d"></div>
+        <div class="st-vistas"><button type="button" class="btn sm" data-act="st-vista" data-v="0">Frente</button><button type="button" class="btn sm" data-act="st-vista" data-v="45">45°</button><button type="button" class="btn sm" data-act="st-vista" data-v="180">Costas</button><button type="button" class="btn sm" data-act="st-vista" data-v="90">Lado</button><button type="button" class="btn sm${ST.girando ? " on" : ""}" data-act="st-girar">↻ Girar 360°</button><button type="button" class="btn sm" data-act="st-zoom" data-z="-80">＋</button><button type="button" class="btn sm" data-act="st-zoom" data-z="80">－</button></div>
+        <p class="meta st-status" id="st-status">Carregando o 3D…</p></div>
+      <div class="st-painel">
+        <section><h4>Cores</h4><p class="meta">Mudam só a imagem aqui, não o cadastro da peça.</p>
+          <div class="st-cores"><label>Principal <input type="color" id="st-cor-base" value="${esc(mm.base)}"></label>
+          ${sec ? `<label>Secundária <input type="color" id="st-cor-sec" value="${esc(mm[sec])}"></label>` : ""}
+          ${m.calcao ? `<label>${m.bermuda ? "Bermuda" : "Calção"} <input type="color" id="st-cor-calcao" value="${esc(mm.calcao)}"></label>` : ""}</div>
+          <button type="button" class="btn sm" data-act="st-cores-oficiais">↺ Voltar às cores oficiais</button></section>
+        <section><h4>Mostrar nas cotas</h4><select id="st-modo">${stOpcoes(ST_MODOS, ST.modo)}</select>
+          <p class="meta">Público: patrocinador aparece como "FECHADO". Valores nunca entram na imagem.</p></section>
+        <section><h4>Cotas de patrocínio</h4><div id="st-cotas">${stPainelCotas()}</div>
+          <p class="meta">Simulação fica só neste aparelho: não cadastra empresa e não marca a cota como vendida.</p></section>
+        <section><h4>Exportar imagem</h4>
+          <label>Fundo <select id="st-fundo">${stOpcoes(ST_FUNDOS, ST.fundo)}</select></label>
+          <label>Tamanho <select id="st-formato">${Object.keys(ST_FORMATOS).map(k => `<option value="${k}">${esc(ST_FORMATOS[k][2])}</option>`).join("")}</select></label>
+          <button type="button" class="btn primary" data-act="st-png">⬇ Baixar PNG</button></section>
+      </div>
+    </div>
+    <input type="file" id="st-arquivo" accept=".png,.svg,image/png,image/svg+xml" hidden>`;
+}
+async function abrirStudio(area) {
+  if (!temCamisa(area)) area = "uniforme2";
+  ST.aberto = true; ST.area = area;
+  let root = document.querySelector("#studio-root");
+  if (!root) { root = document.createElement("div"); root.id = "studio-root"; root.setAttribute("role", "dialog"); root.setAttribute("aria-label", "Studio 3D"); document.body.appendChild(root); }
+  root.removeAttribute("data-pronto");
+  root.innerHTML = stHTML(); root.hidden = false; document.body.classList.add("st-aberto");
+  const palco = root.querySelector("#st-3d");
+  try {
+    const T = await stCarregaThree();
+    if (!ST.aberto) return;
+    if (ST.cena) { cancelAnimationFrame(ST.cena.anima); ST.cena.r.dispose(); }
+    ST.cena = stCriaCena(T, palco);
+    stEventosPalco(ST.cena);
+    await stMontaPeca();
+  } catch (e) {
+    const st = root.querySelector("#st-status");
+    if (st) st.textContent = "Não deu para abrir o 3D neste aparelho (" + (e && e.message || e) + "). Tente no computador ou em outro navegador.";
+  }
+}
+function fecharStudio() {
+  ST.aberto = false; ST.girando = false;
+  const root = document.querySelector("#studio-root");
+  if (ST.cena) { cancelAnimationFrame(ST.cena.anima); ST.cena.r.dispose(); ST.cena = null; }
+  if (root) { root.hidden = true; root.innerHTML = ""; }
+  document.body.classList.remove("st-aberto");
+}
+const stRedesenha = () => { const p = document.querySelector("#st-cotas"); if (p) p.innerHTML = stPainelCotas(); return stMontaPeca(); };
+
+/* ---------- arrastar, aproximar ---------- */
+function stEventosPalco(C) {
+  const el = C.r.domElement, toques = new Map();
+  let ar = null, pinca = 0;
+  el.style.touchAction = "none";
+  el.addEventListener("pointerdown", e => { el.setPointerCapture(e.pointerId); toques.set(e.pointerId, [e.clientX, e.clientY]); ar = { x: e.clientX, y: e.clientY, ry: C.alvoY, rx: C.rotX }; ST.girando = false; });
+  el.addEventListener("pointermove", e => {
+    if (!toques.has(e.pointerId)) return;
+    toques.set(e.pointerId, [e.clientX, e.clientY]);
+    if (toques.size === 2) {
+      const [a, b] = [...toques.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+      if (pinca) C.zoom = Math.max(300, Math.min(1100, C.zoom - (d - pinca) * 1.6));
+      pinca = d; return;
+    }
+    if (!ar) return;
+    C.alvoY = ar.ry + (e.clientX - ar.x) * 0.012;
+    C.rotX = Math.max(-0.5, Math.min(0.5, ar.rx + (e.clientY - ar.y) * 0.006));
+  });
+  const solta = e => { toques.delete(e.pointerId); if (toques.size < 2) pinca = 0; if (!toques.size) ar = null; };
+  el.addEventListener("pointerup", solta); el.addEventListener("pointercancel", solta);
+  el.addEventListener("wheel", e => { e.preventDefault(); C.zoom = Math.max(300, Math.min(1100, C.zoom + e.deltaY * 0.6)); }, { passive: false });
+}
+window.addEventListener("resize", () => { if (ST.cena) stTamanho(ST.cena); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && ST.aberto) fecharStudio(); });
+
+/* ---------- logo do patrocinador (Google, com senha) ---------- */
+async function stAplicaLogo(patId) {
+  const c = state.patrocinios.find(x => x.id === patId); if (!c) return;
+  const st = document.querySelector("#st-status"); if (st) st.textContent = "Buscando a logo no Google…";
+  try {
+    const r = JSON.parse(await gsCallT(90000, "api_logo", c.id));
+    const bytes = stB64paraBytes(r.b64), conf = stConfereArquivo(bytes, r.nome);
+    if (!conf.ok) { toast("Logo não usada: " + conf.motivo); if (st) st.textContent = conf.motivo; return; }
+    ST.logos[c.id] = { img: await stImagem(await stDataURL(bytes, conf.tipo)) };
+    await stRedesenha();
+  } catch (e) { toast("Não deu para buscar a logo agora. Tente de novo."); if (st) st.textContent = "Não deu para buscar a logo."; }
+}
+/* ---------- logo de simulação (arquivo deste aparelho) ---------- */
+let stCasaEscolhida = "";
+async function stUsaArquivo(f) {
+  if (!f || !stCasaEscolhida) return;
+  if (f.size > ST_MAX_LOGO) { toast("O arquivo passa de 5 MB."); return; }
+  const bytes = new Uint8Array(await f.arrayBuffer()), conf = stConfereArquivo(bytes, f.name);
+  if (!conf.ok) { toast(conf.motivo); const st = document.querySelector("#st-status"); if (st) st.textContent = conf.motivo; return; }
+  let img;
+  try { img = await stImagem(await stDataURL(bytes, conf.tipo)); } catch (e) { toast("Não deu para ler essa imagem."); return; }
+  const nome = String(f.name || "Logo").replace(/\.[a-z0-9]+$/i, "").slice(0, 40);
+  ST.sim = ST.sim.filter(s => !(s.area === ST.area && s.casa === stCasaEscolhida));
+  ST.sim.push({ area: ST.area, casa: stCasaEscolhida, nome, img, aj: {} });
+  stCasaEscolhida = "";
+  await stRedesenha();
+}
+
+/* ---------- exportar PNG ---------- */
+function stExportaPNG() {
+  const C = ST.cena; if (!C) return null;
+  const [w, h] = ST_FORMATOS[document.querySelector("#st-formato")?.value || "feed"];
+  const pr = C.r.getPixelRatio();
+  C.r.setPixelRatio(1); C.r.setSize(w, h, false); C.cam.aspect = w / h; C.cam.updateProjectionMatrix();
+  const zAntes = C.cam.position.z; C.cam.position.z = C.zoom * (w > h ? 1 : 1.08);
+  C.peca.rotation.set(C.rotX, C.rotY, 0);
+  C.r.render(C.cena, C.cam);
+  let url = C.r.domElement.toDataURL("image/png");
+  // simulação sai marcada na imagem
+  if (ST.sim.some(s => s.area === ST.area)) {
+    const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
+    const g = cv.getContext("2d");
+    g.drawImage(C.r.domElement, 0, 0);
+    g.font = `700 ${Math.round(w / 40)}px Inter, sans-serif`; g.fillStyle = ST.fundo === "escuro" ? "#FFFFFF" : "#16215A"; g.globalAlpha = 0.8;
+    g.textAlign = "right"; g.fillText("Simulação · AMDC FC", w - w / 40, h - w / 40);
+    url = cv.toDataURL("image/png");
+  }
+  C.r.setPixelRatio(pr); C.cam.position.z = zAntes; stTamanho(C);
+  return url;
+}
+function stBaixar() {
+  const url = stExportaPNG(); if (!url) return;
+  const a = document.createElement("a");
+  a.href = url; a.download = `AMDC-${ST.area}-${ST.fundo}-${hojeISO()}.png`;
+  document.body.appendChild(a); a.click(); a.remove();
+  registrar(`🧊 Studio 3D: baixou imagem (${(PECAS_PAT.find(p => p.v === ST.area) || {}).l || ST.area})`);
+}
+
+/* ---------- cliques e campos ---------- */
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b) return;
+  const act = b.dataset.act;
+  if (act === "st-abrir") { e.preventDefault(); e.stopPropagation(); abrirStudio(b.dataset.area); return; }
+  if (!ST.aberto || !b.closest("#studio-root")) return;
+  if (act === "st-fechar") fecharStudio();
+  else if (act === "st-vista" && ST.cena) { ST.girando = false; const v = num(b.dataset.v) * Math.PI / 180, base = Math.round(ST.cena.alvoY / (2 * Math.PI)) * 2 * Math.PI; ST.cena.alvoY = base + v; ST.cena.rotX = 0; }
+  else if (act === "st-girar") { ST.girando = !ST.girando; b.classList.toggle("on", ST.girando); }
+  else if (act === "st-zoom" && ST.cena) ST.cena.zoom = Math.max(300, Math.min(1100, ST.cena.zoom + num(b.dataset.z)));
+  else if (act === "st-cores-oficiais") { delete ST.cor[ST.area]; abrirStudio(ST.area); }
+  else if (act === "st-png") stBaixar();
+  else if (act === "st-logo") stAplicaLogo(b.dataset.id);
+  else if (act === "st-sim") { stCasaEscolhida = b.dataset.casa; const f = document.querySelector("#st-arquivo"); f.value = ""; f.click(); }
+  else if (act === "st-sim-tirar") { ST.sim = ST.sim.filter(s => !(s.area === ST.area && s.casa === b.dataset.casa)); stRedesenha(); }
+});
+let stTimer = 0;
+document.addEventListener("input", e => {
+  const t = e.target; if (!ST.aberto || !t.closest || !t.closest("#studio-root")) return;
+  if (t.matches("[data-st-aj]")) {
+    const k = t.dataset.casa, sim = ST.sim.find(s => s.area === ST.area && s.casa === k);
+    const alvo = sim ? (sim.aj = sim.aj || {}) : (ST.ajuste[k] = ST.ajuste[k] || {});
+    alvo[t.dataset.stAj] = num(t.value);
+  } else if (/^st-cor-/.test(t.id)) {
+    const c = ST.cor[ST.area] = ST.cor[ST.area] || {};
+    c[t.id.replace("st-cor-", "")] = t.value;
+  } else return;
+  clearTimeout(stTimer); stTimer = setTimeout(stMontaPeca, 120);
+});
+document.addEventListener("change", e => {
+  const t = e.target; if (!ST.aberto || !t.closest || !t.closest("#studio-root")) return;
+  if (t.id === "st-peca") abrirStudio(t.value);
+  else if (t.id === "st-modo") { ST.modo = t.value; stRedesenha(); }
+  else if (t.id === "st-fundo") { ST.fundo = t.value; if (ST.cena) stFundo(ST.cena); }
+  else if (t.id === "st-arquivo") stUsaArquivo(t.files && t.files[0]);
+});
 
 /* ---------- Partida: roda por último, depois de todos os arquivos carregados ---------- */
 state.tab = fromHash();
